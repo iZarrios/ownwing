@@ -140,6 +140,14 @@
       "valid": true
     },
     {
+      "name": "member with animations off",
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Il9vRXNFdk9yVE9ZIn0.eyJpc3MiOiJodHRwczovL293bndpbmcuZXhhbXBsZS5jb20iLCJzdWIiOiJ1X2FiY2RlZmdoMjMiLCJhdWQiOiJwaG90b3MiLCJpYXQiOjE3OTU1NjQ4MDAsImV4cCI6MTc5NTU2NDg2MCwianRpIjoiZEdWemRDMXFkR2t0TURBd01RIiwiYXV0aF90aW1lIjoxNzk1NTY0NzkwLCJhbXIiOlsicGFzc2tleSJdLCJub25jZSI6InN0YXRlLWFiYyIsIm5hbWUiOiJTYXJhIiwidXNyIjoic2FyYSIsImtpbmQiOiJtZW1iZXIiLCJzY29wZSI6ImxpYnJhcnkgc2hhcmVkIiwibW90aW9uIjoicmVkdWNlZCIsInNpZCI6ImJfYWJjMTIzWFlaIn0.PYTu3IVaTBegL2wRWjPVYTzCk_kd4lk2nG_hiPyVf6EIqJ6E3oXT1LvbUezOhFWVm-dEIvTiJ5Zwvk3Goi2vAA",
+      "audience": "photos",
+      "nonce": "state-abc",
+      "now": 1795564805,
+      "valid": true
+    },
+    {
       "name": "member, device",
       "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Il9vRXNFdk9yVE9ZIn0.eyJpc3MiOiJodHRwczovL293bndpbmcuZXhhbXBsZS5jb20iLCJzdWIiOiJ1X2FiY2RlZmdoMjMiLCJhdWQiOiJwaG90b3MiLCJpYXQiOjE3OTU1NjQ4MDAsImV4cCI6MTc5NTU2NTEwMCwianRpIjoiZEdWemRDMXFkR2t0TURBd01RIiwiYXV0aF90aW1lIjoxNzk1NTY0NzkwLCJhbXIiOlsiZGV2aWNlIl0sIm5hbWUiOiJTYXJhIiwidXNyIjoic2FyYSIsImtpbmQiOiJtZW1iZXIiLCJzY29wZSI6ImxpYnJhcnkgc2hhcmVkIiwic2lkIjoiZF9waG9uZTEyMyJ9.ii-0cv5sOPEJvhisaevbzGzQ89wxG4EljwIvWr1JuogzxBw5kMOMT57jAHAh1fxgDtCr2k_zd9koWmbOpmlkDA",
       "audience": "photos",
@@ -247,6 +255,13 @@
     {
       "name": "prefs (light or dark)",
       "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Il9vRXNFdk9yVE9ZIn0.eyJpc3MiOiJodHRwczovL293bndpbmcuZXhhbXBsZS5jb20iLCJzdWIiOiJ1X2FiY2RlZmdoMjMiLCJhdWQiOiJwaG90b3MiLCJpYXQiOjE3OTU1NjQ4MDAsImV4cCI6MTc5NTU2NTEwMCwianRpIjoiZEdWemRDMXFkR2t0TURBd01nIiwiZXZ0IjoicHJlZnMiLCJ0aGVtZSI6ImRhcmsifQ.r1IUqbpkZQQ2FvVt7GMmERLaCjuxr1BUYetl0yZDFkj301M3yobrUh0iZktKdaCSgkSHG8uaZrYj-ex998rUCA",
+      "audience": "photos",
+      "now": 1795564805,
+      "valid": true
+    },
+    {
+      "name": "prefs (animations off)",
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Il9vRXNFdk9yVE9ZIn0.eyJpc3MiOiJodHRwczovL293bndpbmcuZXhhbXBsZS5jb20iLCJzdWIiOiJ1X2FiY2RlZmdoMjMiLCJhdWQiOiJwaG90b3MiLCJpYXQiOjE3OTU1NjQ4MDAsImV4cCI6MTc5NTU2NTEwMCwianRpIjoiZEdWemRDMXFkR2t0TURBd01nIiwiZXZ0IjoicHJlZnMiLCJ0aGVtZSI6ImRhcmsiLCJtb3Rpb24iOiJyZWR1Y2VkIn0.cuKt63DfOQfLVm7vztEAbpU_6L0xGpfTsx6BoDo0TRW6CwYow867XwAFbcaW4mmzF2eEAiLtBO5yscIhYAmPDw",
       "audience": "photos",
       "now": 1795564805,
       "valid": true

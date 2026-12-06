@@ -69,6 +69,8 @@ export interface Me {
   chunk?: number;
   /** the suite's light or dark, set in OwnWing (look.ts applies it) */
   theme?: "system" | "light" | "dark";
+  /** the suite's animations, set in OwnWing: "reduced" = off (look.ts applies it) */
+  motion?: "full" | "reduced";
   /** the person's language (a BCP 47 tag) set in OwnWing; null or absent = automatic */
   locale?: string | null;
 }

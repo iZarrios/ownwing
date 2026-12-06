@@ -247,6 +247,9 @@ class OwnWingID(
     /** Light or dark for every app; OwnWing tells the web apps too. */
     suspend fun setTheme(theme: String) { call("PUT", "/api/prefs", buildJsonObject { put("theme", JsonPrimitive(theme)) }) }
 
+    /** Animations on ("full") or off ("reduced") for every app; OwnWing tells the web apps too. */
+    suspend fun setMotion(motion: String) { call("PUT", "/api/prefs", buildJsonObject { put("motion", JsonPrimitive(motion)) }) }
+
     companion object {
         /** One refresh at a time in the whole process: the app and the backup worker share the rotating token. */
         private val refreshing = Mutex()

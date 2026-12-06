@@ -3,6 +3,7 @@
 // through the story, pinch or double-tap to zoom (full resolution loads only when zoomed).
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { reduced } from "../motion";
 import { ArrowLeft, CaretLeft, CaretRight, DotsThree, Heart, Info, Trash, Play, RotateLeft } from "../icons";
 import { FLAG, api, canPlayHevc, fullUrl, isShare, keyHex, originalUrl, thumbUrl, videoUrl, type Asset, type Timeline } from "../api";
 import { DownloadSimple } from "../icons";
@@ -27,7 +28,6 @@ interface Props {
   onClose(): void;
 }
 
-const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function fit(w: number, h: number, vw: number, vh: number) {
   const s = Math.min(vw / w, vh / h);
@@ -118,7 +118,7 @@ export function Viewer({ timeline: tl, index, rectOf, onIndex, onClose, shareDow
     const from = rectOf(index);
     const img = track.current?.querySelector<HTMLElement>(".slide.current .media");
     gsap.set(el, { "--bg": 0 });
-    if (!from || !img || reduce()) {
+    if (!from || !img || reduced()) {
       gsap.to(el, { "--bg": 1, duration: 0.2 });
       return;
     }
@@ -137,7 +137,7 @@ export function Viewer({ timeline: tl, index, rectOf, onIndex, onClose, shareDow
     const el = root.current!;
     const img = track.current?.querySelector<HTMLElement>(".slide.current .media");
     const to = rectOf(index);
-    if (!img || !to || reduce() || zoomed) {
+    if (!img || !to || reduced() || zoomed) {
       gsap.to(el, { opacity: 0, duration: 0.18, onComplete: onClose });
       return;
     }
@@ -514,7 +514,7 @@ function Slide({ tl, i, offset, current, vw, vh, live, lines, textOn }: {
 function VCaption({ asset, taken, width, withText }: { asset: Asset | null; taken: number; width: number; withText: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (!ref.current || reduce()) return;
+    if (!ref.current || reduced()) return;
     gsap.fromTo(ref.current.children, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, stagger: 0.04, ease: "power3.out", delay: 0.12 });
   }, [asset?.id]);
   const time = clock(taken);

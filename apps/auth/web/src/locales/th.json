@@ -266,6 +266,8 @@
   "erase.running.foot": "แต่ละแอปส่งออกก่อน; จะไม่มีการลบอะไรจนกว่าการส่งออกทุกอันจะถูกบันทึก",
   "erase.title": "ลบถาวร",
   "erase.type": "พิมพ์ {username}",
+  "general.animations": "แอนิเมชัน",
+  "general.animations.foot": "สำหรับทุกแอป OwnWing ทั้งที่นี่และบนโทรศัพท์ของคุณ เมื่อปิด จะไม่มีการเลื่อน จางหาย หรือซูม การเปลี่ยนแปลงเกิดขึ้นทันที",
   "general.appearance": "การแสดงผล",
   "general.appearance.foot": "สำหรับทุกแอป OwnWing ทั้งบนเว็บและบน iPhone อัตโนมัติจะทำตามอุปกรณ์",
   "general.language": "ภาษา",

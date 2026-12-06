@@ -170,6 +170,13 @@ describe("OwnWing's events", () => {
     expect(await theme()).toBe("system");
     await event({ sub: SAM.sub, evt: "prefs", theme: "dark" });
     expect(await theme()).toBe("dark");
+    // and their animations: on until OwnWing says reduced; an event without it keeps ours
+    const motion = async () => ((await (await app.request("/__ow/config", { headers: { cookie: session! } })).json()) as { motion?: string }).motion;
+    expect(await motion()).toBe("full");
+    await event({ sub: SAM.sub, evt: "prefs", theme: "dark", motion: "reduced" });
+    expect(await motion()).toBe("reduced");
+    await event({ sub: SAM.sub, evt: "prefs", theme: "dark" });
+    expect(await motion()).toBe("reduced");
   });
 
   it("refuses a forged, replayed or misaddressed event", async () => {

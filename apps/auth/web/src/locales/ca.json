@@ -264,6 +264,8 @@
   "erase.running.foot": "Primer exporta cada aplicació; no s'esborra res fins que totes les exportacions estiguin desades.",
   "erase.title": "Suprimeix per sempre",
   "erase.type": "Escriviu {username}",
+  "general.animations": "Animacions",
+  "general.animations.foot": "Per a cada aplicació d'OwnWing, aquí i al mòbil. Quan està desactivat, res no llisca, no s'esvaeix ni fa zoom: els canvis es fan a l'instant.",
   "general.appearance": "Aspecte",
   "general.appearance.foot": "Per a totes les aplicacions OwnWing, aquí i al vostre iPhone. Automàtic segueix el dispositiu.",
   "general.language": "Idioma",

@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pausa a conta antes de eliminala.",
   "err.phone_app_cant_keep_secret": "Unha aplicación de teléfono non pode gardar un segredo; usa só PKCE.",
   "err.pick_at_least_one_thing": "Escolle polo menos unha cousa que este rol poida facer.",
+  "err.pick_full_or_reduced": "Escolle completo ou reducido.",
   "err.pick_one_of_languages_ownwing": "Escolle unha das linguas que fala OwnWing.",
   "err.pick_system_light_or_dark": "Escolle sistema, claro ou escuro.",
   "err.profile_no_apps": "Non tes Calendario, Recordatorios nin Contactos.",

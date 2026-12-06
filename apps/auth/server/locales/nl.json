@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Zet het account op pauze voordat je het verwijdert.",
   "err.phone_app_cant_keep_secret": "Een telefoon-app kan geen geheim bewaren; hij gebruikt alleen PKCE.",
   "err.pick_at_least_one_thing": "Kies minstens één ding dat deze rol mag doen.",
+  "err.pick_full_or_reduced": "Kies volledig of verminderd.",
   "err.pick_one_of_languages_ownwing": "Kies een van de talen die OwnWing spreekt.",
   "err.pick_system_light_or_dark": "Kies systeem, licht of donker.",
   "err.profile_no_apps": "Je hebt geen Agenda, Herinneringen of Contactpersonen.",

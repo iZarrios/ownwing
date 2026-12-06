@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Ponha a conta em pausa antes de a remover.",
   "err.phone_app_cant_keep_secret": "Uma app para telemóvel não consegue guardar um segredo; usa apenas PKCE.",
   "err.pick_at_least_one_thing": "Escolha pelo menos uma coisa que este papel pode fazer.",
+  "err.pick_full_or_reduced": "Escolha completa ou reduzida.",
   "err.pick_one_of_languages_ownwing": "Escolha uma das línguas que o OwnWing fala.",
   "err.pick_system_light_or_dark": "Escolha sistema, claro ou escuro.",
   "err.profile_no_apps": "Não tem Calendário, Lembretes nem Contactos.",

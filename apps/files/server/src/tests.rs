@@ -763,6 +763,9 @@ async fn sign_in_through_ownwing_id_and_revoke() {
     assert_eq!(s, 200, "{me}");
     assert_eq!(me["person"]["username"], "sara");
     assert_eq!(me["theme"], "system", "a token without a theme is the system's");
+    assert_eq!(me["motion"], "full", "a token without the claim: animations on");
+    t.app.sessions.set_motion(SARA, "reduced");
+    assert_eq!(t.call("GET", "/api/me", &sid, None).await.1["motion"], "reduced");
     assert!(me.get("sessions").is_none(), "Files keeps no list of sessions: that is OwnWing's");
     assert!(t.files("sara").is_dir(), "her drive is made at her first visit");
     // the same answer twice: the code is spent at OwnWing

@@ -23,5 +23,6 @@
     "holidays": "CA",
     "weekStart": 1
   },
-  "theme": "system"
+  "theme": "system",
+  "motion": "full"
 }

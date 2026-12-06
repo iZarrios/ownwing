@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Keskeytä tili ennen sen poistamista.",
   "err.phone_app_cant_keep_secret": "Puhelinsovellus ei voi pitää salaisuutta; se käyttää vain PKCE:tä.",
   "err.pick_at_least_one_thing": "Valitse vähintään yksi asia, minkä tämä rooli voi tehdä.",
+  "err.pick_full_or_reduced": "Valitse täysi tai vähennetty.",
   "err.pick_one_of_languages_ownwing": "Valitse yksi OwnWingin kielistä.",
   "err.pick_system_light_or_dark": "Valitse järjestelmä, vaalea tai tumma.",
   "err.profile_no_apps": "Sinulla ei ole Kalenteria, Muistutuksia tai Yhteystietoja.",

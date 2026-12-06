@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pred odstranitvijo račun zaustavite.",
   "err.phone_app_cant_keep_secret": "Telefonska aplikacija ne more hraniti skrivnosti; uporablja samo PKCE.",
   "err.pick_at_least_one_thing": "Izberite vsaj eno dejanje, ki ga ta vloga lahko opravi.",
+  "err.pick_full_or_reduced": "Izberite polno ali zmanjšano.",
   "err.pick_one_of_languages_ownwing": "Izberite enega od jezikov, ki jih podpira OwnWing.",
   "err.pick_system_light_or_dark": "Izberite sistemsko, svetlo ali temno.",
   "err.profile_no_apps": "Nimate Koledarja, Opomnikov ali Stikov.",

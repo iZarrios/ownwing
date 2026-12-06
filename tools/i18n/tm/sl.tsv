@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing ga preneha varovati. Odstranite tudi njegov izsek iz proxyja, sicer nihče ne vstopi.
 2gjpy325	Premakni v mapo …
 2gndq7ce	Deli · {size}
+2grihreq	Videz in animacije sta ena nastavitev za vsako aplikacijo, tukaj in na spletu. Zmanjšanje gibanja je v nastavitvah iOS vklopljeno, zato OwnWing na tem iPhonu miruje.
 2gtke66q	Nov dogodek
 2gvvsev5	Zadnji premiki
 2hdd2z6z	Vsakih {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Dodajte naslov tega strežnika v Nastavitvah.
 5khkhgpq	Označi kot zasebno
 5ktyo6zz	Še nič zasebnega. Photos označi osebne dokumente in kartice, ki jih prebere; katerokoli fotografijo lahko označite iz njenih podrobnosti.
+5kzmawud	Za vsako aplikacijo OwnWing, tukaj in na telefonu. Ko je izklopljeno, se nič ne premika, ne zbledi in ne povečuje: spremembe se zgodijo takoj.
 5lezwsnu	{actor} je spremenil račun: {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikone
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# rezultat} two {# rezultata} few {# rezultati} other 
 fmzlhnwl	Uporabi drug strežnik
 fn4dv4k6	prejeto {when}
 fna6dihj	V {folder}, nato ostanejo tam, dokler sortirnik ne razvršča.
+fnnh5snm	Izberite polno ali zmanjšano.
 fnpmi3sn	Skrij opravljene
 fnwu3vci	Ni mogoče se vrniti v {app}
 foopo63h	Zaseden
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} je že aplikacija.
 fxybua77	Ni zadetkov
 fy5pte5g	Odpiranje vaših datotek…
 fyegxna6	Dodaj v Opombe
+fykhsub6	Videz in animacije sta ena nastavitev za vse aplikacije, tukaj in na spletu. Zmanjšanje gibanja je v Sistemskih nastavitvah vklopljeno, zato OwnWing na tem Macu miruje.
 fz6f447b	Prenesi to različico
 fzafqbr2	{count} v Za pregled. Pregledujte jih posamezno z modelovim pogledom na vsako ali izberite več spodaj in izberite Razvrsti kot.
 fzdaa2s6	Čas konca
@@ -2089,6 +2093,7 @@ jck7omlx	Ni nastavljeno
 jckttumb	koledar, stiki, opomniki, CalDAV, CardDAV, sinhronizacija telefona
 jcl6ol4c	{who} je obnovil(a) prejšnjo različico {item}
 jcnz67d3	Novo ime mape
+jcujxagl	Videz in animacije sta ena nastavitev za vsako aplikacijo, tukaj in na spletu.
 jcutbxm6	Nov stik
 jcyrwnll	Preimenovano v »{name}«
 jdm6ndp3	Sinhroniziraj z aplikacijami Android
@@ -3259,6 +3264,7 @@ roxryq5k	Vaša vloga v OwnWing ne dovoljuje trajnega brisanja fotografij prej.
 rp5pwcu5	Zapiše se v metapodatke vsake datoteke, zato Files, Finder in vse druge aplikacije vidijo nov datum. Kopija vsake datoteke se hrani 30 dni.
 rpsunppr	Na pavzi v OwnWing Photos
 rpujoefs	Naslov strežnika
+rpwhorbj	Videz in animacije sta ena nastavitev za vsako aplikacijo, tukaj in na spletu. Haptika velja za ta iPhone.
 rpwvmsco	Po datumu
 rq5imb7s	Njihovi lastni koledarji
 rrho6wvs	Ta teden

@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing이 이 사이트를 더 이상 보호하지 않습니다. 프록시에서도 스니펫을 제거하세요. 그렇지 않으면 아무도 들어오지 못합니다.
 2gjpy325	폴더로 옮기기…
 2gndq7ce	공유 · {size}
+2grihreq	모양과 애니메이션은 모든 앱과 웹에서 하나의 설정입니다. iOS 설정에서 동작 줄이기가 켜져 있어, OwnWing은 이 iPhone에서 움직이지 않습니다.
 2gtke66q	새 이벤트
 2gvvsev5	최근 이동
 2hdd2z6z	{n} {unit}마다
@@ -499,6 +500,7 @@
 5khfwtdj	설정에서 이 서버의 주소를 추가하세요.
 5khkhgpq	비공개로 표시
 5ktyo6zz	아직 비공개 항목이 없습니다. Photos는 읽어낸 신분증과 카드를 표시합니다. 세부 정보에서 어떤 사진이든 직접 표시할 수 있습니다.
+5kzmawud	모든 OwnWing 앱에 대해, 이 화면과 휴대폰에서 적용됩니다. 끄면 슬라이드, 페이드, 확대 효과 없이 변경 사항이 즉시 적용됩니다.
 5lezwsnu	{actor}님이 {subject}님의 계정을 변경했습니다
 5lfewmdj	ZIP
 5luw4av3	아이콘
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, other {결과 #개}}
 fmzlhnwl	다른 서버 사용
 fn4dv4k6	마지막 연결: {when}
 fna6dihj	{folder}에 넣고, 정리기가 분류하지 않는 동안 그대로 둡니다.
+fnnh5snm	전체 또는 줄임 중에서 선택하세요.
 fnpmi3sn	완료 항목 숨기기
 fnwu3vci	{app}(으)로 돌아갈 수 없습니다
 foopo63h	바쁨
@@ -1683,6 +1686,7 @@ fxvctt4b	{host}은(는) 이미 앱으로 등록되어 있습니다.
 fxybua77	결과 없음
 fy5pte5g	파일을 여는 중…
 fyegxna6	메모에 추가
+fykhsub6	외관과 애니메이션은 모든 앱에서 하나의 설정을 따르며, 웹에서도 같습니다. 시스템 설정에서 동작 줄이기가 켜져 있어서 이 Mac에서는 OwnWing의 움직임이 줄어듭니다.
 fz6f447b	이 버전 내려받기
 fzafqbr2	검토 대기 {count}개. 각 항목을 모델의 시각과 함께 하나씩 검토하거나, 아래에서 여러 개를 선택해 분류를 지정하세요.
 fzdaa2s6	종료 시간
@@ -2089,6 +2093,7 @@ jck7omlx	설정 안 됨
 jckttumb	캘린더, 연락처, 미리 알림, CalDAV, CardDAV, 휴대폰 동기화
 jcl6ol4c	{who}님이 {item}의 이전 버전을 복원했습니다
 jcnz67d3	새 폴더 이름
+jcujxagl	모양과 애니메이션은 모든 앱과 웹에서 하나의 설정입니다.
 jcutbxm6	새 연락처
 jcyrwnll	“{name}”(으)로 이름을 바꿨습니다
 jdm6ndp3	Android 앱과 동기화
@@ -3259,6 +3264,7 @@ roxryq5k	OwnWing 역할에서는 사진을 이보다 빨리 영구적으로 삭�
 rp5pwcu5	각 파일의 메타데이터에 기록되므로 Files, Finder 및 다른 모든 앱에 새 날짜가 표시됩니다. 각 파일의 사본은 30일 동안 보관됩니다.
 rpsunppr	OwnWing Photos에서 일시 중지됨
 rpujoefs	서버 주소
+rpwhorbj	모양과 애니메이션은 모든 앱과 웹에서 하나의 설정입니다. 햅틱은 이 iPhone에만 적용됩니다.
 rpwvmsco	날짜순
 rq5imb7s	본인 캘린더
 rrho6wvs	이번 주

@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// One animations setting for the whole app (Home › Settings › Animations, also in Photos'
-/// settings): full by default, and reduced either by the owner or by the iPhone's Reduce Motion.
+/// One animations setting for the whole app and the whole suite (Settings › General › Animations,
+/// also in Photos' settings): the person's, kept by OwnWing (`PUT /api/prefs {motion}`) and
+/// taken from it when the app opens, so off on the web is off here. Full by default, and reduced
+/// either by the person or by the iPhone's Reduce Motion.
 /// Reduced means no movement at all: changes happen at once (modules may cross-fade).
 public enum OwnWingMotion {
     public static let key = "ownwing.motion" // "full" | "reduced"

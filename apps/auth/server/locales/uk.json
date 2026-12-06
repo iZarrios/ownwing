@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Призупиніть обліковий запис перед видаленням.",
   "err.phone_app_cant_keep_secret": "Застосунок для телефону не може зберігати секрет; він використовує лише PKCE.",
   "err.pick_at_least_one_thing": "Виберіть щонайменше одну дію, яку може виконувати ця роль.",
+  "err.pick_full_or_reduced": "Виберіть повний або зменшений.",
   "err.pick_one_of_languages_ownwing": "Виберіть одну з мов, якими говорить OwnWing.",
   "err.pick_system_light_or_dark": "Виберіть системну, світлу або темну тему.",
   "err.profile_no_apps": "У вас немає Календаря, Нагадувань або Контактів.",

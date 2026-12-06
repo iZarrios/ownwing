@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Posa el compte en pausa abans d'eliminar-lo.",
   "err.phone_app_cant_keep_secret": "Una aplicació de telèfon no pot guardar un secret; només fa servir PKCE.",
   "err.pick_at_least_one_thing": "Tria almenys una cosa que pugui fer aquest rol.",
+  "err.pick_full_or_reduced": "Tria complet o reduït.",
   "err.pick_one_of_languages_ownwing": "Tria una de les llengües que parla OwnWing.",
   "err.pick_system_light_or_dark": "Tria sistema, clar o fosc.",
   "err.profile_no_apps": "No teniu Calendari, Recordatoris ni Contactes.",

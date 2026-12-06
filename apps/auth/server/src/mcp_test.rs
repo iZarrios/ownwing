@@ -70,6 +70,7 @@ impl T {
                 scope: Some(scope.into()),
                 theme: None,
                 locale: None,
+                motion: None,
                 sid: None,
                 acr: None,
                 act: agent.map(|a| crate::token::Act { sub: format!("agent:{a}"), name: Some("Claude Code".into()) }),

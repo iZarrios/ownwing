@@ -266,6 +266,8 @@
   "erase.running.foot": "Kiekviena programa pirmiausia eksportuoja; nieko netrinama, kol neišsaugomi visi eksportai.",
   "erase.title": "Pašalinti visam laikui",
   "erase.type": "Įveskite {username}",
+  "general.animations": "Animacijos",
+  "general.animations.foot": "Visoms OwnWing programoms, čia ir jūsų telefone. Išjungus niekas neslysta, nenyksta ir nedidėja: pakeitimai įvyksta iš karto.",
   "general.appearance": "Išvaizda",
   "general.appearance.foot": "Visoms OwnWing programėlėms, čia ir jūsų iPhone. Automatinis seka įrenginį.",
   "general.language": "Kalba",

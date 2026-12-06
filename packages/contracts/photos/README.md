@@ -121,7 +121,7 @@ an agent has `by` (the agent's name), and a shared album's `items[]` has `via` w
 
 | Route | Body | Answer (fixture) | Swift |
 |---|---|---|---|
-| GET /api/session | | `session.json`: `{signed_in}`, and once signed in `theme` (`system`, `light` or `dark`: the person's OwnWing setting, from the OwnWing token's `theme` at sign-in and the `prefs` event after), `locale` (their OwnWing language as a BCP 47 tag, null = automatic; from the token's `locale` claim at sign-in and the `prefs` event after) and `user {name, username}` | `session()` |
+| GET /api/session | | `session.json`: `{signed_in}`, and once signed in `theme` (`system`, `light` or `dark`: the person's OwnWing setting, from the OwnWing token's `theme` at sign-in and the `prefs` event after), `motion` (`full` or `reduced`: their Animations switch at OwnWing, kept the same way), `locale` (their OwnWing language as a BCP 47 tag, null = automatic; from the token's `locale` claim at sign-in and the `prefs` event after) and `user {name, username}` | `session()` |
 | POST /api/auth/phone | `{token, deviceName?}` | `{ok}` + cookie | `signIn(ownwingToken:deviceName:)` |
 | POST /api/logout | | `{ok}` | `signOut()` |
 | GET /api/status | | `status.json` | `status()` |

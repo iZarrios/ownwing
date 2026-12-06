@@ -96,7 +96,9 @@ POST   /auth/events {token}                        {ok}   OwnWing's events: revo
 
 `theme` in `me.json` (`system|light|dark`) is the person's light or dark at OwnWing: from the OwnWing
 token's `theme` claim at each sign-in, then from `prefs` events. Files has no switch of its own; the page
-paints first from `localStorage['ownwing-theme']`, then applies it. Files keeps no list of sessions (since
+paints first from `localStorage['ownwing-theme']`, then applies it. `motion` (`full|reduced`) is their
+Animations switch at OwnWing, kept and served the same way (`packages/contracts/auth/README.md`
+§ Animations). Files keeps no list of sessions (since
 2026-11-30 `sessions` is gone from `me.json`): devices and sessions are the OwnWing account's.
 
 `locale` in `me.json` is the person's language at OwnWing, a BCP 47 tag (`fr`, `zh-Hans-CN`), `null` =

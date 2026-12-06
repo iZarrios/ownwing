@@ -323,6 +323,7 @@ pub fn mint(st: &AppState, user: &User, aud: &str, scopes: &[String], auth_time:
             scope: Some(scopes.join(" ")),
             theme: Some(user.theme().into()),
         locale: user.locale().map(Into::into),
+        motion: user.motion_claim(),
             sid,
             acr: None,
             act: None,
@@ -336,7 +337,7 @@ async fn me(State(st): St, headers: HeaderMap) -> Response {
         Some((sess, user)) => {
             let body = json!({
                 "signedIn": true, "authTime": sess.auth_time, "amr": sess.amr, "hasPasskeys": st.passkeys.has_any(),
-                "user": user.public(), "apps": apps_for(&st, &user), "admin": user.kind == Kind::Admin, "theme": user.theme(), "locale": user.locale(), "mfa": user.totp.is_some(),
+                "user": user.public(), "apps": apps_for(&st, &user), "admin": user.kind == Kind::Admin, "theme": user.theme(), "locale": user.locale(), "motion": user.motion(), "mfa": user.totp.is_some(),
                 "sites": sites_for(&st, &user),
             });
             ok(body)
@@ -439,23 +440,30 @@ async fn signout(State(st): St, headers: HeaderMap) -> Response {
     with_cookies(ok(json!({})), vec![s::clear_cookie(s::SESSION_COOKIE), s::clear_cookie(s::ENROLL_COOKIE)])
 }
 
-// --- light or dark, for every app ------------------------------------------------------------
+// --- light or dark, language and animations, for every app ------------------------------------
 
-/// `{theme, locale}`: this person's light or dark and language for the whole suite (a browser
-/// session or a phone); `locale` null = automatic.
+/// `{theme, locale, motion}`: this person's light or dark, language and animations for the whole
+/// suite (a browser session or a phone); `locale` null = automatic.
 async fn prefs_get(State(st): St, headers: HeaderMap) -> Response {
     let Some(c) = caller(&st, &headers) else { return signed_out() };
-    ok(json!({ "theme": c.user.theme(), "locale": c.user.locale() }))
+    ok(json!({ "theme": c.user.theme(), "locale": c.user.locale(), "motion": c.user.motion() }))
 }
 
-/// `{theme?: "system"|"light"|"dark", locale?: "<BCP 47>"|""}` (at least one; "" = automatic): set
-/// once, every app follows (a `prefs` event tells them both).
+/// `{theme?: "system"|"light"|"dark", locale?: "<BCP 47>"|"", motion?: "full"|"reduced"}` (at
+/// least one; "" = automatic): set once, every app follows (a `prefs` event tells them all three).
 async fn prefs_put(State(st): St, headers: HeaderMap, body: Bytes) -> Response {
     let Some(c) = caller(&st, &headers) else { return signed_out() };
     let body = body_json(&body);
-    let (theme, locale) = (body.get("theme"), body.get("locale"));
-    if theme.is_none() && locale.is_none() {
+    let (theme, locale, motion) = (body.get("theme"), body.get("locale"), body.get("motion"));
+    if theme.is_none() && locale.is_none() && motion.is_none() {
         return err(StatusCode::BAD_REQUEST, &t("err.nothing_to_change", "Nothing to change.", &[]));
+    }
+    // check all of it first: a refused value changes nothing
+    if theme.is_some_and(|t| !t.as_str().is_some_and(|t| crate::users::THEMES.contains(&t))) {
+        return err(StatusCode::BAD_REQUEST, &t("err.pick_system_light_or_dark", "Pick system, light or dark.", &[]));
+    }
+    if motion.is_some_and(|m| !m.as_str().is_some_and(|m| crate::users::MOTIONS.contains(&m))) {
+        return err(StatusCode::BAD_REQUEST, &t("err.pick_full_or_reduced", "Pick full or reduced.", &[]));
     }
     let mut user = c.user.clone();
     if let Some(t) = theme {
@@ -470,8 +478,14 @@ async fn prefs_put(State(st): St, headers: HeaderMap, body: Bytes) -> Response {
             Err(e) => return err(StatusCode::BAD_REQUEST, &e.to_string()),
         }
     }
-    st.events.prefs(&user.sub, user.theme(), user.locale());
-    ok(json!({ "theme": user.theme(), "locale": user.locale() }))
+    if let Some(m) = motion {
+        match st.users.set_motion(&user.sub, m.as_str().unwrap_or("")) {
+            Ok(u) => user = u,
+            Err(e) => return err(StatusCode::BAD_REQUEST, &e.to_string()),
+        }
+    }
+    st.events.prefs(&user.sub, user.theme(), user.locale(), user.motion());
+    ok(json!({ "theme": user.theme(), "locale": user.locale(), "motion": user.motion() }))
 }
 
 // --- setup links: an invite, or a reset -----------------------------------------------------
@@ -678,7 +692,7 @@ fn account_view(st: &AppState, user: &User, device: &str) -> Value {
     let passkeys = list.as_array().map_or(0, Vec::len);
     json!({
         "deviceId": device, "devices": st.devices.list(&user.sub), "browsers": st.browsers.list(&user.sub), "passkeys": passkeys, "passkeyList": list,
-        "user": user.public(), "apps": apps_for(st, user), "admin": user.kind == Kind::Admin, "theme": user.theme(), "locale": user.locale(), "mfa": user.totp.is_some(),
+        "user": user.public(), "apps": apps_for(st, user), "admin": user.kind == Kind::Admin, "theme": user.theme(), "locale": user.locale(), "motion": user.motion(), "mfa": user.totp.is_some(),
     })
 }
 

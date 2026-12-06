@@ -72,6 +72,11 @@ impl Sessions {
              -- everyone who has signed in: names on shared notes, the share sheet's people
              CREATE TABLE IF NOT EXISTS person(sub TEXT PRIMARY KEY, username TEXT NOT NULL, name TEXT NOT NULL, seen_at INTEGER NOT NULL, theme TEXT, locale TEXT);",
         )?;
+        // animations, per person (2026-12-05): "reduced" when they turned them off
+        let has_motion = c.prepare("SELECT 1 FROM pragma_table_info('person') WHERE name='motion'")?.exists([])?;
+        if !has_motion {
+            c.execute_batch("ALTER TABLE person ADD COLUMN motion TEXT")?;
+        }
         Ok(Sessions { db: Mutex::new(c) })
     }
 
@@ -168,6 +173,18 @@ impl Sessions {
     /// OwnWing's `prefs` event: the person's language (a BCP 47 tag; none = automatic).
     pub fn set_locale(&self, sub: &str, locale: Option<&str>) {
         let _ = self.db.lock().unwrap().execute("UPDATE person SET locale=?2 WHERE sub=?1", params![sub, locale]);
+    }
+
+    /// The person's animations, from the OwnWing token at sign-in or a `prefs` event: "full" or "reduced".
+    pub fn set_motion(&self, sub: &str, motion: &str) {
+        let _ = self.db.lock().unwrap().execute("UPDATE person SET motion=?2 WHERE sub=?1", params![sub, motion]);
+    }
+
+    /// The person's animations: "full" or "reduced".
+    pub fn motion(&self, sub: &str) -> String {
+        let c = self.db.lock().unwrap();
+        let m: Option<String> = c.query_row("SELECT motion FROM person WHERE sub=?1", [sub], |r| r.get(0)).optional().ok().flatten().flatten();
+        crate::ownwing_id::motion_of(m.as_deref()).to_string()
     }
 
     /// The person's language, a BCP 47 tag; none = automatic.

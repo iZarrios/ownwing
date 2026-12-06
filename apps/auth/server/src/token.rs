@@ -42,6 +42,10 @@ pub struct Claims {
     /// Absent = automatic: the app follows the browser's Accept-Language, the phone its own language.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub locale: Option<String>,
+    /// The person's animations for every app: "reduced" when they turned them off (2026-12-05).
+    /// Absent = full. Apps keep it with the session; a `prefs` event updates it.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub motion: Option<String>,
     /// the OwnWing session this token came from (`b_<browser>` or `d_<device>`), so an app
     /// can later drop just that session on a `logout` event. Verifiers ignore it until then.
     #[serde(skip_serializing_if = "Option::is_none", default)]
@@ -91,6 +95,9 @@ pub struct Event {
     /// `prefs` events: their language, a BCP 47 tag, or "" for automatic (the browser's own)
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub locale: Option<String>,
+    /// `prefs` events: their animations for every app, "full" or "reduced"
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub motion: Option<String>,
     /// `logout` events: the one session that ended, as tokens name it in `sid`
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub sid: Option<String>,

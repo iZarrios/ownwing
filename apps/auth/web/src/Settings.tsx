@@ -3,6 +3,7 @@ import type { Me } from "./api";
 import { useLocation } from "./router";
 import { Loading, useMe } from "./ui";
 import { getTheme, setTheme } from "./theme";
+import { getMotion, setMotion } from "./motion";
 import { DeviceDetail, Devices, General, PasskeyDetail, Profile, Security } from "./Account";
 import { Home } from "./Home";
 import { GroupPage, People, PersonPage } from "./People";
@@ -31,6 +32,10 @@ export function Settings() {
   useEffect(() => {
     if (me?.theme && me.theme !== getTheme()) setTheme(me.theme);
   }, [me?.theme]);
+  // and so are animations (motion.ts)
+  useEffect(() => {
+    if (me?.motion && me.motion !== getMotion()) setMotion(me.motion);
+  }, [me?.motion]);
   // and so is the language (tools/i18n/index.ts): the account's choice wins over this browser's
   useEffect(() => {
     if (me) followAccount(me.locale ?? null);

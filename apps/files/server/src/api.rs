@@ -579,6 +579,7 @@ async fn callback(State(app): St, method: Method, headers: HeaderMap, Query(q): 
     let old = session::token_of(&headers);
     match app.sessions.create(&person, old.as_deref(), Some(ownwing_id::theme_of(claims.theme.as_deref())), ownwing_id::locale_of(claims.locale.as_deref()), claims.sid.as_deref()) {
         Ok(t) => {
+            app.sessions.set_motion(&person.sub, ownwing_id::motion_of(claims.motion.as_deref()));
             // when they last proved who they are: the Vault opens for ten minutes after a fresh one
             app.sessions.set_fresh(&t, claims.auth_time);
             tracing::info!("{} signed in", person.username);
@@ -600,6 +601,7 @@ async fn exchange(State(app): St, headers: HeaderMap, Json(b): Json<Value>) -> R
     app.shares.saw(&p.sub, c.kind.as_deref());
     let old = session::token_of(&headers);
     let t = app.sessions.create(&p, old.as_deref(), Some(ownwing_id::theme_of(c.theme.as_deref())), ownwing_id::locale_of(c.locale.as_deref()), c.sid.as_deref())?;
+    app.sessions.set_motion(&p.sub, ownwing_id::motion_of(c.motion.as_deref()));
     Ok(Json(json!({ "token": t, "person": p })))
 }
 
@@ -612,8 +614,11 @@ async fn ownwing_event(State(app): St, Json(b): Json<Value>) -> R<Json<Value>> {
             let n = app.sessions.revoke(&sub);
             tracing::info!("OwnWing revoked {sub}: {n} session(s) ended");
         }
-        ownwing_id::OwnWingEvent::Prefs { sub, theme, locale } => {
+        ownwing_id::OwnWingEvent::Prefs { sub, theme, locale, motion } => {
             app.sessions.set_theme(&sub, theme);
+            if let Some(m) = motion {
+                app.sessions.set_motion(&sub, m);
+            }
             // the language too, when the event says (`""` = automatic)
             if let Some(l) = locale {
                 app.sessions.set_locale(&sub, ownwing_id::locale_of(Some(&l)));
@@ -641,9 +646,10 @@ async fn logout(State(app): St, headers: HeaderMap) -> Response {
 async fn me(State(app): St, headers: HeaderMap) -> R<Json<Value>> {
     let p = signed_in(&headers, &app)?;
     let theme = app.sessions.theme(&p.sub);
+    let motion = app.sessions.motion(&p.sub);
     let locale = app.sessions.locale(&p.sub);
     let Some(me) = Me::of(&app, p.clone()).await? else {
-        return Ok(Json(json!({ "person": p, "scopes": p.scopes, "drive": false, "theme": theme, "locale": locale })));
+        return Ok(Json(json!({ "person": p, "scopes": p.scopes, "drive": false, "theme": theme, "locale": locale, "motion": motion })));
     };
     let s = me.space;
     let (used, trash, free, total, label) = blocking(move || {
@@ -657,7 +663,7 @@ async fn me(State(app): St, headers: HeaderMap) -> R<Json<Value>> {
         "person": p, "scopes": p.scopes, "drive": true,
         "storage": { "used": used, "trash": trash, "quota": app.cfg.quota, "diskFree": free, "diskTotal": total },
         "location": label, "trashDays": app.cfg.trash_days, "chunk": app.cfg.chunk,
-        "theme": theme, "locale": locale,
+        "theme": theme, "locale": locale, "motion": motion,
     })))
 }
 

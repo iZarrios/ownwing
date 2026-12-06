@@ -266,6 +266,8 @@
   "erase.running.foot": "ჯერ თითოეული აპი ექსპორტირებს; არაფერი იშლება, სანამ ყველა ექსპორტი არ შეინახება.",
   "erase.title": "სამუდამოდ წაშლა",
   "erase.type": "ჩაწერე {username}",
+  "general.animations": "ანიმაციები",
+  "general.animations.foot": "ყველა OwnWing აპისთვის, აქაც და თქვენს ტელეფონზეც. როცა გამორთულია, არაფერი არ სრიალებს, არ ქრება და არ იზრდება: ცვლილებები მაშინვე ხდება.",
   "general.appearance": "გარეგნობა",
   "general.appearance.foot": "ყველა OwnWing აპისთვის, აქ და iPhone-ზე. ავტომატური მოწყობილობას მიჰყვება.",
   "general.language": "ენა",

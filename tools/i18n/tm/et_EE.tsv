@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing lõpetab selle kaitsmise. Eemalda ka lõik oma proxy-st, muidu ei pääse keegi sisse.
 2gjpy325	Teisalda kausta…
 2gndq7ce	Jaga · {size}
+2grihreq	Välimus ja animatsioonid on üks seade kõigi rakenduste jaoks, siin ja veebis. Vähenda liikumist on iOS-i seadetes sisse lülitatud, seetõttu hoiab OwnWing selles iPhone'is kõik paigal.
 2gtke66q	Uus sündmus
 2gvvsev5	Viimased liigutused
 2hdd2z6z	Iga {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Lisa selle serveri aadress jaotises Seaded.
 5khkhgpq	Märgi privaatseks
 5ktyo6zz	Privaatset pole veel midagi. Photos märgib ära ID-dokumendid ja kaardid, mida loeb; mis tahes foto saad märkida selle üksikasjadest.
+5kzmawud	Kõigi OwnWingi rakenduste jaoks, siin ja sinu telefonis. Kui see on väljas, ei libise, ei hääbu ega suurene miski: muudatused toimuvad kohe.
 5lezwsnu	{actor} muutis kasutaja {subject} kontot
 5lfewmdj	ZIP
 5luw4av3	Ikoonid
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# tulemus} other {# tulemust}}
 fmzlhnwl	Kasuta teist serverit
 fn4dv4k6	viimati kuulda {when}
 fna6dihj	Kausta {folder}, ja jäetakse sinna, kuni sorteerija ei faili.
+fnnh5snm	Vali täielik või vähendatud.
 fnpmi3sn	Peida lõpetatud
 fnwu3vci	Rakendusse {app} tagasi ei saa minna
 foopo63h	Hõivatud
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} on juba rakendus.
 fxybua77	Vasteid pole
 fy5pte5g	Su failid avanevad…
 fyegxna6	Lisa Märkmetesse
+fykhsub6	Välimus ja animatsioonid on kõigi rakenduste jaoks üks seade, nii siin kui veebis. Süsteemiseadetes on valik Vähenda liikumist sisse lülitatud, seetõttu jääb OwnWing sellel Macil liikumatuks.
 fz6f447b	Laadi see versioon alla
 fzafqbr2	{count} vaadatavat. Vaata neid ükshaaval läbi mudeli vaatega igaühe kohta või vali allpool mitu ja vali Failista kui.
 fzdaa2s6	Lõppkellaaeg
@@ -2089,6 +2093,7 @@ jck7omlx	Määramata
 jckttumb	kalender, kontaktid, meeldetuletused, CalDAV, CardDAV, telefoni sünkimine
 jcl6ol4c	{who} taastas {item} varasema versiooni
 jcnz67d3	Uue kausta nimi
+jcujxagl	Välimus ja animatsioonid on üks seade kõigi rakenduste jaoks, siin ja veebis.
 jcutbxm6	Uus kontakt
 jcyrwnll	Nimetati ümber: “{name}”
 jdm6ndp3	Sünkrooni Androidi rakendustega
@@ -3259,6 +3264,7 @@ roxryq5k	Sinu OwnWingi roll ei luba fotosid jäädavalt varem kustutada.
 rp5pwcu5	Kirjutatakse iga faili enda metaandmetesse, nii et Files, Finder ja iga muu rakendus näeb uut kuupäeva. Iga faili koopia hoitakse 30 päeva.
 rpsunppr	Peatatud rakenduses OwnWing Photos
 rpujoefs	Serveri aadress
+rpwhorbj	Välimus ja animatsioonid on üks seade kõigi rakenduste jaoks, siin ja veebis. Haptiline tagasiside on ainult sellele iPhone'ile.
 rpwvmsco	Kuupäeva järgi
 rq5imb7s	Nende enda kalendrid
 rrho6wvs	See nädal

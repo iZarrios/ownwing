@@ -199,6 +199,7 @@ object HubShots {
         apps = ModuleID.entries.map { m -> SettingsApp("m-${m.id}", m.title, null, { ModuleMark(m, 40.dp) }) {} },
         passkeys = "2", twoStep = t("android.settings.on", "On"), devices = "3", showPasscode = true, admin = true, syncOn = true,
         appearance = t("android.settings.appearance.automatic", "Automatic"), language = "English",
+        animations = true, setAnimations = {},
         host = "ownwing.example.com", version = "1.4.0", idMark = { OwnWingMark(40.dp) },
         faceRow = { icon -> OwnWingRow(t("android.settings.face_sign_in", "Sign in with Fingerprint"), icon = icon, trailing = { OwnWingSwitch(true, {}) }) },
         lockRow = { icon -> OwnWingRow(t("android.settings.app_lock", "App Lock"), icon = icon, trailing = { OwnWingSwitch(false, {}) }) },

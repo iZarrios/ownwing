@@ -68,7 +68,7 @@ export function navigate(to: string, opts: { replace?: boolean; state?: unknown 
   if (to === here()) {
     // asking for the page you are on takes you back to its top
     restoreRun++;
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     return;
   }
   const key = pageKey(to);

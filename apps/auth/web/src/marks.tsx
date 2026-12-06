@@ -175,7 +175,7 @@ export function Mark({ kind, size = 40, className, bare = false }: { kind: MarkK
 /** Line glyphs on a 24 grid in the current colour, SF Symbols' weight: rows, chips, buttons. */
 export type GlyphKind =
   | "faceid" | "touchid" | "key" | "phone" | "tablet" | "laptop" | "desktop" | "globe" | "arrow" | "plus" | "lock" | "out" | "contrast" | "check" | "apps"
-  | "chevron" | "back" | "updown" | "person" | "people" | "gear" | "server" | "clock" | "shield" | "info" | "x" | "alert" | "link" | "hand" | "code" | "tag" | "copy" | "list" | "timer" | "door" | "badge" | "asterisk";
+  | "chevron" | "back" | "updown" | "person" | "people" | "gear" | "server" | "clock" | "shield" | "info" | "x" | "alert" | "link" | "hand" | "code" | "tag" | "copy" | "list" | "timer" | "door" | "badge" | "asterisk" | "motion";
 
 export function Glyph({ kind, size = 20, weight = 1.8 }: { kind: GlyphKind; size?: number; weight?: number }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: weight, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -282,6 +282,12 @@ export function Glyph({ kind, size = 20, weight = 1.8 }: { kind: GlyphKind; size
           <rect x="3.5" y="13" width="17" height="7" rx="2" />
           <path d="M7.5 7.5h.01M7.5 16.5h.01" strokeWidth={weight * 1.6} />
         </g>
+      )}
+      {kind === "motion" && (
+        <>
+          <circle cx="16" cy="12" r="5" {...p} />
+          <path d="M3 8h5M2 12h5M3 16h5" {...p} />
+        </>
       )}
       {kind === "clock" && (
         <g {...p}>

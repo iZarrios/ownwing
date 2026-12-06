@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { Hono, type Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { streamSSE } from "hono/streaming";
-import { ReplayCache, SignIn, STATE_COOKIE, eventAction, hasScope, ownwingLocale, ownwingTheme, safeNext, verifyOwnWingEvent, verifyOwnWingToken } from "@ownwing/sdk";
+import { ReplayCache, SignIn, STATE_COOKIE, eventAction, hasScope, ownwingLocale, ownwingMotion, ownwingTheme, safeNext, verifyOwnWingEvent, verifyOwnWingToken } from "@ownwing/sdk";
 import type { Translator } from "@ownwing/sdk/i18n";
 import { rank, searchAnswer, searchQuery } from "@ownwing/sdk/search";
 import { serve, serveLive } from "@ownwing/sdk/ui";
@@ -104,7 +104,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     }
     const id = sessions.start({
       sub: claims.sub, usr: claims.usr, name: claims.name ?? claims.usr, roles: claims.scope.split(" "),
-      theme: ownwingTheme(claims.theme) ?? "system", locale: ownwingLocale(claims.locale) ?? null,
+      theme: ownwingTheme(claims.theme) ?? "system", motion: ownwingMotion(claims.motion), locale: ownwingLocale(claims.locale) ?? null,
     });
     setCookie(c, SESSION_COOKIE, id, { path: "/", httpOnly: true, secure, sameSite: "Lax", maxAge: SESSION_SECONDS });
     return c.redirect(r.next, 302);
@@ -132,7 +132,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     if (!r.ok) return c.json({ ok: false, error: r.reason }, 401);
     const action = eventAction(r.event);
     if (action.kind === "revoke") sessions.endAll(action.sub);
-    if (action.kind === "prefs") sessions.setPrefs(action.sub, action.theme, action.locale);
+    if (action.kind === "prefs") sessions.setPrefs(action.sub, action.theme, action.locale, action.motion);
     return c.json({ ok: true }); // an event we don't know is verified, then ignored
   });
 
@@ -152,7 +152,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     const device = typeof body.deviceName === "string" ? body.deviceName.trim().slice(0, 80) : "";
     const id = sessions.start({
       sub: claims.sub, usr: claims.usr, name: claims.name ?? claims.usr, roles: claims.scope.split(" "),
-      theme: ownwingTheme(claims.theme) ?? "system", locale: ownwingLocale(claims.locale) ?? null, device: device || null,
+      theme: ownwingTheme(claims.theme) ?? "system", motion: ownwingMotion(claims.motion), locale: ownwingLocale(claims.locale) ?? null, device: device || null,
     });
     // a bearer for the app (it keeps it in the keychain): the same kind of session a browser keeps in its cookie
     return c.json({ ok: true, session: id, expiresIn: SESSION_SECONDS });
@@ -363,7 +363,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
 
   app.get("*", async (c) => {
     const s = c.get("session");
-    const r = await web.handle(c.req.raw, { person: { sub: s.sub, name: s.name, username: s.usr }, locale: s.locale, theme: s.theme });
+    const r = await web.handle(c.req.raw, { person: { sub: s.sub, name: s.name, username: s.usr }, locale: s.locale, theme: s.theme, motion: s.motion });
     return r ?? c.notFound();
   });
 

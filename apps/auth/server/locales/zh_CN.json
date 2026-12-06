@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "请先暂停账户再将其移除。",
   "err.phone_app_cant_keep_secret": "手机应用无法保存密钥；仅使用 PKCE。",
   "err.pick_at_least_one_thing": "请至少选择此角色可执行的一项操作。",
+  "err.pick_full_or_reduced": "选择完整或精简。",
   "err.pick_one_of_languages_ownwing": "请选择 OwnWing 支持的语言之一。",
   "err.pick_system_light_or_dark": "请选择系统、浅色或深色。",
   "err.profile_no_apps": "你没有日历、提醒事项或通讯录的权限。",

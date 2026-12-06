@@ -1560,7 +1560,7 @@
   "android.settings.face_sign_in_text": "Votre code est conservé sur ce téléphone, protégé par votre empreinte digitale. Saisissez-le une fois pour activer cette option.",
   "android.settings.footer_private_host": "OwnWing · {host} · privé sur votre serveur",
   "android.settings.general": "Général",
-  "android.settings.general_footer": "L'apparence est un seul réglage pour toutes les applications, ici et sur le web.",
+  "android.settings.general_footer": "L'apparence et les animations sont un seul réglage pour toutes les applications, ici et sur le web.",
   "android.settings.groups": "Groupes",
   "android.settings.kind.admin": "Administrateur",
   "android.settings.kind.child": "Enfant",

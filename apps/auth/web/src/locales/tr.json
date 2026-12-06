@@ -266,6 +266,8 @@
   "erase.running.foot": "Her uygulama önce dışa aktarır; her dışa aktarma kaydedilene kadar hiçbir şey silinmez.",
   "erase.title": "Kalıcı olarak kaldır",
   "erase.type": "{username} yazın",
+  "general.animations": "Animasyonlar",
+  "general.animations.foot": "Her OwnWing uygulaması için, burada ve telefonunuzda. Kapalıyken hiçbir şey kaymaz, solmaz veya yakınlaşmaz: değişiklikler anında olur.",
   "general.appearance": "Görünüm",
   "general.appearance.foot": "Her OwnWing uygulaması için, burada ve iPhone'unuzda. Otomatik, cihazı takip eder.",
   "general.language": "Dil",

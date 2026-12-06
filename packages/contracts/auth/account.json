@@ -7,6 +7,7 @@
     "admin": false,
     "mfa": false,
     "locale": "fr",
+    "motion": "reduced",
     "passkeys": 2,
     "devices": [
       { "id": "abc", "name": "iPhone", "kind": "iphone", "createdAt": 1796000000000, "expiresAt": 1811000000000, "lastUsedAt": 1796500000000, "unlock": "faceid", "faceSignIn": true, "stepUp": true },

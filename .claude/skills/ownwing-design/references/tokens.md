@@ -34,7 +34,11 @@ Dark: the same names (`canvas` `oklch(0.13 …)`, `shell` `0.165`, `surface` `0.
   29 px; app tiles 22.5 % of their size.
 - **Shadows**: `shadow-sm`, `shadow-md` (a focused search pill), `shadow-lg` (menus, the sidebar's
   peek, sheets), `shadow-ind` (the black indicator); none on cards in a grouped list.
-- **Motion**: `ease-out` `cubic-bezier(0.23, 1, 0.32, 1)`, 150–300 ms; none with reduced motion.
+- **Motion**: `ease-out` `cubic-bezier(0.23, 1, 0.32, 1)`, 150–300 ms; none with reduced motion:
+  the device's (`prefers-reduced-motion`) or the person's Animations switch, off for every app
+  (`<html data-motion="reduce">`, `packages/contracts/auth/README.md` § Animations). A stylesheet's
+  `prefers-reduced-motion` block has a `[data-motion="reduce"]` twin right under it (change both);
+  a script asks `reduced()` from the app's `motion.tsx`, never `matchMedia` itself.
 - **Spacing** on a 4/8 grid, named: § Spacing and components.
 
 ## iPhone: OwnWingUI `Palette`

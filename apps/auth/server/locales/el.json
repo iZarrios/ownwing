@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Παύστε τον λογαριασμό πριν τον αφαιρέσετε.",
   "err.phone_app_cant_keep_secret": "Μια εφαρμογή κινητού δεν μπορεί να κρατήσει μυστικό· χρησιμοποιεί μόνο PKCE.",
   "err.pick_at_least_one_thing": "Επιλέξτε τουλάχιστον μία ενέργεια που μπορεί να κάνει αυτός ο ρόλος.",
+  "err.pick_full_or_reduced": "Επιλέξτε πλήρες ή μειωμένο.",
   "err.pick_one_of_languages_ownwing": "Επιλέξτε μία από τις γλώσσες που μιλά το OwnWing.",
   "err.pick_system_light_or_dark": "Επιλέξτε σύστημα, φωτεινό ή σκοτεινό.",
   "err.profile_no_apps": "Δεν έχεις Ημερολόγιο, Υπενθυμίσεις ή Επαφές.",

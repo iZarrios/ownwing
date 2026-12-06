@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "ھېساباتنى ئۆچۈرۈشتىن ئاۋال توختىتىڭ.",
   "err.phone_app_cant_keep_secret": "تېلېفون ئەپى مەخپىي ئاچقۇچنى ساقلىيالمايدۇ؛ ئۇ پەقەت PKCE ئىشلىتىدۇ.",
   "err.pick_at_least_one_thing": "بۇ رولنىڭ قىلالايدىغان كەم دېگەندە بىر ئىشنى تاللاڭ.",
+  "err.pick_full_or_reduced": "تولۇق ياكى ئازايتىلغاننى تاللاڭ.",
   "err.pick_one_of_languages_ownwing": "OwnWing قوللايدىغان تىللارنىڭ بىرىنى تاللاڭ.",
   "err.pick_system_light_or_dark": "سىستېما، يورۇق ياكى قاراڭغۇنى تاللاڭ.",
   "err.profile_no_apps": "سىزدە كالېندار، ئەسكەرتكۈچ ياكى ئالاقە كىشىلىرى يوق.",

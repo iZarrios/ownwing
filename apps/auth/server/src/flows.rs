@@ -328,6 +328,7 @@ fn step_up_token(st: &AppState, user: &User, su: &StepUp, acr: &str) -> Result<S
         scope: Some(scopes.join(" ")),
         theme: Some(user.theme().into()),
         locale: user.locale().map(Into::into),
+        motion: user.motion_claim(),
         sid: Some(su.sid.clone()),
         acr: Some(acr.into()),
         act: None,

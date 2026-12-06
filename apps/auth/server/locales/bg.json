@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Поставете профила на пауза, преди да го премахнете.",
   "err.phone_app_cant_keep_secret": "Телефонното приложение не може да пази тайна; използва само PKCE.",
   "err.pick_at_least_one_thing": "Изберете поне едно нещо, което тази роля може да прави.",
+  "err.pick_full_or_reduced": "Изберете пълно или намалено.",
   "err.pick_one_of_languages_ownwing": "Изберете един от езиците, на които говори OwnWing.",
   "err.pick_system_light_or_dark": "Изберете системна, светла или тъмна тема.",
   "err.profile_no_apps": "Нямате Календар, Напомняния или Контакти.",

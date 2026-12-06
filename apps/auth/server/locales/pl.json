@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Wstrzymaj konto przed jego usunięciem.",
   "err.phone_app_cant_keep_secret": "Aplikacja na telefon nie może przechowywać sekretu; używa tylko PKCE.",
   "err.pick_at_least_one_thing": "Wybierz co najmniej jedną czynność, jaką może wykonywać ta rola.",
+  "err.pick_full_or_reduced": "Wybierz pełne lub ograniczone.",
   "err.pick_one_of_languages_ownwing": "Wybierz jeden z języków obsługiwanych przez OwnWing.",
   "err.pick_system_light_or_dark": "Wybierz system, jasny lub ciemny.",
   "err.profile_no_apps": "Nie masz Kalendarza, Przypomnień ani Kontaktów.",

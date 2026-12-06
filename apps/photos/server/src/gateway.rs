@@ -149,6 +149,8 @@ impl Sessions {
         // the person's language arrived later (a database from before has no such column), and so
         // did each session's OwnWing session (`sid`, for the `logout` event)
         let _ = c.execute("ALTER TABLE person ADD COLUMN locale TEXT", []);
+        // and their animations (2026-12-05): "reduced" when they turned them off
+        let _ = c.execute("ALTER TABLE person ADD COLUMN motion TEXT", []);
         crate::spaces::init(&c)?;
         let _ = c.execute("ALTER TABLE session ADD COLUMN sid TEXT", []);
         let s = Sessions { db: Mutex::new(c) };
@@ -157,17 +159,18 @@ impl Sessions {
     }
 
     /// Who a person is and their light or dark, from the OwnWing token they just signed in with.
-    pub fn remember(&self, sub: &str, name: Option<&str>, username: Option<&str>, theme: &str, locale: Option<&str>) {
+    pub fn remember(&self, sub: &str, name: Option<&str>, username: Option<&str>, theme: &str, locale: Option<&str>, motion: &str) {
         let _ = self.db.lock().unwrap().execute(
-            "INSERT INTO person(sub, name, username, theme, locale, updated_at) VALUES(?1,?2,?3,?4,?5,?6)
-             ON CONFLICT(sub) DO UPDATE SET name=COALESCE(excluded.name, name), username=COALESCE(excluded.username, username), theme=excluded.theme, locale=excluded.locale, updated_at=excluded.updated_at",
-            params![sub, name, username, theme, locale, now()],
+            "INSERT INTO person(sub, name, username, theme, locale, motion, updated_at) VALUES(?1,?2,?3,?4,?5,?6,?7)
+             ON CONFLICT(sub) DO UPDATE SET name=COALESCE(excluded.name, name), username=COALESCE(excluded.username, username), theme=excluded.theme, locale=excluded.locale, motion=excluded.motion, updated_at=excluded.updated_at",
+            params![sub, name, username, theme, locale, motion, now()],
         );
     }
 
-    /// OwnWing's `prefs` event: the person's new light or dark and language, for every session
-    /// of theirs. `locale`: None keeps theirs (the event didn't say), Some(None) is automatic.
-    pub fn set_prefs(&self, sub: &str, theme: &str, locale: Option<Option<&str>>) {
+    /// OwnWing's `prefs` event: the person's new light or dark, language and animations, for
+    /// every session of theirs. `locale`: None keeps theirs (the event didn't say), Some(None) is
+    /// automatic. `motion`: None keeps theirs.
+    pub fn set_prefs(&self, sub: &str, theme: &str, locale: Option<Option<&str>>, motion: Option<&str>) {
         let db = self.db.lock().unwrap();
         let _ = db.execute(
             "INSERT INTO person(sub, theme, updated_at) VALUES(?1,?2,?3) ON CONFLICT(sub) DO UPDATE SET theme=excluded.theme, updated_at=excluded.updated_at",
@@ -176,6 +179,15 @@ impl Sessions {
         if let Some(l) = locale {
             let _ = db.execute("UPDATE person SET locale=?2 WHERE sub=?1", params![sub, l]);
         }
+        if let Some(m) = motion {
+            let _ = db.execute("UPDATE person SET motion=?2 WHERE sub=?1", params![sub, m]);
+        }
+    }
+
+    /// A person's animations: "full" or "reduced".
+    pub fn motion(&self, sub: &str) -> &'static str {
+        let m: Option<String> = self.db.lock().unwrap().query_row("SELECT motion FROM person WHERE sub=?1", [sub], |r| r.get(0)).optional().ok().flatten().flatten();
+        ownwing_id::motion_of(m.as_deref())
     }
 
     /// A person's name, username, light or dark and language, as `/api/session` gives them to the page.
@@ -469,7 +481,7 @@ impl signin::Store for Gateway {
             let (_, data, _) = person_dirs(&self.paths, &p.sub, &p.username)?;
             let _ = std::fs::write(data.join("username"), &p.username);
         }
-        self.sessions.remember(&c.sub, c.name.as_deref(), c.usr.as_deref(), ownwing_id::theme_of(c.theme.as_deref()), ownwing_id::locale_of(c.locale.as_deref()).as_deref());
+        self.sessions.remember(&c.sub, c.name.as_deref(), c.usr.as_deref(), ownwing_id::theme_of(c.theme.as_deref()), ownwing_id::locale_of(c.locale.as_deref()).as_deref(), ownwing_id::motion_of(c.motion.as_deref()));
         self.sessions.create(&p, device, c.sid.as_deref())
     }
     fn end(&self, token: &str) {
@@ -485,8 +497,8 @@ impl signin::Store for Gateway {
                 let n = self.sessions.logout(&sub, &sid);
                 info!("OwnWing: {n} sessions of {sub} signed out");
             }
-            OwnWingEvent::Prefs { sub, theme, locale } => {
-                self.sessions.set_prefs(&sub, theme, locale.as_ref().map(|l| l.as_deref()));
+            OwnWingEvent::Prefs { sub, theme, locale, motion } => {
+                self.sessions.set_prefs(&sub, theme, locale.as_ref().map(|l| l.as_deref()), motion);
                 info!("OwnWing: {sub} now uses {theme}");
             }
             // a newer OwnWing may say more; Photos ignores what it doesn't know (never a revoke)
@@ -625,6 +637,7 @@ async fn answer(State(gw): St, mut req: Request) -> Response {
             let (name, username, theme, locale) = gw.sessions.profile(&p.sub);
             v["theme"] = json!(theme);
             v["locale"] = json!(locale);
+            v["motion"] = json!(gw.sessions.motion(&p.sub));
             v["user"] = json!({ "name": name, "username": username, "sub": p.sub });
             // what living together this person takes part in (spaces.rs)
             v["sharing"] = json!(p.can("shared"));
@@ -1167,6 +1180,14 @@ pub(crate) mod tests {
         assert_eq!(call(&gw, "POST", "/auth/events", None, Some(json!({ "token": prefs("dark") }))).await.0, StatusCode::OK);
         assert_eq!(call(&gw, "GET", "/api/session", Some(&sara), None).await.1["theme"], "dark");
         assert_eq!(call(&gw, "GET", "/api/session", Some(&owner), None).await.1["theme"], "system", "only hers");
+        // her animations: on until a prefs event (or a token) says reduced; an event without it keeps hers
+        assert_eq!(call(&gw, "GET", "/api/session", Some(&sara), None).await.1["motion"], "full");
+        let still = signed(&key, &json!({ "iss": "https://ownwing.ownwing.localhost", "sub": "u_abcdefgh23", "aud": "photos", "iat": n, "exp": n + 300, "jti": auth::random_token(16), "evt": "prefs", "theme": "dark", "motion": "reduced" }));
+        assert_eq!(call(&gw, "POST", "/auth/events", None, Some(json!({ "token": still }))).await.0, StatusCode::OK);
+        assert_eq!(call(&gw, "GET", "/api/session", Some(&sara), None).await.1["motion"], "reduced");
+        assert_eq!(call(&gw, "POST", "/auth/events", None, Some(json!({ "token": prefs("dark") }))).await.0, StatusCode::OK);
+        assert_eq!(call(&gw, "GET", "/api/session", Some(&sara), None).await.1["motion"], "reduced");
+        assert_eq!(call(&gw, "GET", "/api/session", Some(&owner), None).await.1["motion"], "full", "only hers");
         // a second phone of hers signs in with a themed token: every session of hers follows it
         let mut c = json!({ "iss": "https://ownwing.ownwing.localhost", "sub": "u_abcdefgh23", "usr": "sara", "name": "Sara", "aud": "photos", "iat": n, "exp": n + 300, "jti": auth::random_token(16), "auth_time": n - 10, "amr": ["device"], "scope": "library shared", "theme": "light" });
         let (_, _, set) = call(&gw, "POST", "/api/auth/phone", None, Some(json!({ "token": signed(&key, &c) }))).await;
@@ -1482,7 +1503,7 @@ pub(crate) mod tests {
         real_library(&mut gw, &root, "_shared", p.users_root.join("_family/Shared Albums")).await;
         // the gateway knows who they are (their usernames name their libraries)
         for (sub, usr) in [(SARA, "sara"), (TOM, "tom")] {
-            gw.sessions.remember(sub, Some(usr), Some(usr), "system", None);
+            gw.sessions.remember(sub, Some(usr), Some(usr), "system", None, "full");
             gw.sessions.db.lock().unwrap().execute("INSERT INTO session(token_hash, sub, username, scopes, created_at, last_seen, expires_at, checked_at) VALUES(?1,?2,?3,'library shared',0,0,9999999999,0)", rusqlite::params![format!("t-{sub}"), sub, usr]).unwrap();
         }
         Together { gw: Arc::new(gw), key, sara, tom }

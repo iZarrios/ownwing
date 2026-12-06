@@ -749,6 +749,7 @@ fn mint(st: &AppState, user: &User, aud: &str, scopes: &[String], auth_time: i64
             scope: Some(scopes.join(" ")),
             theme: Some(user.theme().into()),
             locale: user.locale().map(Into::into),
+            motion: user.motion_claim(),
             sid: Some(agent.sid()),
             acr: None,
             act: Some(Act { sub: format!("agent:{}", agent.client_id), name: Some(agent.name.clone()) }),

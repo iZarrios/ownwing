@@ -171,6 +171,21 @@ extension OwnWingID {
         _ = try await call("PUT", "/api/prefs", body: ["theme": theme], as: R.self)
     }
 
+    // --- animations, for every app ---
+
+    /// This person's animations for the whole suite: "full" or "reduced" (nil from an OwnWing
+    /// that doesn't keep them yet).
+    public func motion() async throws -> String? {
+        struct R: Decodable { let motion: String? }
+        return try await call("GET", "/api/prefs", as: R.self).motion
+    }
+
+    /// Turns animations on ("full") or off ("reduced") for every app (OwnWing tells the web apps too).
+    public func setMotion(_ motion: String) async throws {
+        struct R: Decodable { let theme: String }
+        _ = try await call("PUT", "/api/prefs", body: ["motion": motion], as: R.self)
+    }
+
     /// This person's language for every app (a BCP 47 tag), nil for automatic.
     public func locale() async throws -> String? {
         struct R: Decodable { let locale: String? }

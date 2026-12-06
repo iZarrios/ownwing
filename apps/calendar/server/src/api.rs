@@ -479,7 +479,10 @@ async fn callback(State(app): St, method: Method, headers: HeaderMap, Query(q): 
     };
     let old = session::token_of(&headers);
     match app.sessions.create(&person, old.as_deref(), Some(ownwing::token::theme_of(claims.theme.as_deref())), locale_of(claims.locale.as_deref())) {
-        Ok(tok) => found(&next, &[session::session_cookie(&tok, secure), session::clear_state(secure)]),
+        Ok(tok) => {
+            app.sessions.set_motion(&person.sub, ownwing::token::motion_of(claims.motion.as_deref()));
+            found(&next, &[session::session_cookie(&tok, secure), session::clear_state(secure)])
+        }
         Err(e) => {
             let e = ApiError::from(e);
             fail(e.0, e.1)
@@ -505,6 +508,7 @@ async fn exchange(State(app): St, headers: HeaderMap, Json(b): Json<Value>) -> R
     let p = person_of(&c)?;
     let old = session::token_of(&headers);
     let t = app.sessions.create(&p, old.as_deref(), Some(ownwing::token::theme_of(c.theme.as_deref())), locale_of(c.locale.as_deref()))?;
+    app.sessions.set_motion(&p.sub, ownwing::token::motion_of(c.motion.as_deref()));
     Ok(Json(json!({ "token": t, "person": p })))
 }
 
@@ -527,8 +531,11 @@ async fn ownwing_event(State(app): St, Json(b): Json<Value>) -> R<Json<Value>> {
             app.sessions.revoke(&sub);
             app.subs.revoked(&sub);
         }
-        OwnWingEvent::Prefs { sub, theme, locale } => {
+        OwnWingEvent::Prefs { sub, theme, locale, motion } => {
             app.sessions.set_theme(&sub, theme);
+            if let Some(m) = motion {
+                app.sessions.set_motion(&sub, m);
+            }
             if let Some(l) = locale {
                 app.sessions.set_locale(&sub, locale_of(Some(&l)));
             }
@@ -549,11 +556,12 @@ async fn logout(State(app): St, headers: HeaderMap) -> Response {
 
 async fn me(State(app): St, headers: HeaderMap, Me(w, which): Me) -> R<Json<Value>> {
     let theme = app.sessions.theme(&w.sub);
+    let motion = app.sessions.motion(&w.sub);
     let locale = app.sessions.locale(&w.sub);
     let p = session::token_of(&headers).and_then(|t| app.sessions.person(&t)).ok_or_else(|| ApiError(StatusCode::UNAUTHORIZED, "".into()))?;
     let settings = app.store.settings(&w.sub);
     Ok(Json(json!({
-        "person": p, "scopes": p.scopes, "app": which.id(), "theme": theme, "locale": locale,
+        "person": p, "scopes": p.scopes, "app": which.id(), "theme": theme, "locale": locale, "motion": motion,
         "dav": { "url": format!("{}/dav/", app.public_url(which)), "username": w.username },
         "settings": settings,
     })))

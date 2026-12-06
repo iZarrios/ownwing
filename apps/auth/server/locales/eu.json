@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Geldiarazi kontua kendu aurretik.",
   "err.phone_app_cant_keep_secret": "Telefono-aplikazio batek ezin du sekreturik gorde; PKCE bakarrik erabiltzen du.",
   "err.pick_at_least_one_thing": "Aukeratu rol honek egin dezakeen gutxienez gauza bat.",
+  "err.pick_full_or_reduced": "Aukeratu osoa edo murriztua.",
   "err.pick_one_of_languages_ownwing": "Aukeratu OwnWingek hitz egiten dituen hizkuntzetako bat.",
   "err.pick_system_light_or_dark": "Aukeratu sistema, argia edo iluna.",
   "err.profile_no_apps": "Ez duzu Egutegirik, Gogorarazpenik edo Kontakturik.",

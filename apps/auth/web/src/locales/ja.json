@@ -266,6 +266,8 @@
   "erase.running.foot": "各アプリがまず書き出します。すべての書き出しが保存されるまで、何も消去されません。",
   "erase.title": "完全に削除",
   "erase.type": "{username}と入力",
+  "general.animations": "アニメーション",
+  "general.animations.foot": "OwnWingのすべてのアプリで、ここでもiPhoneでも適用されます。オフの場合、スライド、フェード、ズームは行われず、変更は即座に反映されます。",
   "general.appearance": "外観",
   "general.appearance.foot": "すべてのOwnWingアプリに適用されます。ここでも、iPhoneでも。自動はデバイスの設定に従います。",
   "general.language": "言語",

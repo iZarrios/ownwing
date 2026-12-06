@@ -266,6 +266,8 @@
   "erase.running.foot": "각 앱이 먼저 내보냅니다. 모든 내보내기가 저장되기 전까지는 아무것도 삭제되지 않습니다.",
   "erase.title": "영구 삭제",
   "erase.type": "{username} 입력",
+  "general.animations": "애니메이션",
+  "general.animations.foot": "모든 OwnWing 앱에 대해, 이 화면과 휴대폰에서 적용됩니다. 끄면 슬라이드, 페이드, 확대 효과 없이 변경 사항이 즉시 적용됩니다.",
   "general.appearance": "모양",
   "general.appearance.foot": "모든 OwnWing 앱에 적용되며, 이 기기와 iPhone 모두 해당합니다. 자동은 기기 설정을 따릅니다.",
   "general.language": "언어",

@@ -42,7 +42,7 @@ NAMES = [
     "keyboard_arrow_right", "language", "light_mode", "lightbulb", "link", "link_off", "list",
     "local_cafe", "local_fire_department", "location_on", "lock", "lock_open", "logout", "mail",
     "map", "medication", "memory", "menu", "menu_book", "mic", "more_horiz", "more_vert",
-    "motion_photos_on", "move_to_inbox", "my_location", "movie", "music_note", "notes", "notifications",
+    "motion_blur", "motion_photos_on", "move_to_inbox", "my_location", "movie", "music_note", "notes", "notifications",
     "open_in_new", "palette", "password", "pause", "payments", "person", "person_add",
     "pets", "phone_android", "photo_album", "photo_camera", "photo_library", "picture_as_pdf",
     "pie_chart", "play_arrow", "power_settings_new", "print", "public", "push_pin",

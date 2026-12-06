@@ -265,6 +265,8 @@
   "erase.running.foot": "Każda aplikacja najpierw eksportuje; nic nie zostanie wymazane, dopóki wszystkie eksporty nie zostaną zapisane.",
   "erase.title": "Usuń trwale",
   "erase.type": "Wpisz {username}",
+  "general.animations": "Animacje",
+  "general.animations.foot": "Dla każdej aplikacji OwnWing, tutaj i na telefonie. Gdy wyłączone, nic się nie przesuwa, nie zanika i nie powiększa: zmiany następują od razu.",
   "general.appearance": "Wygląd",
   "general.appearance.foot": "Dla każdej aplikacji OwnWing, tutaj i na iPhonie. Automatyczny podąża za urządzeniem.",
   "general.language": "Język",

@@ -266,6 +266,8 @@
   "erase.running.foot": "Setiap aplikasi mengekspor lebih dulu; tidak ada yang dihapus sampai semua ekspor tersimpan.",
   "erase.title": "Hapus Selamanya",
   "erase.type": "Ketik {username}",
+  "general.animations": "Animasi",
+  "general.animations.foot": "Untuk setiap aplikasi OwnWing, di sini dan di ponsel Anda. Saat nonaktif, tidak ada yang bergeser, memudar, atau membesar: perubahan terjadi seketika.",
   "general.appearance": "Tampilan",
   "general.appearance.foot": "Untuk setiap aplikasi OwnWing, di sini dan di iPhone Anda. Otomatis mengikuti perangkat.",
   "general.language": "Bahasa",

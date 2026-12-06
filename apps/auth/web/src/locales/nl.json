@@ -259,6 +259,8 @@
   "erase.running.foot": "Elke app exporteert eerst; er wordt niets gewist voordat elke export is opgeslagen.",
   "erase.title": "Definitief verwijderen",
   "erase.type": "Typ {username}",
+  "general.animations": "Animaties",
+  "general.animations.foot": "Voor elke OwnWing-app, hier en op je telefoon. Uit: niets schuift, vervaagt of zoomt, wijzigingen gebeuren meteen.",
   "general.appearance": "Weergave",
   "general.appearance.foot": "Voor elke OwnWing-app, hier en op uw iPhone. Automatisch volgt het apparaat.",
   "general.language": "Taal",

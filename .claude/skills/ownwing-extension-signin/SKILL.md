@@ -40,7 +40,7 @@ again silently with the new scope.
 ## Events (`POST /auth/events`, manifest `auth.events`)
 
 JSON only (415 otherwise), `{token}`; verify with your client id as audience and the same
-`ReplayCache`; then `revoke` → end every session of `sub`; `prefs` → set `theme` (and `locale`) on
+`ReplayCache`; then `revoke` → end every session of `sub`; `prefs` → set `theme` (and `locale`, `motion`) on
 their sessions; `logout` → end the session `sid` (only apps marked `sessionLogout` get it); anything
 else → 200 and ignore. Bad token → 401. OwnWing retries for 24 h.
 

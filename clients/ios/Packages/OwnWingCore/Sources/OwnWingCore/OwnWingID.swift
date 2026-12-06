@@ -109,6 +109,9 @@ public actor OwnWingID {
         /// their language for every app, a BCP 47 tag; nil = automatic (the phone follows its own
         /// language). packages/contracts/auth/README.md § Languages.
         public let locale: String?
+        /// their animations for every app: "full" or "reduced" (off); nil from an OwnWing that
+        /// doesn't keep them yet. packages/contracts/auth/README.md § Animations.
+        public let motion: String?
         public var this: Device? { devices.first { $0.id == deviceId } }
         public var others: [Device] { devices.filter { $0.id != deviceId } }
     }

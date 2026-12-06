@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing slutter å beskytte den. Fjern også kodesnutten fra proxyen din, ellers kommer ingen inn.
 2gjpy325	Flytt til en mappe…
 2gndq7ce	Del · {size}
+2grihreq	Utseende og animasjoner er én innstilling for hver app, her og på nettet. Redusert bevegelse er på i iOS-innstillingene, så OwnWing holder seg i ro på denne iPhonen.
 2gtke66q	Ny hendelse
 2gvvsev5	Siste flyttinger
 2hdd2z6z	Hver {n}. {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Legg til adressen til denne serveren i Innstillinger.
 5khkhgpq	Merk som privat
 5ktyo6zz	Ingenting privat ennå. Photos merker ID-dokumenter og kort det leser; du kan merke et hvilket som helst bilde fra detaljene.
+5kzmawud	For hver OwnWing-app, her og på telefonen din. Når av, glir, tones eller zoomes det ingenting: endringer skjer med én gang.
 5lezwsnu	{actor} endret kontoen til {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikoner
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# resultat} other {# resultater}}
 fmzlhnwl	Bruk en annen server
 fn4dv4k6	hørt fra {when}
 fna6dihj	Til {folder}, og blir liggende der mens sorteringen ikke arkiverer.
+fnnh5snm	Velg full eller redusert.
 fnpmi3sn	Skjul fullførte
 fnwu3vci	Kan ikke gå tilbake til {app}
 foopo63h	Opptatt
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} er allerede en app.
 fxybua77	Ingen treff
 fy5pte5g	Åpner filene dine…
 fyegxna6	Legg til i Notater
+fykhsub6	Utseende og animasjoner er én innstilling for alle apper, her og på nettet. Reduser bevegelse er på i Systeminnstillinger, så OwnWing holder seg i ro på denne Macen.
 fz6f447b	Last ned denne versjonen
 fzafqbr2	{count} i Å gjennomgå. Gå gjennom dem én etter én med modellens vurdering av hvert, eller velg flere nedenfor og velg Arkiver som.
 fzdaa2s6	Sluttid
@@ -2089,6 +2093,7 @@ jck7omlx	Ikke angitt
 jckttumb	kalender, kontakter, påminnelser, CalDAV, CardDAV, telefonsynkronisering
 jcl6ol4c	{who} gjenopprettet en tidligere versjon av {item}
 jcnz67d3	Nytt mappenavn
+jcujxagl	Utseende og animasjoner er én innstilling for hver app, her og på nettet.
 jcutbxm6	Ny kontakt
 jcyrwnll	Gitt nytt navn “{name}”
 jdm6ndp3	Synkroniser med Android-apper
@@ -3259,6 +3264,7 @@ roxryq5k	OwnWing-rollen din tillater ikke sletting av bilder for godt så raskt.
 rp5pwcu5	Skrevet inn i hver fils egen metadata, så Files, Finder og alle andre apper ser den nye datoen. En kopi av hver fil beholdes i 30 dager.
 rpsunppr	Satt på pause i OwnWing Photos
 rpujoefs	Serveradresse
+rpwhorbj	Utseende og animasjoner er én innstilling for hver app, her og på nettet. Haptikk gjelder for denne iPhonen.
 rpwvmsco	Etter dato
 rq5imb7s	Egne kalendere
 rrho6wvs	Denne uken

@@ -305,7 +305,7 @@ fun AdaptiveScreen(
     val ambientShown = !inSheet && (model.phase as? Phase.Ready)?.doc?.let { app.ownwing.adaptive.AmbientSpec.of(it.raw["ambient"]) } != null
     val ambientLight = ambientShown && AmbientLook.light(context, model.ext.id, isPreview()).value
     model.env.colorScheme.value = if (ambientShown) (if (ambientLight) "light" else "dark") else if (p.isDark) "dark" else "light"
-    model.env.reducedMotion.value = remember(context) { runCatching { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }.getOrDefault(false) }
+    model.env.reducedMotion.value = app.ownwing.ui.LocalReducedMotion.current || remember(context) { runCatching { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }.getOrDefault(false) }
     LaunchedEffect(model) {
         while (model.env.ticking) {
             model.env.now.value = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString()

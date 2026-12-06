@@ -40,7 +40,7 @@ export interface WebRendererOptions {
 export interface WebRenderer {
   /** The renderer's answer to `req`, or null when the path isn't one of its own (`/`, `/__ow/config`, `/__ow/sw.js`, its files). Call it
    * after the sign-in check: it serves no person's data, but the page has no use signed out. */
-  handle(req: Request, who?: { person?: WebPerson; locale?: string | null; theme?: "light" | "dark" | "system" }): Promise<Response | null>;
+  handle(req: Request, who?: { person?: WebPerson; locale?: string | null; theme?: "light" | "dark" | "system"; motion?: "full" | "reduced" }): Promise<Response | null>;
   /** the page's Content-Security-Policy ([`rendererCsp`] of these options): give the extension's other answers the same */
   csp: string;
 }
@@ -90,7 +90,7 @@ export function webRenderer(opts: WebRendererOptions): WebRenderer {
       const url = new URL(req.url);
       const p = url.pathname;
       if (p === "/__ow/config") {
-        const body = JSON.stringify({ entry: opts.entry, accessory: opts.accessory, live: opts.live, app: opts.app, person: who.person, locale: who.locale ?? undefined, theme: who.theme, mapStyle: opts.mapStyle });
+        const body = JSON.stringify({ entry: opts.entry, accessory: opts.accessory, live: opts.live, app: opts.app, person: who.person, locale: who.locale ?? undefined, theme: who.theme, motion: who.motion, mapStyle: opts.mapStyle });
         return new Response(body, { headers: { ...COMMON, "Content-Type": "application/json", "Cache-Control": "no-store" } });
       }
       if (p === "/__ow/sw.js") {

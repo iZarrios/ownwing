@@ -1,6 +1,6 @@
 //! packages/contracts/auth/vectors.json: every implementation runs them (packages/contracts/auth/README.md).
 use ownwing::agent::verify_agent_token;
-use ownwing::token::{OwnWingEvent, MemorySpent, parse_key, theme_of, verify_event, verify_token};
+use ownwing::token::{OwnWingEvent, MemorySpent, motion_of, parse_key, theme_of, verify_event, verify_token};
 
 fn vectors() -> serde_json::Value {
     let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../contracts/auth/vectors.json");
@@ -49,7 +49,8 @@ fn events() {
         if let Ok(e) = got {
             match name {
                 "revoke" => assert_eq!(e.action(), OwnWingEvent::Revoke { sub: "u_abcdefgh23".into() }),
-                n if n.starts_with("prefs") => assert_eq!(e.action(), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None }),
+                "prefs (light or dark)" => assert_eq!(e.action(), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: None }),
+                "prefs (animations off)" => assert_eq!(e.action(), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: Some("reduced") }),
                 n => panic!("{n}: a valid event the test doesn't know"),
             }
             assert_eq!(verify_event(&key, issuer, aud, tok, now, &spent).unwrap_err(), "event already used");
@@ -74,6 +75,9 @@ fn single_use_scopes_theme_and_step_up() {
     assert_eq!(theme_of(themed.theme.as_deref()), "dark");
     assert!(themed.has_scope("library") && !themed.has_scope("purge"));
     assert_eq!((theme_of(None), theme_of(Some("sepia"))), ("system", "system"));
+    assert_eq!(motion_of(themed.motion.as_deref()), "full", "no claim = animations on");
+    let still = run(&find("member with animations off"), &MemorySpent::default()).unwrap();
+    assert_eq!((motion_of(still.motion.as_deref()), motion_of(Some("slow"))), ("reduced", "full"));
 
     let step = find("step-up token (acr, fresh auth_time)");
     let c = run(&step, &MemorySpent::default()).unwrap();

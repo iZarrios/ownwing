@@ -266,6 +266,8 @@
   "erase.running.foot": "Kila programu inasafirisha kwanza; hakuna kinachofutwa hadi kila usafirishaji uhifadhiwe.",
   "erase.title": "Ondoa kabisa",
   "erase.type": "Andika {username}",
+  "general.animations": "Uhuishaji",
+  "general.animations.foot": "Kwa kila programu ya OwnWing, hapa na kwenye simu yako. Ikizimwa, hakuna kitu kinachoteleza, kufifia au kukuzwa: mabadiliko hutokea mara moja.",
   "general.appearance": "Muonekano",
   "general.appearance.foot": "Kwa kila programu ya OwnWing, hapa na kwenye iPhone yako. Otomatiki hufuata kifaa.",
   "general.language": "Lugha",

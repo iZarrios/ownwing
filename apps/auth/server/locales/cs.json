@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Před odstraněním účet pozastavte.",
   "err.phone_app_cant_keep_secret": "Aplikace v telefonu neumí uchovat tajemství; používá jen PKCE.",
   "err.pick_at_least_one_thing": "Vyberte alespoň jednu věc, kterou může tato role dělat.",
+  "err.pick_full_or_reduced": "Vyberte plné nebo omezené.",
   "err.pick_one_of_languages_ownwing": "Vyberte jeden z jazyků, kterými OwnWing mluví.",
   "err.pick_system_light_or_dark": "Vyberte systémový, světlý nebo tmavý režim.",
   "err.profile_no_apps": "Nemáte Kalendář, Připomínky ani Kontakty.",

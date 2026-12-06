@@ -266,6 +266,8 @@
   "erase.running.foot": "ແຕ່ລະແອັບສົ່ງອອກກ່ອນ; ຈະບໍ່ມີການລຶບຫຍັງຈົນກວ່າທຸກການສົ່ງອອກຈະຖືກບັນທຶກ.",
   "erase.title": "ລຶບຖາວອນ",
   "erase.type": "ພິມ {username}",
+  "general.animations": "ອະນິເມຊັນ",
+  "general.animations.foot": "ສຳລັບທຸກແອັບ OwnWing, ທັງຢູ່ນີ້ ແລະ ໃນໂທລະສັບຂອງທ່ານ. ເມື່ອປິດ ຈະບໍ່ມີການເລື່ອນ, ຈາງຫາຍ ຫຼື ຊູມ: ການປ່ຽນແປງເກີດຂຶ້ນທັນທີ.",
   "general.appearance": "ຮູບລັກສະນະ",
   "general.appearance.foot": "ສຳລັບທຸກແອັບ OwnWing, ທັງບ່ອນນີ້ ແລະ ໃນ iPhone ຂອງທ່ານ. ອັດຕະໂນມັດຈະເຮັດຕາມອຸປະກອນ.",
   "general.language": "ພາສາ",

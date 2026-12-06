@@ -266,6 +266,8 @@
   "erase.running.foot": "Minden alkalmazás előbb exportál; semmi sem törlődik, amíg minden export nincs elmentve.",
   "erase.title": "Végleges eltávolítás",
   "erase.type": "Írja be: {username}",
+  "general.animations": "Animációk",
+  "general.animations.foot": "Minden OwnWing-alkalmazáshoz, itt és a telefonon. Kikapcsolt állapotban semmi nem csúszik, nem halványul el és nem nagyítódik: a változások azonnal történnek.",
   "general.appearance": "Megjelenés",
   "general.appearance.foot": "Minden OwnWing alkalmazáshoz, itt és az iPhone-on. Az automatikus az eszközt követi.",
   "general.language": "Nyelv",

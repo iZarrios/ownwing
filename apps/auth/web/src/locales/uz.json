@@ -265,6 +265,8 @@
   "erase.running.foot": "Har bir ilova avval eksport qiladi; barcha eksportlar saqlanmaguncha hech narsa o‘chirilmaydi.",
   "erase.title": "Butunlay olib tashlash",
   "erase.type": "{username} ni kiriting",
+  "general.animations": "Animatsiyalar",
+  "general.animations.foot": "Har bir OwnWing ilovasi uchun, bu yerda va telefoningizda. O'chirilganda hech narsa surilmaydi, xiralashmaydi yoki kattalashmaydi: o'zgarishlar darhol yuz beradi.",
   "general.appearance": "Ko'rinish",
   "general.appearance.foot": "Har bir OwnWing ilovasi uchun, bu yerda va iPhone'ingizda. Avtomatik qurilmaga moslashadi.",
   "general.language": "Til",

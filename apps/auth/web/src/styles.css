@@ -728,6 +728,10 @@ button.row:disabled { cursor: default; color: var(--ink-3); }
   .pressable:active:not(:disabled), .btn:active:not(:disabled), .home-card:active { scale: none; }
   .spinner { animation-duration: 1.6s !important; }
 }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+:root[data-motion="reduce"] .pressable:active:not(:disabled), :root[data-motion="reduce"] .btn:active:not(:disabled), :root[data-motion="reduce"] .tile:active { scale: none; }
+:root[data-motion="reduce"] .spinner { animation-duration: 1.6s !important; }
 
 /* Right to left (ar, fa, ug; the ownwing-i18n skill): arrows that mean "forward" or "back" turn round */
 [dir="rtl"] .chev svg, [dir="rtl"] .page-head .back svg, [dir="rtl"] .more-chev,

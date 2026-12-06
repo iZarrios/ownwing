@@ -28,5 +28,6 @@
     "used": 12635968
   },
   "theme": "system",
+  "motion": "full",
   "trashDays": 30
 }

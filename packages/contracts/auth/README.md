@@ -46,6 +46,7 @@ payload = {
   "scope": "library purge links shared",   // what they may do in this app: space-separated, never empty
   "theme": "system" | "light" | "dark",    // their light or dark for every app (absent = system)
   "locale": "fr" | "zh-Hans-CN" | …,       // their language for every app, BCP 47 (absent = automatic)
+  "motion": "reduced",                     // they turned animations off, for every app (absent = full)
   "sid": "b_<browser>" | "d_<device>",     // the OwnWing session it came from
   "acr": "bio" | "passcode",               // step-up tokens only (below)
   "act": {"sub": "agent:<client id>", "name": "Claude Code"},   // a coding agent's token only (§ Coding agents)
@@ -119,7 +120,7 @@ POST /oauth/token   (application/x-www-form-urlencoded, or JSON)
   → {access_token: "hat_…", token_type: "Bearer", expires_in, id_token, scope, refresh_token?: "hrt_…"}
   → 400 {error: invalid_grant | invalid_request | unsupported_grant_type | invalid_target | unauthorized_client,
          error_description}; 401 invalid_client; 403 access_denied (exchange: not their app)
-GET|POST /oauth/userinfo   Bearer <access token> → {sub, name, preferred_username, usr, kind, theme, locale?}
+GET|POST /oauth/userinfo   Bearer <access token> → {sub, name, preferred_username, usr, kind, theme, locale?, motion?}
 POST /oauth/revoke          client + token (RFC 7009) → 200 {} always. The phone's refresh token = it signs out.
 GET  /oauth/logout?client_id|id_token_hint&post_logout_redirect_uri=<exactly registered>&state
                             signs this browser out of OwnWing, then back (or /signin)
@@ -277,8 +278,9 @@ OwnWing tells the apps, server to server, at each application's `eventsUrl`:
 POST <eventsUrl>/auth/events {token}    over the stack's Docker network
 token payload = {"iss","sub","aud":"<app>","iat","exp","jti","evt", …}   same key, lifetime ≤ 300 s
   evt "revoke"                          drop every session of `sub` (they sign in again silently if they still may)
-  evt "prefs", "theme", "locale"        their light or dark and language, for every session of theirs
-                                        (locale: a BCP 47 tag, "" = automatic; absent from an older OwnWing)
+  evt "prefs", "theme", "locale",       their light or dark, language and animations, for every session
+      "motion"                          of theirs (locale: a BCP 47 tag, "" = automatic; motion: "full" or
+                                        "reduced"; an app keeps what it has for one the event leaves out)
   evt "logout", "sid"                   drop the one session `sid` (only apps marked sessionLogout get it)
   → 200 {ok:true}                       the app verified it (signature, iss, aud, lifetime, single-use jti)
 ```
@@ -298,6 +300,25 @@ pages, and takes `prefs` events. `GET /api/prefs → {theme}`, `PUT /api/prefs {
 session or the phone's bearer). Web apps paint first from their own `localStorage['ownwing-theme']`; the
 iPhone's modules follow `ownwing.appearance` and set no colour scheme of their own.
 
+## Animations, for every app
+
+One switch for the whole suite (2026-12-05), set in OwnWing (web: Settings › General › Animations;
+the phones: Settings › General › Animations). `motion` is `"full"` (the default) or `"reduced"`:
+reduced means nothing moves in any app, changes happen at once (an app may cross-fade). The device's
+own reduced-motion setting still wins on that device: an app is still when either says so.
+
+- Tokens carry `"motion": "reduced"` **only when animations are off**; so does `/oauth/userinfo`.
+  Absent = full.
+- `GET /api/prefs → {theme, locale, motion}`, `PUT /api/prefs {motion}` (`"full"` or `"reduced"`,
+  anything else 400 and nothing in the request is changed). `/api/me` and `/api/account` carry `motion`.
+- Every change sends the `prefs` event with `motion` beside `theme` and `locale`.
+- An app keeps it with the person's session, as it keeps `theme`, and serves it to its own pages
+  (`motion` in `/api/me`, Photos' `/api/session`, the adaptive renderer's `/__ow/config`). A web page
+  sets `<html data-motion="reduce">` (first paint from `localStorage['ownwing-motion']`): its
+  stylesheet's `[data-motion="reduce"]` rules mirror its `prefers-reduced-motion` ones, and its
+  scripts ask one `reduced()`. The phones keep it as `ownwing.motion`. The SDKs: `ownwingMotion`
+  (TypeScript), `motion_of` (Rust), `Claims.motion` (Swift).
+
 ## Languages, for every app
 
 One language per person for the whole suite (2026-12-01), set in OwnWing (web: Settings › General ›
@@ -307,7 +328,7 @@ Language, Automatic first, then each language by its own name). Kept as a BCP 47
 - Tokens carry it as the standard OIDC `locale` claim, **only when the person picked one**; so does
   `/oauth/userinfo`. Absent = automatic: a web app follows the browser's `Accept-Language`, the iPhone
   its own language.
-- `GET /api/prefs → {theme, locale}`, `PUT /api/prefs {theme?, locale?}` (at least one; `locale`
+- `GET /api/prefs → {theme, locale, motion}`, `PUT /api/prefs {theme?, locale?, motion?}` (at least one; `locale`
   a tag from the list or `""` for automatic, anything else 400). `/api/me` and `/api/account` carry
   `locale` (null = automatic).
 - Every change sends one `prefs` event with both `theme` and `locale` (`""` = automatic).
@@ -596,7 +617,7 @@ only on the stack's network. Other audit events: `agent.register`, `agent.signin
 
 ```
 GET  /api/me → {signedIn, authTime, amr, hasPasskeys, user:{sub,username,name,kind}, apps:[{id,name,detail,url,scopes}],
-                sites:[{id,name,url}], admin, theme, locale, mfa} | {signedIn:false, hasPasskeys, setupNeeded}
+                sites:[{id,name,url}], admin, theme, locale, motion, mfa} | {signedIn:false, hasPasskeys, setupNeeded}
 GET  /api/setup → {needed}            a new install has nobody until its owner is set up
 POST /api/setup {code, name, username, passcode, device?} → signed in as the owner (admin, every app)
      code: the one-time link the server prints in its log, /setup#<code>, 15 min (`ownwing-id setup-link`

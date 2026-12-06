@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Metti in pausa l'account prima di rimuoverlo.",
   "err.phone_app_cant_keep_secret": "Un'app per telefono non può mantenere un segreto; usa solo PKCE.",
   "err.pick_at_least_one_thing": "Scegli almeno una cosa che questo ruolo può fare.",
+  "err.pick_full_or_reduced": "Scegli completo o ridotto.",
   "err.pick_one_of_languages_ownwing": "Scegli una delle lingue supportate da OwnWing.",
   "err.pick_system_light_or_dark": "Scegli sistema, chiaro o scuro.",
   "err.profile_no_apps": "Non hai Calendario, Promemoria o Contatti.",

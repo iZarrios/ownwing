@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pause the account before removing it.",
   "err.phone_app_cant_keep_secret": "A phone app can't keep a secret; it uses PKCE only.",
   "err.pick_at_least_one_thing": "Pick at least one thing this role can do.",
+  "err.pick_full_or_reduced": "Pick full or reduced.",
   "err.pick_one_of_languages_ownwing": "Pick one of the languages OwnWing speaks.",
   "err.pick_system_light_or_dark": "Pick system, light or dark.",
   "err.profile_no_apps": "You don't have Calendar, Reminders or Contacts.",

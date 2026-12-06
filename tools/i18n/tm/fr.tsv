@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing cesse de le protéger. Retirez aussi son extrait de votre proxy, sans quoi personne n’entre.
 2gjpy325	Déplacer vers un dossier…
 2gndq7ce	Partager · {size}
+2grihreq	L'apparence et les animations sont un seul réglage pour toutes les applications, ici et sur le web. Réduire les animations est activé dans les réglages d'iOS, donc OwnWing reste immobile sur cet iPhone.
 2gtke66q	Nouvel événement
 2gvvsev5	Derniers déplacements
 2hdd2z6z	Tous les {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Ajoutez l’adresse de ce serveur dans les Réglages.
 5khkhgpq	Marquer comme privée
 5ktyo6zz	Rien de privé pour le moment. Photos repère les pièces d’identité et les cartes qu’elle lit ; vous pouvez marquer n’importe quelle photo depuis ses détails.
+5kzmawud	Pour chaque application OwnWing, ici et sur votre iPhone. Désactivée, rien ne glisse, ne s'estompe ni ne zoome : les changements se font immédiatement.
 5lezwsnu	{actor} a modifié le compte de {subject}
 5lfewmdj	ZIP
 5luw4av3	Icônes
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# résultat} other {# résultats}}
 fmzlhnwl	Utiliser un autre serveur
 fn4dv4k6	vu {when}
 fna6dihj	Dans {folder}, puis laissé là pendant que le trieur ne classe pas.
+fnnh5snm	Choisissez complet ou réduit.
 fnpmi3sn	Masquer les terminés
 fnwu3vci	Retour à {app} impossible
 foopo63h	Occupé
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} est déjà une application.
 fxybua77	Aucun résultat
 fy5pte5g	Ouverture de vos fichiers…
 fyegxna6	Ajouter aux notes
+fykhsub6	L'apparence et les animations sont un réglage unique pour toutes les applications, ici comme sur le web. « Réduire les mouvements » est activé dans Réglages Système, donc OwnWing reste immobile sur ce Mac.
 fz6f447b	Télécharger cette version
 fzafqbr2	{count} dans À vérifier. Parcourez-les une à une avec l’avis du modèle sur chacune, ou sélectionnez-en plusieurs ci-dessous et choisissez Classer comme.
 fzdaa2s6	Heure de fin
@@ -2089,6 +2093,7 @@ jck7omlx	Non définie
 jckttumb	agenda, contacts, rappels, CalDAV, CardDAV, synchronisation du téléphone
 jcl6ol4c	{who} a restauré une version antérieure de {item}
 jcnz67d3	Nouveau nom de dossier
+jcujxagl	L'apparence et les animations sont un seul réglage pour toutes les applications, ici et sur le web.
 jcutbxm6	Nouveau contact
 jcyrwnll	Renommé en « {name} »
 jdm6ndp3	Synchroniser avec les apps Android
@@ -3259,6 +3264,7 @@ roxryq5k	Votre rôle OwnWing n'autorise pas la suppression définitive des photo
 rp5pwcu5	Écrit dans les métadonnées de chaque fichier, pour que Files, Finder et toutes les autres applications voient la nouvelle date. Une copie de chaque fichier est conservée pendant 30 jours.
 rpsunppr	En pause dans OwnWing Photos
 rpujoefs	Adresse du serveur
+rpwhorbj	L'apparence et les animations sont un seul réglage pour toutes les applications, ici et sur le web. Le retour haptique concerne cet iPhone.
 rpwvmsco	Par date
 rq5imb7s	Leurs propres agendas
 rrho6wvs	Cette semaine

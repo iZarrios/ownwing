@@ -14,7 +14,7 @@ import type { Status } from "./api";
 import { leaveSearch, link, navigate } from "./router";
 import { num } from "./format";
 import { t, tr } from "./i18n";
-import { BlurText, reduced, transition, useSlideIndicator } from "./motion";
+import { BlurText, reduced, syncMotion, transition, useSlideIndicator } from "./motion";
 
 /** OwnWing: the account (passcode, passkeys, devices, light or dark), through Photos' server, which knows its address. */
 export const OWNWING_ID_ACCOUNT = "/auth/account";
@@ -109,6 +109,19 @@ export function setTheme(theme: string | null | undefined) {
   const t = asTheme(theme);
   write(THEME_KEY, t);
   if (t !== look.theme) transition(() => commitLook({ ...look, theme: t }), "fade");
+}
+
+/** The person's animations as Photos' server has them (from OwnWing, for every app): "reduced"
+ *  stops every movement (motion.tsx `reduced`, the stylesheet's `[data-motion="reduce"]` rules);
+ *  kept for the next first paint (index.html). */
+export function setMotion(motion: string | null | undefined) {
+  const root = document.documentElement;
+  const off = motion === "reduced";
+  if (off === (root.dataset.motion === "reduce")) return;
+  if (off) root.dataset.motion = "reduce";
+  else delete root.dataset.motion;
+  write("ownwing-motion", off ? "reduced" : "full");
+  syncMotion();
 }
 
 export function useLook() {

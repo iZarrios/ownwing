@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing deja de protegerlo. Quita también su fragmento de tu proxy, o nadie podrá entrar.
 2gjpy325	Mover a una carpeta…
 2gndq7ce	Compartir · {size}
+2grihreq	La apariencia y las animaciones son una sola opción para todas las apps, aquí y en la web. Reducir movimiento está activado en los Ajustes de iOS, así que OwnWing mantiene todo quieto en este iPhone.
 2gtke66q	Nuevo evento
 2gvvsev5	Últimos movimientos
 2hdd2z6z	Cada {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Añade la dirección de este servidor en Ajustes.
 5khkhgpq	Marcar como privada
 5ktyo6zz	Nada privado todavía. Photos marca los documentos de identidad y las tarjetas que lee; puedes marcar cualquier foto desde sus detalles.
+5kzmawud	Para cada app de OwnWing, aquí y en tu iPhone. Cuando está desactivado, nada se desliza, se desvanece ni se amplía: los cambios ocurren al instante.
 5lezwsnu	{actor} cambió la cuenta de {subject}
 5lfewmdj	ZIP
 5luw4av3	Iconos
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# resultado} other {# resultados}}
 fmzlhnwl	Usar otro servidor
 fn4dv4k6	visto por última vez {when}
 fna6dihj	Se subió a {folder} y se queda ahí mientras el organizador no clasifique.
+fnnh5snm	Elige completo o reducido.
 fnpmi3sn	Ocultar completados
 fnwu3vci	No se puede volver a {app}
 foopo63h	Ocupado
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} ya es una app.
 fxybua77	Sin resultados
 fy5pte5g	Abriendo tus archivos…
 fyegxna6	Añadir a Notas
+fykhsub6	La apariencia y las animaciones son un único ajuste para todas las apps, aquí y en la web. Reducir movimiento está activado en Ajustes del Sistema, así que OwnWing no anima nada en este Mac.
 fz6f447b	Descargar esta versión
 fzafqbr2	{count} en Por revisar. Repásalas una a una con la vista del modelo de cada una, o selecciona varias abajo y elige Clasificar como.
 fzdaa2s6	Hora de fin
@@ -2089,6 +2093,7 @@ jck7omlx	Sin definir
 jckttumb	calendario, contactos, recordatorios, CalDAV, CardDAV, sincronización con el teléfono
 jcl6ol4c	{who} restauró una versión anterior de {item}
 jcnz67d3	Nombre de la carpeta nueva
+jcujxagl	La apariencia y las animaciones son una sola opción para todas las apps, aquí y en la web.
 jcutbxm6	Nuevo contacto
 jcyrwnll	Renombrado a «{name}»
 jdm6ndp3	Sincronizar con apps de Android
@@ -3259,6 +3264,7 @@ roxryq5k	Tu rol de OwnWing no permite eliminar fotos definitivamente antes.
 rp5pwcu5	Se escribe en los metadatos de cada archivo, para que Files, Finder y cualquier otra app vean la nueva fecha. Se guarda una copia de cada archivo durante 30 días.
 rpsunppr	En pausa en OwnWing Photos
 rpujoefs	Dirección del servidor
+rpwhorbj	La apariencia y las animaciones son una sola opción para todas las apps, aquí y en la web. Las vibraciones son solo para este iPhone.
 rpwvmsco	Por fecha
 rq5imb7s	Sus propios calendarios
 rrho6wvs	Esta semana

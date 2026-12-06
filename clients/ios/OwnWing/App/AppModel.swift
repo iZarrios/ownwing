@@ -632,6 +632,10 @@ final class AppModel {
     func syncTheme() async {
         guard signedIn, !devMode, let t = try? await ownwingID.theme(), ["system", "light", "dark"].contains(t) else { return }
         UserDefaults.standard.set(t, forKey: "ownwing.appearance")
+        // animations are the account's too (OwnWingUI `OwnWingMotion`): off on the web is off here
+        if let m = try? await ownwingID.motion(), ["full", "reduced"].contains(m) {
+            UserDefaults.standard.set(m, forKey: OwnWingMotion.key)
+        }
     }
 
     /// The username stays for the next sign-in (Face ID sends it with the kept passcode); a phone

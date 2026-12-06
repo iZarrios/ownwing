@@ -19,7 +19,7 @@ fn main() {
         iss: iss.into(), sub: "owner".into(), aud: aud.into(), iat: t0, exp: t0 + 60, jti: "dGVzdC1qdGktMDAwMQ".into(),
         auth_time: t0 - 10, amr: vec![amr.into()], nonce: nonce.map(str::to_string),
         name: Some("Alex".into()), usr: Some("alex".into()), kind: Some("admin".into()), scope: Some("library purge links shared".into()),
-        theme: None, locale: None, sid: Some("b_abc123XYZ".into()), acr: None, act: None, access: None,
+        theme: None, locale: None, motion: None, sid: Some("b_abc123XYZ".into()), acr: None, act: None, access: None,
     };
     // another person
     let member = |c: Claims| Claims {
@@ -49,6 +49,7 @@ fn main() {
     push("step-up token (acr, fresh auth_time)", sign(&key, &Claims { acr: Some("bio".into()), auth_time: t0, exp: t0 + 60, ..dev.clone() }), "files", None, t0 + 5, true);
     push("member, web", sign(&key, &member(web.clone())), "photos", Some("state-abc"), t0 + 5, true);
     push("member with a theme", sign(&key, &Claims { theme: Some("dark".into()), ..member(web.clone()) }), "photos", Some("state-abc"), t0 + 5, true);
+    push("member with animations off", sign(&key, &Claims { motion: Some("reduced".into()), ..member(web.clone()) }), "photos", Some("state-abc"), t0 + 5, true);
     push("member, device", sign(&key, &member(Claims { aud: "photos".into(), ..dev.clone() })), "photos", None, t0 + 5, true);
     push("member without scope", sign(&key, &Claims { scope: None, ..member(web.clone()) }), "photos", Some("state-abc"), t0 + 5, false);
     push("empty scope", sign(&key, &Claims { scope: Some("".into()), ..member(web.clone()) }), "photos", Some("state-abc"), t0 + 5, false);
@@ -58,7 +59,7 @@ fn main() {
     let agent = Claims { exp: t0 + 120, sid: Some("a_ag_k2m4p6r8t2v4x6z2".into()), act: Some(Act { sub: "agent:ag_k2m4p6r8t2v4x6z2".into(), name: Some("Claude Code".into()) }), access: Some("read".into()), ..dev.clone() };
     push("agent token (act, access)", sign(&key, &agent), "files", None, t0 + 5, true);
     push("agent token where a nonce is expected", sign(&key, &agent), "files", Some("state-abc"), t0 + 5, false);
-    let event = Event { iss: iss.into(), sub: "u_abcdefgh23".into(), aud: "photos".into(), iat: t0, exp: t0 + 300, jti: "dGVzdC1qdGktMDAwMg".into(), evt: "revoke".into(), theme: None, locale: None, sid: None };
+    let event = Event { iss: iss.into(), sub: "u_abcdefgh23".into(), aud: "photos".into(), iat: t0, exp: t0 + 300, jti: "dGVzdC1qdGktMDAwMg".into(), evt: "revoke".into(), theme: None, locale: None, motion: None, sid: None };
     // an event dressed up with sign-in fields must still never sign anyone in
     let mut dressed = serde_json::to_value(&member(web.clone())).unwrap();
     dressed["evt"] = json!("revoke");
@@ -86,6 +87,7 @@ fn main() {
     };
     ev("revoke", sign_event(&key, &event), "photos", t0 + 5, true);
     ev("prefs (light or dark)", sign_event(&key, &Event { evt: "prefs".into(), theme: Some("dark".into()), ..event.clone() }), "photos", t0 + 5, true);
+    ev("prefs (animations off)", sign_event(&key, &Event { evt: "prefs".into(), theme: Some("dark".into()), motion: Some("reduced".into()), ..event.clone() }), "photos", t0 + 5, true);
     ev("wrong audience", sign_event(&key, &event), "files", t0 + 5, false);
     ev("expired", sign_event(&key, &event), "photos", t0 + 300, false);
     ev("lifetime too long", sign_event(&key, &Event { exp: t0 + 301, ..event.clone() }), "photos", t0 + 5, false);

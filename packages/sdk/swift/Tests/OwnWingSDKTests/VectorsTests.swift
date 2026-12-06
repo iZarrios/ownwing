@@ -37,6 +37,7 @@ final class VectorsTests: XCTestCase {
             guard let event = try? r.get() else { continue }
             switch e.name {
             case "revoke": XCTAssertEqual(event, .revoke(sub: "u_abcdefgh23"))
+            case "prefs (animations off)": XCTAssertEqual(event, .prefs(sub: "u_abcdefgh23", theme: "dark", motion: "reduced"))
             default: XCTAssertEqual(event, .prefs(sub: "u_abcdefgh23", theme: "dark"))
             }
             XCTAssertThrowsError(try OwnWingEvent.verify(e.token, publicKey: v.publicKey, issuer: v.issuer, audience: e.audience, now: e.now, spent: spent), "single use")
@@ -51,6 +52,8 @@ final class VectorsTests: XCTestCase {
 
         let themed = try check(find("member with a theme"))
         XCTAssertEqual(themed.theme, "dark")
+        XCTAssertNil(themed.motion, "no claim = animations on")
+        XCTAssertEqual(try check(find("member with animations off")).motion, "reduced")
         XCTAssertTrue(themed.can("library"))
         XCTAssertFalse(themed.can("purge"))
         // decoding without the key gives the same claims (for display on the phone)

@@ -20,6 +20,8 @@ interface Config {
   locale?: string;
   /** the person's light or dark (OwnWing's `theme`); absent or `system`: the browser's */
   theme?: string;
+  /** the person's animations (OwnWing's `motion`): `reduced` = off, whatever the device says */
+  motion?: string;
   mapStyle?: string;
   /** the manifest's `ui.accessory` (revision 3, README § 2.1) */
   accessory?: string;
@@ -41,6 +43,7 @@ async function main() {
     cfg = { entry: "/api/ui/home", app: { id: "app", name: "Preview", color: "#1068f0" } };
   }
   if (!theme && (cfg.theme === "light" || cfg.theme === "dark")) document.documentElement.dataset.theme = cfg.theme;
+  if (cfg.motion === "reduced") document.documentElement.dataset.motion = "reduce";
   document.title = cfg.app.name;
   const entry = new URLSearchParams(location.search).get("entry") ?? cfg.entry;
   createRoot(document.getElementById("root")!).render(<AdaptiveApp entry={entry} app={cfg.app} person={cfg.person} locale={cfg.locale} mapStyle={cfg.mapStyle} accessory={cfg.accessory} live={cfg.live} />);

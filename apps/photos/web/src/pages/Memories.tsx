@@ -6,7 +6,7 @@ import { ArrowRight, CaretLeft, CaretRight } from "../icons";
 import { api, thumbUrl } from "../api";
 import { link } from "../router";
 import { t, tr } from "../i18n";
-import { BlurText, useEnter } from "../motion";
+import { BlurText, reduced, useEnter } from "../motion";
 import { PageHead } from "../shell";
 import { CardsSkeleton } from "../skeleton";
 
@@ -206,7 +206,7 @@ export function Shelf({ shelf, compact }: { shelf: MemoryShelf; compact?: boolea
     };
   }, [shelf.memories.length]);
   const flip = tr().dir === "rtl" ? { transform: "scaleX(-1)" } : undefined;
-  const page = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * (tr().dir === "rtl" ? -1 : 1) * row.current.clientWidth * 0.85, behavior: "smooth" });
+  const page = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * (tr().dir === "rtl" ? -1 : 1) * row.current.clientWidth * 0.85, behavior: reduced() ? "auto" : "smooth" });
   return (
     <section className={`mem-shelf shelf-${shelf.id}${compact ? " compact" : ""}`} aria-label={shelfTitle(shelf)}>
       <div className="mem-shelf-head">

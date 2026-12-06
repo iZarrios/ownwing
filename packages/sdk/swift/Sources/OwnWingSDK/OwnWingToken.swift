@@ -32,6 +32,8 @@ public enum OwnWingToken {
         public let theme: String?
         /// their language for every app, a BCP 47 tag (the OIDC `locale` claim); nil = automatic
         public let locale: String?
+        /// their animations for every app: "reduced" when they turned them off; nil = full
+        public let motion: String?
         public let sid: String?
         /// step-up tokens only: "bio" (Face ID) or "passcode"
         public let acr: String?
@@ -42,7 +44,7 @@ public enum OwnWingToken {
         public var expiresAt: Date { Date(timeIntervalSince1970: TimeInterval(exp)) }
 
         enum CodingKeys: String, CodingKey {
-            case iss, sub, aud, iat, exp, jti, amr, nonce, name, usr, kind, scope, theme, locale, sid, acr
+            case iss, sub, aud, iat, exp, jti, amr, nonce, name, usr, kind, scope, theme, locale, motion, sid, acr
             case authTime = "auth_time"
         }
     }

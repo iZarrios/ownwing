@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Settu aðganginn í bið áður en þú fjarlægir hann.",
   "err.phone_app_cant_keep_secret": "Símaforrit getur ekki geymt leyndarmál; það notar aðeins PKCE.",
   "err.pick_at_least_one_thing": "Veldu að minnsta kosti eitt atriði sem þetta hlutverk getur gert.",
+  "err.pick_full_or_reduced": "Veldu fullt eða minnkað.",
   "err.pick_one_of_languages_ownwing": "Veldu eitt af tungumálunum sem OwnWing talar.",
   "err.pick_system_light_or_dark": "Veldu kerfi, ljóst eða dökkt.",
   "err.profile_no_apps": "Þú hefur ekki Dagatal, Áminningar eða Tengiliði.",

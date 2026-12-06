@@ -414,6 +414,7 @@ pub struct LibrarySignin {
 /// `/api/session`.
 fn remember_person(c: &rusqlite::Connection, claims: &Claims) -> anyhow::Result<()> {
     db::kv_set(c, "ownwing_theme", crate::ownwing_id::theme_of(claims.theme.as_deref()))?;
+    db::kv_set(c, "ownwing_motion", crate::ownwing_id::motion_of(claims.motion.as_deref()))?;
     let locale = crate::ownwing_id::locale_of(claims.locale.as_deref());
     db::kv_set(c, "ownwing_locale", locale.as_deref().unwrap_or(""))?;
     crate::lang::set_account(locale.as_deref());
@@ -459,8 +460,11 @@ impl Store for LibrarySignin {
                     let n = auth::logout_sid(c, sid)?;
                     info!("OwnWing: {n} sessions of one signed-out session ended");
                 }
-                OwnWingEvent::Prefs { sub, theme, locale } if sub == "owner" => {
+                OwnWingEvent::Prefs { sub, theme, locale, motion } if sub == "owner" => {
                     db::kv_set(c, "ownwing_theme", theme)?;
+                    if let Some(m) = motion {
+                        db::kv_set(c, "ownwing_motion", m)?;
+                    }
                     if let Some(l) = locale {
                         db::kv_set(c, "ownwing_locale", l.as_deref().unwrap_or(""))?;
                         crate::lang::set_account(l.as_deref());

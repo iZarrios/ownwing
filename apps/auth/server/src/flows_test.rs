@@ -364,7 +364,7 @@ async fn one_language_for_every_app() {
     }
     let (status, body) = t.send(reqwest::Method::PUT, "/api/prefs", Some(&c), Some(json!({ "locale": "zh-Hans-CN" }))).await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(body["data"], json!({ "theme": "system", "locale": "zh-Hans-CN" }), "the theme is untouched");
+    assert_eq!(body["data"], json!({ "theme": "system", "locale": "zh-Hans-CN", "motion": "full" }), "the theme is untouched");
     assert_eq!(t.get("/api/me", Some(&c)).await.1["data"]["locale"], "zh-Hans-CN");
     let token = t.authorize(&c, "photos").await.unwrap();
     assert_eq!(t.check(&token, "photos", Some("state-abc123")).locale.as_deref(), Some("zh-Hans-CN"));
@@ -376,6 +376,33 @@ async fn one_language_for_every_app() {
 /// A token's payload as JSON text.
 fn token_payload(token: &str) -> String {
     String::from_utf8(base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(token.split('.').nth(1).unwrap()).unwrap()).unwrap()
+}
+
+#[tokio::test]
+async fn animations_are_one_setting_for_every_app() {
+    let t = T::new().await;
+    let c = t.browser_signin(None, "owner", "owner-passcode-1").await.2.unwrap();
+    // on until they turn them off: no claim
+    assert_eq!(t.get("/api/prefs", Some(&c)).await.1["data"]["motion"], "full");
+    assert_eq!(t.get("/api/me", Some(&c)).await.1["data"]["motion"], "full");
+    let token = t.authorize(&c, "photos").await.unwrap();
+    assert_eq!(t.check(&token, "photos", Some("state-abc123")).motion, None);
+    assert!(!token_payload(&token).contains("motion"), "no claim while animations are on");
+    // only full or reduced; a refused value changes nothing else in the same request
+    for bad in [json!({ "motion": "slow" }), json!({ "motion": true }), json!({ "motion": "none", "theme": "dark" })] {
+        assert_eq!(t.send(reqwest::Method::PUT, "/api/prefs", Some(&c), Some(bad.clone())).await.0, StatusCode::BAD_REQUEST, "{bad}");
+    }
+    assert_eq!(t.get("/api/prefs", Some(&c)).await.1["data"]["theme"], "system");
+    let (status, body) = t.send(reqwest::Method::PUT, "/api/prefs", Some(&c), Some(json!({ "motion": "reduced" }))).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["data"], json!({ "theme": "system", "locale": null, "motion": "reduced" }));
+    assert_eq!(t.get("/api/me", Some(&c)).await.1["data"]["motion"], "reduced");
+    // the apps get it in their sign-in token
+    let token = t.authorize(&c, "photos").await.unwrap();
+    assert_eq!(t.check(&token, "photos", Some("state-abc123")).motion.as_deref(), Some("reduced"));
+    // and back on
+    assert_eq!(t.send(reqwest::Method::PUT, "/api/prefs", Some(&c), Some(json!({ "motion": "full" }))).await.0, StatusCode::OK);
+    assert!(!token_payload(&t.authorize(&c, "photos").await.unwrap()).contains("motion"));
 }
 
 #[tokio::test]

@@ -262,6 +262,8 @@
   "erase.running.foot": "Fiecare aplicație exportă mai întâi; nimic nu se șterge până când toate exporturile sunt salvate.",
   "erase.title": "Elimină definitiv",
   "erase.type": "Scrie {username}",
+  "general.animations": "Animații",
+  "general.animations.foot": "Pentru fiecare aplicație OwnWing, aici și pe telefon. Când este dezactivat, nimic nu alunecă, nu se estompează și nu se mărește: schimbările au loc imediat.",
   "general.appearance": "Aspect",
   "general.appearance.foot": "Pentru fiecare aplicație OwnWing, aici și pe iPhone. Automat urmează dispozitivul.",
   "general.language": "Limbă",

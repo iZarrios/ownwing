@@ -170,9 +170,11 @@ export function AdaptiveApp(props: AdaptiveAppProps) {
       const forced = document.documentElement.dataset.theme;
       env.set({ colorScheme: forced === "dark" || (forced !== "light" && dark.matches) ? "dark" : "light" });
     };
+    // off for the person (OwnWing's `motion`, on <html data-motion> by main.tsx) or for the device
     const motion = () => {
-      setReduced(rm.matches);
-      env.set({ reducedMotion: rm.matches });
+      const off = rm.matches || document.documentElement.dataset.motion === "reduce";
+      setReduced(off);
+      env.set({ reducedMotion: off });
     };
     scheme();
     motion();

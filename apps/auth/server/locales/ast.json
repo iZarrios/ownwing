@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pon la cuenta en pausa enantes de quitala.",
   "err.phone_app_cant_keep_secret": "Una aplicación de teléfonu nun pue guardar un secretu; usa namái PKCE.",
   "err.pick_at_least_one_thing": "Escoyi polo menos una cosa que pueda faer esti rol.",
+  "err.pick_full_or_reduced": "Escueye completu o reducíu.",
   "err.pick_one_of_languages_ownwing": "Escoyi una de les llingües que fala OwnWing.",
   "err.pick_system_light_or_dark": "Escoyi sistema, claro o escuru.",
   "err.profile_no_apps": "Nun tienes Calendariu, Recordatorios nin Contautos.",

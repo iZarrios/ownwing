@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "O'chirishdan oldin hisobni to'xtating.",
   "err.phone_app_cant_keep_secret": "Telefon ilovasi maxfiy kalitni saqlay olmaydi; u faqat PKCE ishlatadi.",
   "err.pick_at_least_one_thing": "Bu rol qila oladigan kamida bitta amalni tanlang.",
+  "err.pick_full_or_reduced": "To'liq yoki kamaytirilgan tanlang.",
   "err.pick_one_of_languages_ownwing": "OwnWing tilladigan tillardan birini tanlang.",
   "err.pick_system_light_or_dark": "Tizim, yorug' yoki qorong'i rejimni tanlang.",
   "err.profile_no_apps": "Sizda Taqvim, Eslatmalar yoki Kontaktlar yo‘q.",

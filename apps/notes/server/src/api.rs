@@ -416,6 +416,7 @@ pub(crate) fn full_note(app: &App, me: &Me, lib: &Library, id: &str, role: Role)
 async fn me(State(app): St, me: Me) -> R<Json<Value>> {
     let p = me.person.clone();
     let theme = app.sessions.theme(&p.sub);
+    let motion = app.sessions.motion(&p.sub);
     let locale = app.sessions.locale(&p.sub);
     let a = app.clone();
     let storage = blocking(move || {
@@ -428,7 +429,7 @@ async fn me(State(app): St, me: Me) -> R<Json<Value>> {
         Ok(json!({"used": n + f + v, "notes": n, "attachments": f, "versions": v}))
     })
     .await?;
-    Ok(Json(json!({ "person": p, "scopes": p.scopes, "theme": theme, "locale": locale, "storage": storage, "trashDays": app.cfg.trash_days })))
+    Ok(Json(json!({ "person": p, "scopes": p.scopes, "theme": theme, "locale": locale, "motion": motion, "storage": storage, "trashDays": app.cfg.trash_days })))
 }
 
 // ---------- folders ----------
@@ -1558,6 +1559,7 @@ async fn callback(State(app): St, method: Method, headers: HeaderMap, Query(q): 
     let old = session::token_of(&headers);
     match app.sessions.create(&person, old.as_deref(), Some(ownwing_id::theme_of(claims.theme.as_deref())), ownwing_id::locale_of(claims.locale.as_deref()), claims.auth_time) {
         Ok(t) => {
+            app.sessions.set_motion(&person.sub, ownwing_id::motion_of(claims.motion.as_deref()));
             tracing::info!("{} signed in", person.username);
             found(&next, &[session::session_cookie(&t, secure), session::clear_state(secure)])
         }
@@ -1576,6 +1578,7 @@ async fn exchange(State(app): St, headers: HeaderMap, Json(b): Json<Value>) -> R
     let old = session::token_of(&headers);
     // a module token is no fresh check: the phone unlocks with a step-up token (`/api/unlock`)
     let t = app.sessions.create(&p, old.as_deref(), Some(ownwing_id::theme_of(c.theme.as_deref())), ownwing_id::locale_of(c.locale.as_deref()), 0)?;
+    app.sessions.set_motion(&p.sub, ownwing_id::motion_of(c.motion.as_deref()));
     Ok(Json(json!({ "token": t, "person": p })))
 }
 
@@ -1586,8 +1589,11 @@ async fn ownwing_event(State(app): St, Json(b): Json<Value>) -> R<Json<Value>> {
             let n = app.sessions.revoke(&sub);
             tracing::info!("OwnWing revoked {sub}: {n} session(s) ended");
         }
-        ownwing_id::OwnWingEvent::Prefs { sub, theme, locale } => {
+        ownwing_id::OwnWingEvent::Prefs { sub, theme, locale, motion } => {
             app.sessions.set_theme(&sub, theme);
+            if let Some(m) = motion {
+                app.sessions.set_motion(&sub, m);
+            }
             if let Some(l) = locale {
                 app.sessions.set_locale(&sub, ownwing_id::locale_of(Some(&l)));
             }

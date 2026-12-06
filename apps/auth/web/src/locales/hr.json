@@ -265,6 +265,8 @@
   "erase.running.foot": "Svaka aplikacija prvo izvozi; ništa se ne briše dok se svi izvozi ne spreme.",
   "erase.title": "Trajno ukloni",
   "erase.type": "Upišite {username}",
+  "general.animations": "Animacije",
+  "general.animations.foot": "Za svaku aplikaciju OwnWing, ovdje i na vašem telefonu. Kad je isključeno, ništa ne klizi, ne blijedi i ne zumira: promjene se događaju odmah.",
   "general.appearance": "Izgled",
   "general.appearance.foot": "Za sve aplikacije OwnWing, ovdje i na vašem iPhoneu. Automatski prati uređaj.",
   "general.language": "Jezik",

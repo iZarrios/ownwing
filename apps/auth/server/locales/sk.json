@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pred odstránením účet pozastavte.",
   "err.phone_app_cant_keep_secret": "Telefónna aplikácia nemôže uchovávať tajný kľúč; používa iba PKCE.",
   "err.pick_at_least_one_thing": "Vyberte aspoň jednu činnosť, ktorú môže táto rola vykonávať.",
+  "err.pick_full_or_reduced": "Vyberte plné alebo obmedzené.",
   "err.pick_one_of_languages_ownwing": "Vyberte jeden z jazykov, ktoré OwnWing podporuje.",
   "err.pick_system_light_or_dark": "Vyberte systémový, svetlý alebo tmavý režim.",
   "err.profile_no_apps": "Nemáte Kalendár, Pripomienky ani Kontakty.",

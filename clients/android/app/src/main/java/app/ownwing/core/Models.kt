@@ -149,9 +149,9 @@ data class Account(
     val others: List<Device> get() = devices.filter { it.id != deviceId }
 }
 
-/** `GET /api/prefs`: light or dark, and the language, for every app. */
+/** `GET /api/prefs`: light or dark, the language and animations ("full" or "reduced"), for every app. */
 @Serializable
-data class Prefs(val theme: String? = null, val locale: String? = null)
+data class Prefs(val theme: String? = null, val locale: String? = null, val motion: String? = null)
 
 /** What a device or browser is, in words. */
 object DeviceKind {

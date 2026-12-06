@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 import { api, ApiError, signIn, signedOut, type Me } from "./api";
 import { ContactsApp } from "./ContactsApp";
 import { followAccount, useLocale } from "./i18n";
-import { applyTheme } from "./look";
+import { applyMotion, applyTheme } from "./look";
 import { markBooted } from "./motion";
 import { CantOpen, Leaving, Login } from "./SignIn";
 import { DialogHost } from "./ui";
@@ -23,6 +23,7 @@ export function App() {
   useEffect(() => {
     api.me().then(
       (me) => {
+        applyMotion(me.motion);
         applyTheme(me.theme);
         followAccount(me.locale ?? null);
         setAuth({ state: "in", me });

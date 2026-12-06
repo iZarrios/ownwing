@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing ho přestane chránit. Odstraňte i jeho úryvek z proxy, jinak se nikdo nedostane dovnitř.
 2gjpy325	Přesunout do složky…
 2gndq7ce	Sdílet · {size}
+2grihreq	Vzhled a animace jsou jedno nastavení pro všechny aplikace, tady i na webu. Snížení pohybu je v Nastavení iOS zapnuté, takže OwnWing na tomto iPhonu zůstává v klidu.
 2gtke66q	Nová událost
 2gvvsev5	Poslední přesuny
 2hdd2z6z	Každých {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Přidejte adresu tohoto serveru v Nastavení.
 5khkhgpq	Označit jako soukromé
 5ktyo6zz	Zatím nic soukromého. Photos označuje doklady totožnosti a karty, které přečte; jakoukoli fotku můžete označit z jejích podrobností.
+5kzmawud	Pro každou aplikaci OwnWing, tady i ve vašem telefonu. Když je vypnuto, nic se neposouvá, nevybledává ani nepřibližuje: změny nastanou okamžitě.
 5lezwsnu	{actor} změnil(a) účet uživatele {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikony
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# výsledek} few {# výsledky} other {# výsledků}}
 fmzlhnwl	Použít jiný server
 fn4dv4k6	naposledy {when}
 fna6dihj	Do {folder} a zůstane tam, dokud třídič nic nezařazuje.
+fnnh5snm	Vyberte plné nebo omezené.
 fnpmi3sn	Skrýt dokončené
 fnwu3vci	Nelze se vrátit do {app}
 foopo63h	Zaneprázdněn
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} už je aplikace.
 fxybua77	Žádné shody
 fy5pte5g	Otevírání vašich souborů…
 fyegxna6	Přidat do Notes
+fykhsub6	Vzhled a animace jsou jedno nastavení pro všechny aplikace, tady i na webu. Snížení pohybu je v Nastavení systému zapnuté, takže OwnWing na tomto Macu zůstává v klidu.
 fz6f447b	Stáhnout tuto verzi
 fzafqbr2	{count} ve Ke kontrole. Projděte je jednu po druhé s pohledem modelu na každou, nebo níže vyberte několik a zvolte Zařadit jako.
 fzdaa2s6	Čas konce
@@ -2089,6 +2093,7 @@ jck7omlx	Nenastaveno
 jckttumb	kalendář, kontakty, připomínky, CalDAV, CardDAV, synchronizace telefonu
 jcl6ol4c	{who} obnovil(a) dřívější verzi {item}
 jcnz67d3	Název nové složky
+jcujxagl	Vzhled a animace jsou jedno nastavení pro všechny aplikace, tady i na webu.
 jcutbxm6	Nový kontakt
 jcyrwnll	Přejmenováno na „{name}“
 jdm6ndp3	Synchronizace s aplikacemi Androidu
@@ -3259,6 +3264,7 @@ roxryq5k	Vaše role OwnWing nepovoluje trvale mazat fotky dříve.
 rp5pwcu5	Zapíše se do metadat každého souboru, aby Files, Finder i každá jiná aplikace viděly nové datum. Kopie každého souboru se uchovává 30 dní.
 rpsunppr	Pozastaveno v OwnWing Photos
 rpujoefs	Adresa serveru
+rpwhorbj	Vzhled a animace jsou jedno nastavení pro všechny aplikace, tady i na webu. Haptická odezva platí pro tento iPhone.
 rpwvmsco	Podle data
 rq5imb7s	Jejich vlastní kalendáře
 rrho6wvs	Tento týden

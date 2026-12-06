@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "أوقف الحساب مؤقتًا قبل إزالته.",
   "err.phone_app_cant_keep_secret": "لا يستطيع تطبيق الهاتف حفظ سرّ؛ يستخدم PKCE فقط.",
   "err.pick_at_least_one_thing": "اختر شيئًا واحدًا على الأقل يستطيع هذا الدور فعله.",
+  "err.pick_full_or_reduced": "اختر كاملًا أو مخفَّضًا.",
   "err.pick_one_of_languages_ownwing": "اختر إحدى اللغات التي يتحدث بها OwnWing.",
   "err.pick_system_light_or_dark": "اختر النظام أو الفاتح أو الداكن.",
   "err.profile_no_apps": "ليس لديك التقويم أو التذكيرات أو جهات الاتصال.",

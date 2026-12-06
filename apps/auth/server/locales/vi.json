@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Hãy tạm dừng tài khoản trước khi xóa.",
   "err.phone_app_cant_keep_secret": "Ứng dụng điện thoại không thể giữ bí mật; chỉ dùng PKCE.",
   "err.pick_at_least_one_thing": "Chọn ít nhất một việc mà vai trò này có thể làm.",
+  "err.pick_full_or_reduced": "Chọn đầy đủ hoặc rút gọn.",
   "err.pick_one_of_languages_ownwing": "Chọn một trong các ngôn ngữ OwnWing hỗ trợ.",
   "err.pick_system_light_or_dark": "Chọn hệ thống, sáng hoặc tối.",
   "err.profile_no_apps": "Bạn không có Lịch, Lời nhắc hoặc Danh bạ.",

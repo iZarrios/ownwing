@@ -375,7 +375,12 @@ struct SettingsScreen: View {
             NavigationLink(value: SettingsPage.language) {
                 SettingLabel(t("ios.settings.language", "Language"), value: app.language.current.name) { IconChip("globe", .teal) }
             }
-            Toggle(isOn: Binding(get: { motion == "full" && !systemReduced }, set: { motion = $0 ? "full" : "reduced" })) {
+            Toggle(isOn: Binding(get: { motion == "full" && !systemReduced }, set: { on in
+                motion = on ? "full" : "reduced"
+                // one setting for every app: OwnWing keeps it and tells the web apps
+                let chosen = motion
+                Task { try? await app.ownwingID.setMotion(chosen) }
+            })) {
                 SettingLabel(t("ios.settings.animations", "Animations")) { IconChip("sparkles", .purple) }
             }
             .disabled(systemReduced)
@@ -392,8 +397,8 @@ struct SettingsScreen: View {
             Text(t("ios.settings.general", "General"))
         } footer: {
             Text(systemReduced
-                 ? (AppleDevice.isMac ? t("ios.settings.general_footer_reduced_mac", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in System Settings, so OwnWing keeps still.") : t("ios.settings.general_footer_reduced", "Appearance is one setting for every app, here and on the web. Reduce Motion is on in iOS Settings, so OwnWing keeps still."))
-                 : (AppleDevice.isMac ? t("ios.settings.general_footer_mac", "Appearance is one setting for every app, here and on the web. Animations are for this Mac.") : t("ios.settings.general_footer", "Appearance is one setting for every app, here and on the web. Animations and haptics are for this iPhone.")))
+                 ? (AppleDevice.isMac ? t("ios.settings.general_footer_reduced_mac", "Appearance and animations are one setting for every app, here and on the web. Reduce Motion is on in System Settings, so OwnWing keeps still on this Mac.") : t("ios.settings.general_footer_reduced", "Appearance and animations are one setting for every app, here and on the web. Reduce Motion is on in iOS Settings, so OwnWing keeps still on this iPhone."))
+                 : (AppleDevice.isMac ? t("ios.settings.general_footer_mac", "Appearance and animations are one setting for every app, here and on the web.") : t("ios.settings.general_footer", "Appearance and animations are one setting for every app, here and on the web. Haptics are for this iPhone.")))
         }
     }
 

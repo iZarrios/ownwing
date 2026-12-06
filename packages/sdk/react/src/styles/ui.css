@@ -475,6 +475,8 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 
 /* ---- revision 2: timer, richtext, table, document ---- */
 .ow-timer { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; outline-offset: 4px; border-radius: 6px; }

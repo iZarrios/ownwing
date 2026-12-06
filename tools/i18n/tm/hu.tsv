@@ -57,6 +57,7 @@
 2fr2qmnf	Az OwnWing többé nem védi. Vedd ki a proxyból a kódrészletét is, különben senki nem jut be.
 2gjpy325	Áthelyezés mappába…
 2gndq7ce	Megosztás · {size}
+2grihreq	A megjelenés és az animációk egy beállítás minden alkalmazáshoz, itt és a weben. A Mozgáscsökkentés be van kapcsolva az iOS Beállításokban, ezért az OwnWing mozdulatlan marad ezen az iPhone-on.
 2gtke66q	Új esemény
 2gvvsev5	Legutóbbi áthelyezések
 2hdd2z6z	Minden {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Adja meg ennek a szervernek a címét a Beállításokban.
 5khkhgpq	Megjelölés privátként
 5ktyo6zz	Még nincs privát tartalom. A Photos megjelöli az általa felismert igazolványokat és kártyákat; bármely fotót megjelölhetsz a részleteiből.
+5kzmawud	Minden OwnWing-alkalmazáshoz, itt és a telefonon. Kikapcsolt állapotban semmi nem csúszik, nem halványul el és nem nagyítódik: a változások azonnal történnek.
 5lezwsnu	{actor} megváltoztatta {subject} fiókját
 5lfewmdj	ZIP
 5luw4av3	Ikonok
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# találat} other {# találat}}
 fmzlhnwl	Másik kiszolgáló használata
 fn4dv4k6	hallva ekkor: {when}
 fna6dihj	Ide: {folder}, majd ott marad, amíg a rendező nem rendez.
+fnnh5snm	Válassz teljes vagy csökkentett módot.
 fnpmi3sn	Befejezettek elrejtése
 fnwu3vci	Nem lehet visszatérni ide: {app}
 foopo63h	Foglalt
@@ -1683,6 +1686,7 @@ fxvctt4b	A(z) {host} már alkalmazás.
 fxybua77	Nincs találat
 fy5pte5g	A fájlok megnyitása…
 fyegxna6	Hozzáadás a Jegyzetekhez
+fykhsub6	A megjelenés és az animációk minden alkalmazásban egy beállítás, itt és a weben is. A Rendszerbeállításokban be van kapcsolva a Mozgáscsökkentés, ezért az OwnWing ezen a Mac-en mozgás nélkül működik.
 fz6f447b	Ezen verzió letöltése
 fzafqbr2	{count} az Áttekintésre vár listában. Nézd végig egyenként a modell nézetével, vagy jelölj ki többet alul, és válaszd a Rendezés mint… lehetőséget.
 fzdaa2s6	Befejezés időpontja
@@ -2089,6 +2093,7 @@ jck7omlx	Nincs beállítva
 jckttumb	naptár, névjegyek, emlékeztetők, CalDAV, CardDAV, telefonszinkronizálás
 jcl6ol4c	{who} visszaállította {item} egy korábbi verzióját
 jcnz67d3	Az új mappa neve
+jcujxagl	A megjelenés és az animációk egy beállítás minden alkalmazáshoz, itt és a weben.
 jcutbxm6	Új névjegy
 jcyrwnll	Átnevezve erre: „{name}”
 jdm6ndp3	Szinkronizálás Android-appokkal
@@ -3259,6 +3264,7 @@ roxryq5k	Az OwnWing szerepköre nem engedélyezi a fotók ilyen korai végleges 
 rp5pwcu5	Minden fájl saját metaadataiba íródik, így a Files, a Finder és minden más alkalmazás látja az új dátumot. Minden fájl másolata 30 napig megmarad.
 rpsunppr	Szüneteltetve az OwnWing Photosban
 rpujoefs	Kiszolgáló címe
+rpwhorbj	A megjelenés és az animációk egy beállítás minden alkalmazáshoz, itt és a weben. A haptikus visszajelzés ezen az iPhone-on működik.
 rpwvmsco	Dátum szerint
 rq5imb7s	Saját naptáraik
 rrho6wvs	Ezen a héten

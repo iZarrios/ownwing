@@ -2,6 +2,7 @@
 // line (camera), then the frame (the file itself). Every line that maps to the file is editable.
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { reduced } from "../motion";
 import { toast } from "sonner";
 import { ArrowUp, CalendarBlank, Camera, Copy, FileImage, FolderSimple, Lock, LockOpen, MagicWand, MapPin, PencilSimple, Images, TextT, UserCircle, X } from "../icons";
 import { navigate } from "../router";
@@ -16,7 +17,7 @@ export function Caption({ asset, onClose }: { asset: Asset | null; onClose(): vo
 
   // typeset in: lines rise into place one after another
   useLayoutEffect(() => {
-    if (!asset || !ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!asset || !ref.current || reduced()) return;
     const lines = ref.current.querySelectorAll(".cap-line");
     gsap.fromTo(lines, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, stagger: 0.035, ease: "power3.out" });
   }, [asset?.id]); // eslint-disable-line react-hooks/exhaustive-deps

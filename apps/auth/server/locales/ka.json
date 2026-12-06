@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "წაშლამდე შეაჩერეთ ანგარიში.",
   "err.phone_app_cant_keep_secret": "ტელეფონის აპი საიდუმლოს ვერ შეინახავს; გამოიყენება მხოლოდ PKCE.",
   "err.pick_at_least_one_thing": "აირჩიეთ მინიმუმ ერთი რამ, რისი გაკეთებაც ამ როლს შეუძლია.",
+  "err.pick_full_or_reduced": "აირჩიეთ სრული ან შემცირებული.",
   "err.pick_one_of_languages_ownwing": "აირჩიეთ ერთ-ერთი ენა, რომელზედაც OwnWing ლაპარაკობს.",
   "err.pick_system_light_or_dark": "აირჩიეთ სისტემური, ნათელი ან მუქი.",
   "err.profile_no_apps": "შენ არ გაქვს კალენდარი, შეხსენებები ან კონტაქტები.",

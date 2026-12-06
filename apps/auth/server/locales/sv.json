@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pausa kontot innan du tar bort det.",
   "err.phone_app_cant_keep_secret": "En telefonapp kan inte hålla en hemlighet; den använder bara PKCE.",
   "err.pick_at_least_one_thing": "Välj minst en sak som den här rollen kan göra.",
+  "err.pick_full_or_reduced": "Välj fullständig eller reducerad.",
   "err.pick_one_of_languages_ownwing": "Välj ett av de språk OwnWing talar.",
   "err.pick_system_light_or_dark": "Välj system, ljust eller mörkt.",
   "err.profile_no_apps": "Du har inte Kalender, Påminnelser eller Kontakter.",

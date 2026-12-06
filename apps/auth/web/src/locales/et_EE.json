@@ -265,6 +265,8 @@
   "erase.running.foot": "Iga rakendus ekspordib kõigepealt; midagi ei kustutata enne, kui kõik eksportid on salvestatud.",
   "erase.title": "Kustuta jäädavalt",
   "erase.type": "Kirjuta {username}",
+  "general.animations": "Animatsioonid",
+  "general.animations.foot": "Kõigi OwnWingi rakenduste jaoks, siin ja sinu telefonis. Kui see on väljas, ei libise, ei hääbu ega suurene miski: muudatused toimuvad kohe.",
   "general.appearance": "Välimus",
   "general.appearance.foot": "Iga OwnWing rakenduse jaoks, siin ja teie iPhone'is. Automaatne järgib seadet.",
   "general.language": "Keel",

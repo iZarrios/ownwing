@@ -266,6 +266,8 @@
   "erase.running.foot": "يصدّر كل تطبيق أولاً؛ ولا يُمسح شيء حتى تُحفظ كل التصديرات.",
   "erase.title": "إزالة نهائياً",
   "erase.type": "اكتب {username}",
+  "general.animations": "الحركات",
+  "general.animations.foot": "لكل تطبيقات OwnWing، هنا وعلى هاتفك. عند الإيقاف، لا شيء ينزلق أو يتلاشى أو يتكبّر: تحدث التغييرات فورًا.",
   "general.appearance": "المظهر",
   "general.appearance.foot": "لكل تطبيق OwnWing، هنا وعلى iPhone الخاص بك. تلقائي يتبع الجهاز.",
   "general.language": "اللغة",

@@ -262,6 +262,8 @@
   "erase.running.foot": "Hver app eksporterer først; intet slettes, før alle eksporter er gemt.",
   "erase.title": "Fjern for altid",
   "erase.type": "Skriv {username}",
+  "general.animations": "Animationer",
+  "general.animations.foot": "For alle OwnWing-apps, her og på din telefon. Når den er slået fra, glider, toner eller zoomer intet: ændringer sker med det samme.",
   "general.appearance": "Udseende",
   "general.appearance.foot": "For alle OwnWing-apps, her og på din iPhone. Automatisk følger enheden.",
   "general.language": "Sprog",

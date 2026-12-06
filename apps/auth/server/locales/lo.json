@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "ຢຸດບັນຊີຊົ່ວຄາວກ່ອນລຶບ.",
   "err.phone_app_cant_keep_secret": "ແອັບມືຖືເກັບຄວາມລັບບໍ່ໄດ້; ໃຊ້ PKCE ເທົ່ານັ້ນ.",
   "err.pick_at_least_one_thing": "ເລືອກຢ່າງໜ້ອຍໜຶ່ງຢ່າງທີ່ບົດບາດນີ້ເຮັດໄດ້.",
+  "err.pick_full_or_reduced": "ເລືອກແບບເຕັມ ຫຼື ແບບຫຼຸດລົງ.",
   "err.pick_one_of_languages_ownwing": "ເລືອກໜຶ່ງໃນພາສາທີ່ OwnWing ຮອງຮັບ.",
   "err.pick_system_light_or_dark": "ເລືອກຕາມລະບົບ, ສະຫວ່າງ ຫຼື ມືດ.",
   "err.profile_no_apps": "ທ່ານບໍ່ມີ ປະຕິທິນ, ການແຈ້ງເຕືອນ ຫຼື ລາຍຊື່ຜູ້ຕິດຕໍ່.",

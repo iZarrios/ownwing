@@ -211,7 +211,7 @@ async fn discovery(State(st): St) -> Response {
         "code_challenge_methods_supported": ["S256"],
         "token_endpoint_auth_methods_supported": ["none", "client_secret_basic", "client_secret_post"],
         "scopes_supported": SCOPES.iter().copied().chain([crate::agents::SCOPE_MCP]).collect::<Vec<_>>(),
-        "claims_supported": ["iss", "sub", "aud", "iat", "exp", "jti", "auth_time", "amr", "nonce", "sid", "name", "usr", "kind", "scope", "theme", "locale", "preferred_username", "act", "access"],
+        "claims_supported": ["iss", "sub", "aud", "iat", "exp", "jti", "auth_time", "amr", "nonce", "sid", "name", "usr", "kind", "scope", "theme", "locale", "motion", "preferred_username", "act", "access"],
         "prompt_values_supported": ["none", "login", "consent"],
         "authorization_response_iss_parameter_supported": true,
         "request_parameter_supported": false,
@@ -666,6 +666,9 @@ async fn userinfo(State(st): St, headers: HeaderMap) -> Response {
     let mut info = json!({ "sub": u.sub, "name": u.name, "preferred_username": u.username, "usr": u.username, "kind": u.kind.as_str(), "theme": u.theme() });
     if let Some(l) = u.locale() {
         info["locale"] = l.into(); // OIDC: a claim without a value is left out
+    }
+    if let Some(m) = u.motion_claim() {
+        info["motion"] = m.into();
     }
     oauth_ok(info)
 }

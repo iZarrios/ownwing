@@ -27,6 +27,8 @@ export interface Me {
   scopes: string[];
   app: AppName;
   theme?: "system" | "light" | "dark";
+  /** the suite's animations, set in OwnWing: "reduced" = off (look.ts applies it) */
+  motion?: "full" | "reduced";
   locale?: string | null;
   dav: { url: string; username: string };
   settings: Settings;

@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "قبل از حذف حساب، آن را متوقف کنید.",
   "err.phone_app_cant_keep_secret": "برنامهٔ تلفن نمی‌تواند رمز نگه دارد؛ فقط از PKCE استفاده می‌کند.",
   "err.pick_at_least_one_thing": "حداقل یک کاری را که این نقش می‌تواند انجام دهد انتخاب کنید.",
+  "err.pick_full_or_reduced": "کامل یا کاهش‌یافته را انتخاب کنید.",
   "err.pick_one_of_languages_ownwing": "یکی از زبان‌هایی را که OwnWing پشتیبانی می‌کند انتخاب کنید.",
   "err.pick_system_light_or_dark": "سیستم، روشن یا تیره را انتخاب کنید.",
   "err.profile_no_apps": "شما تقویم، یادآورها یا مخاطبین ندارید.",

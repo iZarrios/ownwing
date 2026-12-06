@@ -4,7 +4,7 @@
 // /api/me). Whether the sidebar is open is this browser's (`ownwing-sidebar`, the same key in every
 // OwnWing app, written to <html data-sidebar> before first paint by public/theme.js).
 import { useSyncExternalStore } from "react";
-import { transition } from "./motion";
+import { syncMotion, transition } from "./motion";
 
 export type Mode = "system" | "light" | "dark";
 
@@ -47,6 +47,19 @@ export function applyTheme(t: unknown) {
   mode = next;
   write("ownwing-theme", next);
   transition(() => apply(next), "fade");
+}
+
+/** The person's animations from the server, the suite's as well (OwnWing › Settings › General): "reduced"
+ * stops every movement (motion.tsx `reduced`, the stylesheet's `[data-motion="reduce"]` rules).
+ * Kept for the next first paint (`ownwing-motion`, public/theme.js). */
+export function applyMotion(m: unknown) {
+  const root = document.documentElement;
+  const off = m === "reduced";
+  if (off === (root.dataset.motion === "reduce")) return;
+  if (off) root.dataset.motion = "reduce";
+  else delete root.dataset.motion;
+  write("ownwing-motion", off ? "reduced" : "full");
+  syncMotion();
 }
 
 export type Sidebar = "open" | "closed";

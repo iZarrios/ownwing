@@ -266,6 +266,8 @@
   "erase.running.foot": "Jokainen sovellus vie ensin; mitään ei poisteta, ennen kuin kaikki viennit on tallennettu.",
   "erase.title": "Poista lopullisesti",
   "erase.type": "Kirjoita {username}",
+  "general.animations": "Animaatiot",
+  "general.animations.foot": "Jokaiselle OwnWing-sovellukselle, täällä ja puhelimellasi. Kun pois päältä, mikään ei liu'u, häivy eikä zoomaa: muutokset tapahtuvat heti.",
   "general.appearance": "Ulkoasu",
   "general.appearance.foot": "Jokaiselle OwnWing-sovellukselle, täällä ja iPhonessasi. Automaattinen seuraa laitetta.",
   "general.language": "Kieli",

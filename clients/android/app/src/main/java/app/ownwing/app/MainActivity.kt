@@ -15,6 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
+import app.ownwing.ui.AppMotion
+import app.ownwing.ui.LocalReducedMotion
 import app.ownwing.adaptive.expr.AndroidCldr
 import app.ownwing.adaptive.expr.CldrHolder
 import app.ownwing.adaptive.ui.AdaptiveApp
@@ -37,15 +40,19 @@ import app.ownwing.ui.OwnWingTheme
 class MainActivity : FragmentActivity() {
     private val app: AppModel by viewModels()
 
-    /** The app comes to the foreground: every extension's live activity is fetched again (README § 2.2). */
+    /** The app comes to the foreground: every extension's live activity is fetched again (README § 2.2),
+     * and the phone's animation scale is read again and followed while the app is on screen. */
     override fun onStart() {
         super.onStart()
         if (app.signedIn) LiveCenter.get(this).foreground()
+        motion.system = systemAnimatorScale()
+        contentResolver.registerContentObserver(android.provider.Settings.Global.getUriFor(android.provider.Settings.Global.ANIMATOR_DURATION_SCALE), false, animatorScale)
     }
 
     /** The app lock covers what is on screen the moment the app leaves it. */
     override fun onStop() {
         super.onStop()
+        contentResolver.unregisterContentObserver(animatorScale)
         app.lock.background()
     }
 
@@ -61,16 +68,36 @@ class MainActivity : FragmentActivity() {
             val stack = DevSeed.route(intent.getStringExtra("route"))
             if (stack.isNotEmpty()) { app.navStack.clear(); app.navStack.add(Screen.Hub); app.navStack.addAll(stack) }
         }
-        setContent {
-            OwnWingTheme(app.appearance, app.wallpaperColors) {
-                androidx.compose.runtime.key(app.languageRevision) { androidx.compose.foundation.layout.Box {
-                    Root(app)
-                    if (app.signedIn) BackupPromptDialog(app)
-                    if (app.signedIn) StepUpHost(app)
-                    if (app.signedIn) LockScreen(app.lock)
-                } }
+        // animations: the person's setting and the phone's own scale drive every Compose animation, as the
+        // composition's MotionDurationScale (ui/Motion.kt). The window's recomposer is made here so it takes it.
+        motion.system = systemAnimatorScale()
+        motion.reduced = app.motion == "reduced"
+        val recomposer = window.decorView.createLifecycleAwareWindowRecomposer(motion, lifecycle)
+        setContent(recomposer) {
+            val reduced = app.motion == "reduced"
+            androidx.compose.runtime.SideEffect { motion.reduced = reduced }
+            androidx.compose.runtime.CompositionLocalProvider(LocalReducedMotion provides (reduced || motion.system == 0f)) {
+                OwnWingTheme(app.appearance, app.wallpaperColors) {
+                    androidx.compose.runtime.key(app.languageRevision) { androidx.compose.foundation.layout.Box {
+                        Root(app)
+                        if (app.signedIn) BackupPromptDialog(app)
+                        if (app.signedIn) StepUpHost(app)
+                        if (app.signedIn) LockScreen(app.lock)
+                    } }
+                }
             }
         }
+    }
+
+    private val motion = AppMotion()
+
+    /** The phone's own animations setting (Accessibility › Remove animations, Developer options): 0 = none. */
+    private fun systemAnimatorScale(): Float =
+        runCatching { android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }.getOrDefault(1f)
+
+    /** Follows the phone's setting while the app is on screen, so a change there shows at once. */
+    private val animatorScale = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) { motion.system = systemAnimatorScale() }
     }
 
     override fun onNewIntent(intent: Intent) {

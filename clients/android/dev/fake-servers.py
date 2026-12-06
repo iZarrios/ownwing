@@ -3,8 +3,8 @@
 (tools/scripts/agent/android-emu.sh, tools/agent/trees/android.md § See it). Dev only: no secrets, every answer is a
 fixture from packages/contracts/.
 
-  fake-servers.py id  [port]   OwnWing: /api/account, /api/apps, /api/prefs, /api/admin/*, Home's /api/search and /api/hub,
-                               ... (packages/contracts/auth/*.json)
+  fake-servers.py id  [port]   OwnWing: /api/account, /api/apps, /api/prefs (GET, and PUT for theme and motion), /api/admin/*,
+                               Home's /api/search and /api/hub, ... (packages/contracts/auth/*.json)
   fake-servers.py ext [port]   an adaptive extension: /api/auth/phone, /api/ui/<example> (packages/contracts/ui/examples/*.json)
                                and the data those screens read (clients/android/app/src/test/resources/adaptive/*.json, or made up
                                here for revision 3's accessory, inputs and actions)
@@ -52,12 +52,16 @@ def account():
     return a
 
 
+# the person's light or dark and animations, as `PUT /api/prefs` last set them (kept while the fake runs)
+PREFS = {"theme": os.environ.get("FAKE_THEME", "system"), "locale": None, "motion": os.environ.get("FAKE_MOTION", "full")}
+
+
 def id_routes(path, q):
     if path == "/.well-known/openid-configuration":
         return auth("openid-configuration")
     r = {
         "/api/account": account, "/api/apps": apps,
-        "/api/prefs": lambda: {"ok": True, "data": {"theme": os.environ.get("FAKE_THEME", "system")}},
+        "/api/prefs": lambda: {"ok": True, "data": dict(PREFS)},
         "/api/account/activity": lambda: auth("activity"),
         "/api/account/agents": lambda: auth("agents")["list"],
         "/api/account/app-passwords": lambda: auth("app-passwords")["list"],
@@ -176,7 +180,14 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        self.body()
+        raw = self.body()
+        if self.mode == "id" and u.path == "/api/prefs" and self.command == "PUT":
+            try:
+                want = json.loads(raw or b"{}")
+            except ValueError:
+                want = {}
+            PREFS.update({k: v for k, v in want.items() if k in ("theme", "motion")})
+            return self.send(200, {"ok": True, "data": dict(PREFS)})
         if self.mode == "id" and u.path == "/oauth/token":
             return self.send(200, {"access_token": "dev", "token_type": "Bearer", "expires_in": 3600, "refresh_token": "hrt_dev"})
         if self.mode == "ext" and u.path == "/api/auth/phone":

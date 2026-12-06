@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Suspendez le compte avant de le supprimer.",
   "err.phone_app_cant_keep_secret": "Une application téléphone ne peut pas garder de secret ; elle utilise PKCE seul.",
   "err.pick_at_least_one_thing": "Choisissez au moins une action que ce rôle peut faire.",
+  "err.pick_full_or_reduced": "Choisissez complet ou réduit.",
   "err.pick_one_of_languages_ownwing": "Choisissez une des langues qu’OwnWing parle.",
   "err.pick_system_light_or_dark": "Choisissez système, clair ou sombre.",
   "err.profile_no_apps": "Vous n'avez pas Agenda, Rappels ni Contacts.",

@@ -36,6 +36,9 @@ struct Pending {
     /// `prefs`: their language (a BCP 47 tag, "" for automatic)
     #[serde(skip_serializing_if = "Option::is_none", default)]
     locale: Option<String>,
+    /// `prefs`: their animations ("full" or "reduced")
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    motion: Option<String>,
     /// `logout`: the session that ended
     #[serde(skip_serializing_if = "Option::is_none", default)]
     sid: Option<String>,
@@ -92,21 +95,21 @@ impl Events {
         for app in &apps {
             // one pending revoke per app and person is enough
             if !q.iter().any(|p| p.app == *app && p.sub == sub && p.evt == "revoke") {
-                q.push(Pending { app: app.clone(), sub: sub.into(), evt: "revoke".into(), created_at: now, attempts: 0, next_at: now, theme: None, locale: None, sid: None });
+                q.push(Pending { app: app.clone(), sub: sub.into(), evt: "revoke".into(), created_at: now, attempts: 0, next_at: now, theme: None, locale: None, motion: None, sid: None });
             }
         }
         self.save(&q);
     }
 
-    /// Every app learns `sub`'s light or dark and language, both at once (the latest choice replaces
-    /// one not yet delivered). `locale`: a BCP 47 tag, None for automatic (sent as "").
-    pub fn prefs(&self, sub: &str, theme: &str, locale: Option<&str>) {
+    /// Every app learns `sub`'s light or dark, language and animations, all at once (the latest
+    /// choice replaces one not yet delivered). `locale`: a BCP 47 tag, None for automatic (sent as "").
+    pub fn prefs(&self, sub: &str, theme: &str, locale: Option<&str>, motion: &str) {
         let now = now_ms();
         let apps = self.apps();
         let mut q = self.queue.lock().unwrap();
         q.retain(|p| !(p.sub == sub && p.evt == "prefs"));
         for app in &apps {
-            q.push(Pending { app: app.clone(), sub: sub.into(), evt: "prefs".into(), created_at: now, attempts: 0, next_at: now, theme: Some(theme.into()), locale: Some(locale.unwrap_or("").into()), sid: None });
+            q.push(Pending { app: app.clone(), sub: sub.into(), evt: "prefs".into(), created_at: now, attempts: 0, next_at: now, theme: Some(theme.into()), locale: Some(locale.unwrap_or("").into()), motion: Some(motion.into()), sid: None });
         }
         self.save(&q);
     }
@@ -122,7 +125,7 @@ impl Events {
         let mut q = self.queue.lock().unwrap();
         for app in apps.iter().filter(|a| known.contains(a)) {
             if !q.iter().any(|p| p.app == *app && p.sub == sub && p.evt == "logout" && p.sid.as_deref() == Some(sid)) {
-                q.push(Pending { app: app.clone(), sub: sub.into(), evt: "logout".into(), created_at: now, attempts: 0, next_at: now, theme: None, locale: None, sid: Some(sid.into()) });
+                q.push(Pending { app: app.clone(), sub: sub.into(), evt: "logout".into(), created_at: now, attempts: 0, next_at: now, theme: None, locale: None, motion: None, sid: Some(sid.into()) });
             }
         }
         self.save(&q);
@@ -136,7 +139,7 @@ impl Events {
         for p in due {
             let Some(base) = self.targets.lock().unwrap().iter().find(|(a, _)| *a == p.app).map(|(_, b)| b.clone()) else { continue };
             let t = now_s();
-            let token = sign_event(key, &Event { iss: issuer.into(), sub: p.sub.clone(), aud: p.app.clone(), iat: t, exp: t + 300, jti: random_b64(16), evt: p.evt.clone(), theme: p.theme.clone(), locale: p.locale.clone(), sid: p.sid.clone() });
+            let token = sign_event(key, &Event { iss: issuer.into(), sub: p.sub.clone(), aud: p.app.clone(), iat: t, exp: t + 300, jti: random_b64(16), evt: p.evt.clone(), theme: p.theme.clone(), locale: p.locale.clone(), motion: p.motion.clone(), sid: p.sid.clone() });
             let ok = client.post(format!("{base}/auth/events")).json(&serde_json::json!({ "token": token })).send().await.is_ok_and(|r| r.status().is_success());
             let mut q = self.queue.lock().unwrap();
             let Some(i) = q.iter().position(|x| x.app == p.app && x.sub == p.sub && x.evt == p.evt && x.sid == p.sid) else { continue };
@@ -229,13 +232,13 @@ mod tests {
         assert_eq!((e.evt.as_str(), e.sid.as_deref()), ("logout", Some("b_abc123")));
         ev.revoke("not a subject");
         assert_eq!(ev.pending(), 1);
-        // prefs carry light or dark and the language together; "" is automatic
-        ev.prefs("u_abcdefgh23", "dark", Some("fr"));
-        ev.prefs("u_abcdefgh23", "dark", None);
+        // prefs carry light or dark, the language and animations together; "" is automatic
+        ev.prefs("u_abcdefgh23", "dark", Some("fr"), "full");
+        ev.prefs("u_abcdefgh23", "dark", None, "reduced");
         assert_eq!(ev.deliver(&client, &key, "https://ownwing.example.com").await, 1, "the latest replaces the one not yet sent");
         let tok = got.lock().unwrap()[2].clone();
         let e = verify_event(&public, &tok, "https://ownwing.example.com", "photos", now_s()).unwrap();
-        assert_eq!((e.evt.as_str(), e.theme.as_deref(), e.locale.as_deref()), ("prefs", Some("dark"), Some("")));
+        assert_eq!((e.evt.as_str(), e.theme.as_deref(), e.locale.as_deref(), e.motion.as_deref()), ("prefs", Some("dark"), Some(""), Some("reduced")));
         let _ = std::fs::remove_dir_all(dir);
     }
 }

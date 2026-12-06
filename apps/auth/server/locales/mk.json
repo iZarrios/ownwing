@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Паузирајте ја сметката пред да ја отстраните.",
   "err.phone_app_cant_keep_secret": "Апликацијата за телефон не може да чува тајна; користи само PKCE.",
   "err.pick_at_least_one_thing": "Изберете барем една работа што може да ја прави оваа улога.",
+  "err.pick_full_or_reduced": "Изберете целосно или намалено.",
   "err.pick_one_of_languages_ownwing": "Изберете еден од јазиците што OwnWing ги зборува.",
   "err.pick_system_light_or_dark": "Изберете систем, светла или темна.",
   "err.profile_no_apps": "Немате Календар, Потсетници или Контакти.",

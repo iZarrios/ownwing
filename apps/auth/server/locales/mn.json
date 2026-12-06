@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Устгахаас өмнө дансыг түр зогсооно уу.",
   "err.phone_app_cant_keep_secret": "Утасны програм нууц хадгалж чадахгүй; зөвхөн PKCE ашигладаг.",
   "err.pick_at_least_one_thing": "Энэ эрх хийж чадах дор хаяж нэг зүйлийг сонгоно уу.",
+  "err.pick_full_or_reduced": "Бүрэн эсвэл багасгасныг сонгоно уу.",
   "err.pick_one_of_languages_ownwing": "OwnWing-ийн дэмждэг хэлнүүдийн нэгийг сонгоно уу.",
   "err.pick_system_light_or_dark": "Системийн, гэрэл эсвэл харанхуй горимыг сонгоно уу.",
   "err.profile_no_apps": "Танд Календарь, Сануулагч эсвэл Харилцагч байхгүй.",

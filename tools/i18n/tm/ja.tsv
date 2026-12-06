@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWingはこのサイトを守らなくなります。プロキシからもスニペットを削除してください。そうしないと誰も入れなくなります。
 2gjpy325	フォルダーへ移動…
 2gndq7ce	共有 · {size}
+2grihreq	外観とアニメーションは、すべてのアプリで共通の1つの設定で、ここでもWebでも同じです。iOSの設定で「視差効果を減らす」がオンのため、このiPhoneではOwnWingの動きを抑えます。
 2gtke66q	新規イベント
 2gvvsev5	最近の移動
 2hdd2z6z	{n}{unit}ごと
@@ -499,6 +500,7 @@
 5khfwtdj	設定でこのサーバーのアドレスを追加してください。
 5khkhgpq	非公開にする
 5ktyo6zz	非公開の項目はまだありません。フォトは、読み取ったIDや カードを非公開にします。写真の詳細から任意の写真を非公開にできます。
+5kzmawud	OwnWingのすべてのアプリで、ここでもiPhoneでも適用されます。オフの場合、スライド、フェード、ズームは行われず、変更は即座に反映されます。
 5lezwsnu	{actor}が{subject}のアカウントを変更しました
 5lfewmdj	ZIP
 5luw4av3	アイコン
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, other {# 件の結果}}
 fmzlhnwl	別のサーバーを使う
 fn4dv4k6	{when} から受信
 fna6dihj	{folder} に入れ、振り分けが行われない間はそのまま残します。
+fnnh5snm	フルまたは軽減を選択。
 fnpmi3sn	完了済みを隠す
 fnwu3vci	{app} に戻れません
 foopo63h	予定あり
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} はすでにアプリです。
 fxybua77	一致するものはありません
 fy5pte5g	ファイルを開いています…
 fyegxna6	メモに追加
+fykhsub6	外観とアニメーションは、すべてのアプリで共通の設定です。ここでもWebでも同じです。システム設定で「視差効果を減らす」がオンなので、このMacではOwnWingは動きを抑えます。
 fz6f447b	このバージョンをダウンロード
 fzafqbr2	確認待ち {count} 件。それぞれモデルの見方で一つずつ確認するか、下で複数選んで「ファイルとして」を選んでください。
 fzdaa2s6	終了時刻
@@ -2089,6 +2093,7 @@ jck7omlx	未設定
 jckttumb	カレンダー, 連絡先, リマインダー, CalDAV, CardDAV, 電話の同期
 jcl6ol4c	{who}が{item}の以前のバージョンを復元しました
 jcnz67d3	新しいフォルダ名
+jcujxagl	外観とアニメーションは、すべてのアプリで共通の1つの設定で、ここでもWebでも同じです。
 jcutbxm6	新規連絡先
 jcyrwnll	“{name}” に名前を変更しました
 jdm6ndp3	Android アプリと同期
@@ -3259,6 +3264,7 @@ roxryq5k	OwnWing の役割では写真をより早く完全に削除すること
 rp5pwcu5	各ファイル自身のメタデータに書き込まれるため、Files、Finder、その他すべてのアプリに新しい日付が反映されます。各ファイルのコピーは30日間保管されます。
 rpsunppr	OwnWing Photosで一時停止中
 rpujoefs	サーバーのアドレス
+rpwhorbj	外観とアニメーションは、すべてのアプリで共通の1つの設定で、ここでもWebでも同じです。触覚フィードバックはこのiPhoneのみ。
 rpwvmsco	日付順
 rq5imb7s	自分のカレンダー
 rrho6wvs	今週

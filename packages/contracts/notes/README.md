@@ -67,7 +67,7 @@ note and folder inside it.
 ## Endpoints
 
 ```
-GET    /api/me                                  me.json  {person, scopes, theme, locale, storage:{used, notes, attachments, versions}, trashDays}
+GET    /api/me                                  me.json  {person, scopes, theme, locale, motion, storage:{used, notes, attachments, versions}, trashDays}
 GET    /api/folders                             folders.json  {folders:[Folder]}  (yours, then shared with you)
 POST   /api/folders {name, parent?}             {folder}
 PATCH  /api/folders/{id} {name?, parent?}       {folder}      (a folder can't move inside itself: 400)

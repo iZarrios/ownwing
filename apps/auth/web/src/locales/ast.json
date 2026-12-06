@@ -266,6 +266,8 @@
   "erase.running.foot": "Cada aplicación esporta primero; nada se borra hasta que se guarde toa esportación.",
   "erase.title": "Quitar pa siempre",
   "erase.type": "Escribi {username}",
+  "general.animations": "Animaciones",
+  "general.animations.foot": "Pa toles aplicaciones d'OwnWing, equí y nel teléfonu. Cuando ta desactiváu, nada se desplaza, esvanez nin s'amplía: los cambios asocédense de sopetón.",
   "general.appearance": "Aspeutu",
   "general.appearance.foot": "Pa toles aplicaciones OwnWing, equí y nel to iPhone. Automáticu sigue al preséu.",
   "general.language": "Idioma",

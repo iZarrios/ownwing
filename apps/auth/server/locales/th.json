@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "หยุดบัญชีชั่วคราวก่อนลบ",
   "err.phone_app_cant_keep_secret": "แอปบนโทรศัพท์เก็บความลับไม่ได้ จึงใช้ PKCE เท่านั้น",
   "err.pick_at_least_one_thing": "เลือกอย่างน้อยหนึ่งสิ่งที่บทบาทนี้ทำได้",
+  "err.pick_full_or_reduced": "เลือกแบบเต็มหรือแบบลด",
   "err.pick_one_of_languages_ownwing": "เลือกหนึ่งในภาษาที่ OwnWing รองรับ",
   "err.pick_system_light_or_dark": "เลือกระบบ สว่าง หรือมืด",
   "err.profile_no_apps": "คุณไม่มีปฏิทิน การเตือนความจำ หรือรายชื่อติดต่อ",

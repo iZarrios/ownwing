@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Jeda akun sebelum menghapusnya.",
   "err.phone_app_cant_keep_secret": "Aplikasi ponsel tidak dapat menyimpan rahasia; hanya menggunakan PKCE.",
   "err.pick_at_least_one_thing": "Pilih setidaknya satu hal yang dapat dilakukan peran ini.",
+  "err.pick_full_or_reduced": "Pilih penuh atau dikurangi.",
   "err.pick_one_of_languages_ownwing": "Pilih salah satu bahasa yang didukung OwnWing.",
   "err.pick_system_light_or_dark": "Pilih sistem, terang, atau gelap.",
   "err.profile_no_apps": "Anda tidak punya Kalender, Pengingat, atau Kontak.",

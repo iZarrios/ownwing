@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "移除前請先暫停帳號。",
   "err.phone_app_cant_keep_secret": "手機應用程式無法保存機密資料，只使用 PKCE。",
   "err.pick_at_least_one_thing": "請至少選取此角色可執行的一項操作。",
+  "err.pick_full_or_reduced": "選擇完整或精簡。",
   "err.pick_one_of_languages_ownwing": "請選擇 OwnWing 支援的語言。",
   "err.pick_system_light_or_dark": "請選擇系統、淺色或深色。",
   "err.profile_no_apps": "你沒有行事曆、提醒事項或聯絡人。",

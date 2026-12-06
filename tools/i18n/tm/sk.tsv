@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing ju prestane chrániť. Odstráňte aj jej snippet z proxy, inak sa nikto nedostane dnu.
 2gjpy325	Presunúť do priečinka…
 2gndq7ce	Zdieľať · {size}
+2grihreq	Vzhľad a animácie sú jedno nastavenie pre každú aplikáciu, tu aj na webe. Zníženie pohybu je zapnuté v nastaveniach iOS, takže OwnWing na tomto iPhone zostáva bez pohybu.
 2gtke66q	Nová udalosť
 2gvvsev5	Posledné presuny
 2hdd2z6z	Každých {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Pridajte adresu tohto servera v Nastaveniach.
 5khkhgpq	Označiť ako súkromné
 5ktyo6zz	Zatiaľ nič súkromné. Photos označuje doklady totožnosti a karty, ktoré prečíta; ľubovoľnú fotku môžete označiť z jej podrobností.
+5kzmawud	Pre každú aplikáciu OwnWing, tu aj v telefóne. Keď je vypnuté, nič sa neposúva, nevyblednúva ani nepriblížuje: zmeny sa dejú okamžite.
 5lezwsnu	{actor} zmenil účet: {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikony
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# výsledok} few {# výsledky} other {# výsledkov}}
 fmzlhnwl	Použiť iný server
 fn4dv4k6	prijaté {when}
 fna6dihj	Do priečinka {folder}, potom tam zostanú, kým ich sorter nezaradí.
+fnnh5snm	Vyberte plné alebo obmedzené.
 fnpmi3sn	Skryť dokončené
 fnwu3vci	Nedá sa vrátiť do {app}
 foopo63h	Zaneprázdnený
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} je už aplikácia.
 fxybua77	Žiadne zhody
 fy5pte5g	Otvárajú sa vaše súbory…
 fyegxna6	Pridať do Poznámok
+fykhsub6	Vzhľad a animácie sú jedno nastavenie pre každú aplikáciu, tu aj na webe. Zníženie pohybu je v Nastaveniach systému zapnuté, preto OwnWing na tomto Macu animácie nepoužíva.
 fz6f447b	Stiahnuť túto verziu
 fzafqbr2	{count} v Na kontrolu. Prechádzajte ich jednotlivo s pohľadom modelu na každú alebo vyberte viac nižšie a zvoľte Zaradiť ako.
 fzdaa2s6	Čas konca
@@ -2089,6 +2093,7 @@ jck7omlx	Nenastavené
 jckttumb	kalendár, kontakty, pripomienky, CalDAV, CardDAV, synchronizácia telefónu
 jcl6ol4c	{who} obnovil staršiu verziu {item}
 jcnz67d3	Nový názov priečinka
+jcujxagl	Vzhľad a animácie sú jedno nastavenie pre každú aplikáciu, tu aj na webe.
 jcutbxm6	Nová vizitka
 jcyrwnll	Premenované na „{name}“
 jdm6ndp3	Synchronizovať s aplikáciami Android
@@ -3259,6 +3264,7 @@ roxryq5k	Vaša rola v OwnWing neumožňuje natrvalo mazať fotky skôr.
 rp5pwcu5	Zapíše sa do metadát každého súboru, takže Files, Finder aj všetky ostatné aplikácie uvidia nový dátum. Kópia každého súboru sa uchováva 30 dní.
 rpsunppr	Pozastavené v OwnWing Photos
 rpujoefs	Adresa servera
+rpwhorbj	Vzhľad a animácie sú jedno nastavenie pre každú aplikáciu, tu aj na webe. Haptika je pre tento iPhone.
 rpwvmsco	Podľa dátumu
 rq5imb7s	Ich vlastné kalendáre
 rrho6wvs	Tento týždeň

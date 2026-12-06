@@ -251,7 +251,7 @@ POST /auth/events   {"token": "<signed event>"}     over the stack's network
 | Event | What to do |
 |---|---|
 | `revoke` | End every session of that person (they were paused, removed, or their roles changed). |
-| `prefs` | Their light or dark choice, or their language, changed: use it in every session of theirs. |
+| `prefs` | Their light or dark choice, their language, or their animations (`motion`: `full` or `reduced`) changed: use it in every session of theirs. |
 | `logout` | End the one session named by `sid` (only apps OwnWing marks for it get this). |
 | anything else | Answer 200 and ignore it. |
 
@@ -276,6 +276,12 @@ app.post("/auth/events", async (c) => {
 Pomodoro hands the session's theme and language to the web renderer with every page (step 9), which
 draws light, dark, or follows the device for `system`; every screen is built in that language. The
 ID token carries the same `theme` and `locale` at sign-in.
+
+Animations are one switch for every app too (OwnWing › Settings › General): the token says
+`motion: "reduced"` when the person turned them off (`ownwingMotion(claims.motion)`), and the `prefs`
+event's `action.motion` follows a change. Pass it to the renderer with the theme
+(`web.handle(req, { person, locale, theme, motion })`) and your screens keep still; a page of your
+own should stop its transitions when it is `reduced`, as it does for the device's reduced motion.
 
 OwnWing retries an event it couldn't deliver for a day, so it's fine to be briefly down.
 
@@ -595,7 +601,7 @@ button they tap (Pomodoro's timer tab and settings have one).
 
 ```ts
 const web = webRenderer({ dir: config.webDir, entry: "/api/ui/home", app: { id: "notes", name: "Notes", color: "#8E5BE8" } });
-app.get("*", async (c) => (await web.handle(c.req.raw, { person, locale, theme })) ?? c.notFound());   // after your session check
+app.get("*", async (c) => (await web.handle(c.req.raw, { person, locale, theme, motion })) ?? c.notFound());   // after your session check
 ```
 
 The renderer is built from [`packages/sdk/react`](../packages/sdk/react) (`npm run web` in the extension builds it into

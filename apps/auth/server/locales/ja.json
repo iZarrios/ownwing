@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "削除する前にアカウントを一時停止してください。",
   "err.phone_app_cant_keep_secret": "スマートフォンのアプリはシークレットを保持できないため、PKCEのみを使用します。",
   "err.pick_at_least_one_thing": "このロールができることを少なくとも1つ選んでください。",
+  "err.pick_full_or_reduced": "フルまたは軽減を選択。",
   "err.pick_one_of_languages_ownwing": "OwnWingが対応している言語から1つ選んでください。",
   "err.pick_system_light_or_dark": "システム、ライト、ダークから選んでください。",
   "err.profile_no_apps": "カレンダー、リマインダー、連絡先がありません。",

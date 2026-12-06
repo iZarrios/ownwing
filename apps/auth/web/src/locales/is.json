@@ -266,6 +266,8 @@
   "erase.running.foot": "Hvert forrit flytur fyrst út; ekkert er eytt fyrr en allar útflutningar eru vistaðar.",
   "erase.title": "Fjarlægja varanlega",
   "erase.type": "Skrifaðu {username}",
+  "general.animations": "Hreyfingar",
+  "general.animations.foot": "Fyrir hvert OwnWing-forrit, hér og í símanum þínum. Þegar slökkt er, rennur, dofnar eða stækkar ekkert: breytingar gerast samstundis.",
   "general.appearance": "Útlit",
   "general.appearance.foot": "Fyrir öll OwnWing-forrit, hér og í iPhone-inum þínum. Sjálfvirkt fylgir tækinu.",
   "general.language": "Tungumál",

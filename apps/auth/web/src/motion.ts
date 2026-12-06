@@ -2,7 +2,26 @@
 // black pill that slides under the open place of a group.
 import { useLayoutEffect, useRef } from "react";
 
-export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Nothing moves: the person turned animations off (Settings › General, for every app), or the
+ * device asks for reduced motion. The stylesheet's `[data-motion="reduce"]` rules do the same. */
+export const reduced = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export type Motion = "full" | "reduced";
+const KEY = "ownwing-motion";
+
+export const getMotion = (): Motion => (document.documentElement.dataset.motion === "reduce" ? "reduced" : "full");
+
+/** The account's animations, applied now and kept in this browser for the next first paint (public/theme.js). */
+export function setMotion(m: Motion) {
+  const root = document.documentElement;
+  if (m === "reduced") root.dataset.motion = "reduce";
+  else delete root.dataset.motion;
+  try {
+    localStorage.setItem(KEY, m);
+  } catch {
+    /* private browsing: this page only */
+  }
+}
 
 const SLIDE = "transform .42s var(--ease-in-out), width .42s var(--ease-in-out), height .42s var(--ease-in-out), opacity .15s ease";
 

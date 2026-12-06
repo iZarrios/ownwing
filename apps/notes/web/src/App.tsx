@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 import { api, ApiError, signIn, signedOut, type Me } from "./api";
 import * as act from "./actions";
 import { Dialogs } from "./Dialogs";
-import { applyTheme, toggleSidebar, useLook } from "./look";
+import { applyMotion, applyTheme, toggleSidebar, useLook } from "./look";
 import { markBooted } from "./motion";
 import { navigate, useLocation } from "./router";
 import { MobileTop, SideColumn, TabBar, TopBar } from "./shell";
@@ -37,6 +37,7 @@ export function App() {
     last.current = Date.now();
     api.get<Me>("/api/me").then(
       (me) => {
+        applyMotion(me.motion);
         applyTheme(me.theme);
         followAccount(me.locale ?? null);
         meStore.set(me);

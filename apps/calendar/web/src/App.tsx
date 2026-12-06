@@ -8,7 +8,7 @@ import { CalendarApp } from "./calendar/CalendarApp";
 import { RemindersApp } from "./reminders/RemindersApp";
 import { setWeekStart } from "./format";
 import { followAccount, useLocale } from "./i18n";
-import { applyTheme } from "./look";
+import { applyMotion, applyTheme } from "./look";
 import { markBooted } from "./motion";
 import { CantOpen, Leaving, Login } from "./SignIn";
 import { DialogHost } from "./ui";
@@ -41,6 +41,7 @@ export function App() {
   useEffect(() => {
     api.me().then(
       (me) => {
+        applyMotion(me.motion);
         applyTheme(me.theme);
         followAccount(me.locale ?? null);
         setWeekStart(me.settings?.weekStart ?? null);

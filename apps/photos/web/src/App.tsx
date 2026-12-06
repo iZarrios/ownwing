@@ -10,7 +10,7 @@ import { PhotoList } from "./pages/PhotoList";
 import { link, navigate, useLocation } from "./router";
 import { gsap, isBooting, markBooted, reduced, useEnter } from "./motion";
 import { getPrefs, setTrashDays, useTrashDays } from "./prefs";
-import { MobileTop, PageHead, SideColumn, TabBar, ToTop, TopBar, setTheme, type Account } from "./shell";
+import { MobileTop, PageHead, SideColumn, TabBar, ToTop, TopBar, setMotion, setTheme, type Account } from "./shell";
 import { num, shortDate } from "./format";
 import { followAccount, t } from "./i18n";
 import { Login } from "./pages/Login";
@@ -34,6 +34,8 @@ const BackupSection = lazy(() => import("./pages/BackupSection").then((m) => ({ 
 interface Session {
   signed_in: boolean;
   theme?: string;
+  /** the person's animations for every app (OwnWing's): "reduced" = off */
+  motion?: string;
   /** the person's language (OwnWing's, a BCP 47 tag); null = automatic; absent from an older server */
   locale?: string | null;
   user?: Account & { sub?: string };
@@ -80,7 +82,7 @@ export function App() {
     document.addEventListener("touchstart", noop, { passive: true });
     // light or dark may have changed in OwnWing while this tab was in the background
     const back = () => {
-      if (document.visibilityState === "visible") api.get<Session>("/api/session").then((s) => { if (s.signed_in) { setTheme(s.theme); followAccount(s.locale); } }).catch(() => {});
+      if (document.visibilityState === "visible") api.get<Session>("/api/session").then((s) => { if (s.signed_in) { setMotion(s.motion); setTheme(s.theme); followAccount(s.locale); } }).catch(() => {});
     };
     document.addEventListener("visibilitychange", back);
     return () => {
@@ -96,6 +98,7 @@ export function App() {
       .then((s) => {
         if (s.signed_in) {
           // painted first from this browser's copy (index.html); the server's value wins
+          setMotion(s.motion);
           setTheme(s.theme);
           followAccount(s.locale);
           setAccount(s.user ?? null);

@@ -33,6 +33,8 @@
 .ask-thinking em { font-style: normal; margin-inline-start: 8px; font-size: 13.5px; }
 @keyframes ask-dot { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .ask-thinking span { animation: none; opacity: .6; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .ask-thinking span { animation: none; opacity: .6; }
 
 /* ---------- Tidy up ---------- */
 .tidy-section { margin-top: 26px; }

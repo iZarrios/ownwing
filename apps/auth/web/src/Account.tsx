@@ -7,6 +7,7 @@ import { navigate } from "./router";
 import type { PaneProps } from "./Settings";
 import { Avatar, Chip, FieldRow, Group, NavBar, QR, Row, Sheet, Spinner, Toggle, signOut, useApi, useConfirm } from "./ui";
 import { getTheme, setTheme, type Theme } from "./theme";
+import { getMotion, setMotion, type Motion } from "./motion";
 import { LanguageGroup } from "./i18n/LanguageSetting";
 import { AppPasswordsRow } from "./AppPasswords";
 import { AgentsRow } from "./Agents";
@@ -442,13 +443,20 @@ function LookScreen({ id }: { id: Theme }) {
 }
 
 /** Appearance (light, dark or the system's), then the language. */
-export function General({ me }: PaneProps) {
+export function General({ me, reload }: PaneProps) {
   useTitle(t("general.title", "General"));
   const [theme, setThemeState] = useState<Theme>(getTheme());
   function choose(look: Theme) {
     setTheme(look);
     setThemeState(look);
     void call("PUT", "/api/prefs", { theme: look });
+  }
+  const [motion, setMotionState] = useState<Motion>(me.motion ?? getMotion());
+  function animate(on: boolean) {
+    const next: Motion = on ? "full" : "reduced";
+    setMotion(next);
+    setMotionState(next);
+    void call("PUT", "/api/prefs", { motion: next }).then(() => reload());
   }
   return (
     <>
@@ -465,6 +473,9 @@ export function General({ me }: PaneProps) {
             ))}
           </div>
         </li>
+      </Group>
+      <Group foot={t("general.animations.foot", "For every OwnWing app, here and on your phone. When off, nothing slides, fades or zooms: changes happen at once.")}>
+        <Row icon={<Chip glyph="motion" color="indigo" />} title={t("general.animations", "Animations")} trailing={<Toggle label={t("general.animations", "Animations")} checked={motion === "full"} onChange={animate} />} />
       </Group>
       <LanguageGroup me={me} />
     </>

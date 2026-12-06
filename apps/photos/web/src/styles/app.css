@@ -191,6 +191,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; s
 @media (prefers-reduced-motion: reduce) {
   .side, .side::before, .page-area, .side-title, .side-card, .side-label, .user-text { transition: none !important; }
 }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .side, :root[data-motion="reduce"] .side::before, :root[data-motion="reduce"] .page-area, :root[data-motion="reduce"] .side-title, :root[data-motion="reduce"] .side-card, :root[data-motion="reduce"] .side-label, :root[data-motion="reduce"] .user-text { transition: none !important; }
 /* the phone header's avatar: 38 px in a 44 px target */
 .avatar-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; }
 .avatar-btn .avatar { width: 38px; height: 38px; font-size: 14px; transition: box-shadow .16s ease; }
@@ -341,6 +343,8 @@ html:has([data-stuck]) .top, html:has([data-stuck]) .mobile-top, .place-sheet:ha
 @keyframes pulse { 50% { opacity: .45; } }
 @media (max-width: 767px) { .skel-grid { padding: 6px 12px 30px; } .skel-row { height: 120px; gap: 3px; } }
 @media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; display: none; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .skeleton::after { animation: none; display: none; }
 .grid-empty { color: var(--ink-2); font-size: 16px; max-width: 52ch; padding: 40px 0; }
 .dateline {
   position: absolute; left: 0; top: 0;
@@ -445,6 +449,8 @@ html:has([data-stuck]) .top, html:has([data-stuck]) .mobile-top, .place-sheet:ha
 .to-top.shown:active { scale: .94; }
 body:has(.selbar) .to-top, body:has(.viewer) .to-top, body:has(.review-deck) .to-top { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .15s; translate: 0 0; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .to-top { transition: opacity .15s; translate: 0 0; }
 .selbar {
   position: fixed; z-index: 35; left: 50%; bottom: calc(28px + var(--safe-b)); transform: translateX(-50%);
   display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 10px 0 8px; max-width: calc(100vw - 24px);
@@ -1124,6 +1130,8 @@ a.log-thumb:active { scale: .97; }
   .rv-choice-text strong .rv-dot { display: inline-block; margin-inline-end: 7px; vertical-align: 1px; }
 }
 @media (prefers-reduced-motion: reduce) { .rv-stage, .rv-stamp { animation: none; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .rv-stage, :root[data-motion="reduce"] .rv-stamp { animation: none; }
 .desk-review-head { padding-top: 12px; }
 .menu-item.tall { min-height: 58px; }
 .menu-item.tall span { display: grid; gap: 1px; }
@@ -1167,6 +1175,8 @@ a.log-thumb:active { scale: .97; }
 .place-sheet .list-bar { top: calc(var(--sticky-top) + var(--ps-head-h)); }
 .ps-close { flex: none; background: var(--surface); box-shadow: var(--shadow-sm, 0 1px 2px oklch(0 0 0 / .08)); }
 @media (prefers-reduced-motion: reduce) { .place-sheet, .map-scrim { animation: none; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .place-sheet, :root[data-motion="reduce"] .map-scrim { animation: none; }
 .map-count {
   position: absolute; inset-inline-start: 16px; top: 16px; z-index: 2; height: 40px; display: inline-flex; align-items: center; padding: 0 16px;
   border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-md);
@@ -1678,11 +1688,22 @@ html[data-vt="fade"]::view-transition-old(root), html[data-vt="fade"]::view-tran
   .mem-layer:not(:first-child) { opacity: 0 !important; }
   ::view-transition-group(*) { animation-duration: 0s !important; }
 }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+:root[data-motion="reduce"] .pressable:active:not(:disabled), :root[data-motion="reduce"] .btn:active:not(:disabled) { scale: none; }
+:root[data-motion="reduce"] .panel-hover:hover, :root[data-motion="reduce"] .person:hover, :root[data-motion="reduce"] .mem-card:hover { translate: none; }
+:root[data-motion="reduce"] .mem-layer { animation: none !important; transform: none !important; }
+:root[data-motion="reduce"] .drift-row { animation: none !important; }
+:root[data-motion="reduce"] .home-ph-idea { animation: none !important; }
+:root[data-motion="reduce"] .mem-layer:not(:first-child) { opacity: 0 !important; }
+:root[data-motion="reduce"]::view-transition-group(*) { animation-duration: 0s !important; }
 @media (prefers-contrast: more) {
   .panel, .btn.ghost, .density, .search, .person, .desk-card, .desk-log, .search-section { border-color: var(--line-strong); }
 }
 
 @media (prefers-reduced-motion: reduce) { .mobile-names > * { translate: none !important; } }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .mobile-names > * { translate: none !important; }
 /* a share link has no app bars above its photos, so its view bar pins to the very top */
 .share-page { --sticky-top: 0px; }
 
@@ -1867,6 +1888,9 @@ html[data-vt="fade"]::view-transition-old(root), html[data-vt="fade"]::view-tran
   .ow-spin { animation-duration: 1.8s; }
   .ow-later { animation-duration: 0s; }
 }
+/* the same when the person turned animations off (OwnWing › Settings › General): <html data-motion="reduce"> */
+:root[data-motion="reduce"] .ow-spin { animation-duration: 1.8s; }
+:root[data-motion="reduce"] .ow-later { animation-duration: 0s; }
 .ow-moment .mark { filter: none; }
 /* nothing scrolls on a moment: no gutter beside it in the app's grey */
 html:has(.ow-moment) { scrollbar-gutter: auto; }

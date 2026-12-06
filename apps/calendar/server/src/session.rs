@@ -56,6 +56,11 @@ impl Sessions {
              CREATE INDEX IF NOT EXISTS session_sub ON session(sub);
              CREATE TABLE IF NOT EXISTS prefs(sub TEXT PRIMARY KEY, theme TEXT, locale TEXT);",
         )?;
+        // animations, per person (2026-12-05): "reduced" when they turned them off
+        let has_motion = c.prepare("SELECT 1 FROM pragma_table_info('prefs') WHERE name='motion'")?.exists([])?;
+        if !has_motion {
+            c.execute_batch("ALTER TABLE prefs ADD COLUMN motion TEXT")?;
+        }
         Ok(Sessions { db: Mutex::new(c) })
     }
 
@@ -102,6 +107,16 @@ impl Sessions {
 
     pub fn set_locale(&self, sub: &str, locale: Option<&str>) {
         let _ = self.db.lock().unwrap().execute("INSERT INTO prefs(sub, locale) VALUES(?1, ?2) ON CONFLICT(sub) DO UPDATE SET locale=?2", params![sub, locale]);
+    }
+
+    /// The person's animations, from the OwnWing token at sign-in or a `prefs` event: "full" or "reduced".
+    pub fn set_motion(&self, sub: &str, motion: &str) {
+        let _ = self.db.lock().unwrap().execute("INSERT INTO prefs(sub, motion) VALUES(?1, ?2) ON CONFLICT(sub) DO UPDATE SET motion=?2", params![sub, motion]);
+    }
+
+    pub fn motion(&self, sub: &str) -> String {
+        let m: Option<String> = self.db.lock().unwrap().query_row("SELECT motion FROM prefs WHERE sub=?1", [sub], |r| r.get(0)).optional().ok().flatten().flatten();
+        ownwing::token::motion_of(m.as_deref()).to_string()
     }
 
     pub fn locale(&self, sub: &str) -> Option<String> {

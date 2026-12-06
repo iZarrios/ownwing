@@ -266,6 +266,8 @@
   "erase.running.foot": "每個應用程式先匯出；待所有匯出都儲存後才會刪除任何資料。",
   "erase.title": "永久移除",
   "erase.type": "輸入 {username}",
+  "general.animations": "動畫",
+  "general.animations.foot": "適用於所有 OwnWing 應用程式，在此及你的手機上皆然。關閉時，不會有任何滑動、淡入淡出或縮放，變更會即時生效。",
   "general.appearance": "外觀",
   "general.appearance.foot": "適用於所有 OwnWing 應用程式，包括此處及你的 iPhone。「自動」會跟隨裝置設定。",
   "general.language": "語言",

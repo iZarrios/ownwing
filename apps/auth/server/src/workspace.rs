@@ -129,7 +129,7 @@ fn as_person(req: reqwest::RequestBuilder, a: &Application, auth: Option<&AppAut
 /// A service token for `evt` about `sub`, for app `aud` (packages/contracts/workspace § A service call).
 pub fn service_token(st: &AppState, aud: &str, sub: &str, evt: &str) -> String {
     let t = now_s();
-    sign_event(&st.key, &Event { iss: st.env.issuer.clone(), sub: sub.into(), aud: aud.into(), iat: t, exp: t + 120, jti: random_b64(16), evt: evt.into(), theme: None, locale: None, sid: None })
+    sign_event(&st.key, &Event { iss: st.env.issuer.clone(), sub: sub.into(), aud: aud.into(), iat: t, exp: t + 120, jti: random_b64(16), evt: evt.into(), theme: None, locale: None, motion: None, sid: None })
 }
 
 /// The apps OwnWing asks about people's data: enabled web apps with an `eventsUrl`.

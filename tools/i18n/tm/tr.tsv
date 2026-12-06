@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing bu siteyi korumayı bırakır. Parçacığını proxy'nizden de kaldırın; yoksa kimse giremez.
 2gjpy325	Bir klasöre taşı…
 2gndq7ce	Paylaş · {size}
+2grihreq	Görünüm ve animasyonlar, her uygulama ve web için tek bir ayardır. Hareketi Azalt, iOS Ayarları'nda açık olduğundan OwnWing bu iPhone'da hareketsiz kalır.
 2gtke66q	Yeni Etkinlik
 2gvvsev5	Son taşımalar
 2hdd2z6z	Her {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Ayarlar'a bu sunucunun adresini ekleyin.
 5khkhgpq	Gizli olarak işaretle
 5ktyo6zz	Henüz gizli bir şey yok. Photos okuduğu kimlik belgelerini ve kartları işaretler; ayrıntılardan herhangi bir fotoğrafı işaretleyebilirsiniz.
+5kzmawud	Her OwnWing uygulaması için, burada ve telefonunuzda. Kapalıyken hiçbir şey kaymaz, solmaz veya yakınlaşmaz: değişiklikler anında olur.
 5lezwsnu	{actor}, {subject} hesabını değiştirdi
 5lfewmdj	ZIP
 5luw4av3	Simgeler
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# sonuç} other {# sonuç}}
 fmzlhnwl	Başka bir sunucu kullan
 fn4dv4k6	{when} tarihinde görüldü
 fna6dihj	{folder} klasörüne konur, sıralayıcı dosyalamadığı sürece orada bırakılır.
+fnnh5snm	Tam veya azaltılmış seçin.
 fnpmi3sn	Tamamlananları gizle
 fnwu3vci	{app} uygulamasına geri dönülemiyor
 foopo63h	Meşgul
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} zaten bir uygulama.
 fxybua77	Eşleşme yok
 fy5pte5g	Dosyaların açılıyor…
 fyegxna6	Notlara ekle
+fykhsub6	Görünüm ve animasyonlar, burada ve web'de her uygulama için tek bir ayardır. Sistem Ayarları'nda Hareketi Azalt açık olduğu için OwnWing bu Mac'te hareketsiz kalır.
 fz6f447b	Bu sürümü indir
 fzafqbr2	İncelenecekler'de {count} tane var. Modelin her birine dair görüşüyle tek tek gözden geçirin ya da aşağıdan birkaç tane seçip Olarak dosyala'yı seçin.
 fzdaa2s6	Bitiş saati
@@ -2089,6 +2093,7 @@ jck7omlx	Ayarlanmadı
 jckttumb	takvim, kişiler, hatırlatıcılar, CalDAV, CardDAV, telefon eşitleme
 jcl6ol4c	{who}, {item} öğesinin önceki bir sürümünü geri yükledi
 jcnz67d3	Yeni klasör adı
+jcujxagl	Görünüm ve animasyonlar, her uygulama ve web için tek bir ayardır.
 jcutbxm6	Yeni kişi
 jcyrwnll	“{name}” olarak yeniden adlandırıldı
 jdm6ndp3	Android Uygulamalarıyla Eşitle
@@ -3259,6 +3264,7 @@ roxryq5k	OwnWing rolünüz fotoğrafları bu kadar erken kalıcı olarak silmeye
 rp5pwcu5	Her dosyanın kendi meta verisine yazılır, böylece Files, Finder ve diğer tüm uygulamalar yeni tarihi görür. Her dosyanın bir kopyası 30 gün saklanır.
 rpsunppr	OwnWing Photos'ta duraklatıldı
 rpujoefs	Sunucu adresi
+rpwhorbj	Görünüm ve animasyonlar, her uygulama ve web için tek bir ayardır. Dokunsal geri bildirimler bu iPhone içindir.
 rpwvmsco	Tarihe göre
 rq5imb7s	Kendi takvimleri
 rrho6wvs	Bu hafta

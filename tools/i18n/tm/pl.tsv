@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing przestaje go chronić. Usuń też jego fragment z proxy, inaczej nikt się nie dostanie.
 2gjpy325	Przenieś do folderu…
 2gndq7ce	Udostępnij · {size}
+2grihreq	Wygląd i animacje to jedno ustawienie dla każdej aplikacji, tutaj i w sieci. Ograniczenie ruchu jest włączone w Ustawieniach iOS, więc OwnWing zachowuje spokój na tym iPhonie.
 2gtke66q	Nowe wydarzenie
 2gvvsev5	Ostatnie przeniesienia
 2hdd2z6z	Co {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Dodaj adres tego serwera w Ustawieniach.
 5khkhgpq	Oznacz jako prywatne
 5ktyo6zz	Na razie nic prywatnego. Photos oznacza dokumenty tożsamości i karty, które odczyta; możesz oznaczyć dowolne zdjęcie w jego szczegółach.
+5kzmawud	Dla każdej aplikacji OwnWing, tutaj i na telefonie. Gdy wyłączone, nic się nie przesuwa, nie zanika i nie powiększa: zmiany następują od razu.
 5lezwsnu	{actor} zmienił(a) konto użytkownika {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikony
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyn
 fmzlhnwl	Użyj innego serwera
 fn4dv4k6	odebrano od {when}
 fna6dihj	Do {folder}, i zostaje tam, dopóki sortownik nie archiwizuje.
+fnnh5snm	Wybierz pełne lub ograniczone.
 fnpmi3sn	Ukryj ukończone
 fnwu3vci	Nie można wrócić do {app}
 foopo63h	Zajęty
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} jest już aplikacją.
 fxybua77	Brak wyników
 fy5pte5g	Otwieranie plików…
 fyegxna6	Dodaj do Notatek
+fykhsub6	Wygląd i animacje to jedno ustawienie dla każdej aplikacji, tutaj i w sieci. Opcja Ogranicz ruch jest włączona w Ustawieniach systemowych, więc OwnWing na tym Macu pozostaje nieruchomy.
 fz6f447b	Pobierz tę wersję
 fzafqbr2	{count} w Do sprawdzenia. Przejrzyj je jedno po drugim z widokiem modelu dla każdego albo zaznacz kilka poniżej i wybierz Archiwizuj jako.
 fzdaa2s6	Godzina końca
@@ -2089,6 +2093,7 @@ jck7omlx	Nie ustawiono
 jckttumb	kalendarz, kontakty, przypomnienia, CalDAV, CardDAV, synchronizacja telefonu
 jcl6ol4c	Przywrócenie wcześniejszej wersji {item} przez {who}
 jcnz67d3	Nowa nazwa folderu
+jcujxagl	Wygląd i animacje to jedno ustawienie dla każdej aplikacji, tutaj i w sieci.
 jcutbxm6	Nowy kontakt
 jcyrwnll	Zmieniono nazwę na „{name}”
 jdm6ndp3	Synchronizuj z aplikacjami Android
@@ -3259,6 +3264,7 @@ roxryq5k	Twoja rola w OwnWing nie zezwala na trwałe usuwanie zdjęć tak szybko
 rp5pwcu5	Zapisywane w metadanych każdego pliku, więc Files, Finder i każda inna aplikacja zobaczą nową datę. Kopia każdego pliku jest przechowywana przez 30 dni.
 rpsunppr	Wstrzymane w OwnWing Photos
 rpujoefs	Adres serwera
+rpwhorbj	Wygląd i animacje to jedno ustawienie dla każdej aplikacji, tutaj i w sieci. Haptyka dotyczy tego iPhone'a.
 rpwvmsco	Według daty
 rq5imb7s	Własne kalendarze
 rrho6wvs	Ten tydzień

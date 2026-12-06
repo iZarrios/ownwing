@@ -266,6 +266,8 @@
   "erase.running.foot": "Апп бүр эхлээд экспортлоно; экспорт бүр хадгалагдах хүртэл юу ч устгагдахгүй.",
   "erase.title": "Бүрмөсөн устгах",
   "erase.type": "{username} гэж бичнэ үү",
+  "general.animations": "Хөдөлгөөн",
+  "general.animations.foot": "Бүх OwnWing апп-д, энд болон таны утсан дээр. Унтраалттай үед юу ч гулсахгүй, бүдэгрэхгүй, томрохгүй: өөрчлөлт шууд хийгдэнэ.",
   "general.appearance": "Харагдац",
   "general.appearance.foot": "OwnWing апп бүрт, энд болон таны iPhone дээр. Автомат нь төхөөрөмжийг дагана.",
   "general.language": "Хэл",

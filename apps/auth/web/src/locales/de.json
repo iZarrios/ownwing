@@ -258,6 +258,8 @@
   "erase.running.foot": "Jede App exportiert zuerst; nichts wird gelöscht, bevor alle Exporte gespeichert sind.",
   "erase.title": "Endgültig entfernen",
   "erase.type": "{username} eingeben",
+  "general.animations": "Animationen",
+  "general.animations.foot": "Für jede OwnWing-App, hier und auf deinem iPhone. Ausgeschaltet gleitet, blendet oder zoomt nichts: Änderungen passieren sofort.",
   "general.appearance": "Darstellung",
   "general.appearance.foot": "Für jede OwnWing-App, hier und auf deinem iPhone. Automatisch folgt dem Gerät.",
   "general.language": "Sprache",

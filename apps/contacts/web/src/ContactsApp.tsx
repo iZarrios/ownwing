@@ -237,7 +237,7 @@ function Row({ c, selected, onOpen }: { c: Contact; selected: boolean; onOpen: (
 function ListPane({ list, by, q, selected, onOpen, empty }: { list: Section[]; by: Settings["sortBy"]; q: string; selected: string | null; onOpen: (id: string) => void; empty: React.ReactNode }) {
   const scroller = useRef<HTMLDivElement>(null);
   const letters = list.map((s) => s.letter);
-  const jump = (l: string) => scroller.current?.querySelector(`[data-letter="${CSS.escape(l)}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const jump = (l: string) => scroller.current?.querySelector(`[data-letter="${CSS.escape(l)}"]`)?.scrollIntoView({ block: "start", behavior: document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   void by;
   void q;
   if (list.length === 0) return <div className="ct-list panel">{empty}</div>;

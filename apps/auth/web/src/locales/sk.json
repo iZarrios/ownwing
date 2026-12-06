@@ -265,6 +265,8 @@
   "erase.running.foot": "Každá aplikácia najprv exportuje; nič sa nevymaže, kým sa neuloží každý export.",
   "erase.title": "Natrvalo odstrániť",
   "erase.type": "Zadajte {username}",
+  "general.animations": "Animácie",
+  "general.animations.foot": "Pre každú aplikáciu OwnWing, tu aj v telefóne. Keď je vypnuté, nič sa neposúva, nevyblednúva ani nepriblížuje: zmeny sa dejú okamžite.",
   "general.appearance": "Vzhľad",
   "general.appearance.foot": "Pre každú aplikáciu OwnWing, tu aj na iPhone. Automaticky sa riadi zariadením.",
   "general.language": "Jazyk",

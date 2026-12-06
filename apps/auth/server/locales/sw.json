@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Simamisha akaunti kabla ya kuiondoa.",
   "err.phone_app_cant_keep_secret": "Programu ya simu haiwezi kuweka siri; hutumia PKCE pekee.",
   "err.pick_at_least_one_thing": "Chagua angalau kitu kimoja ambacho jukumu hili linaweza kufanya.",
+  "err.pick_full_or_reduced": "Chagua kamili au iliyopunguzwa.",
   "err.pick_one_of_languages_ownwing": "Chagua mojawapo ya lugha ambazo OwnWing inazungumza.",
   "err.pick_system_light_or_dark": "Chagua mfumo, mwanga au giza.",
   "err.profile_no_apps": "Huna Kalenda, Vikumbusho wala Anwani.",

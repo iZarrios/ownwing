@@ -15,6 +15,14 @@ export { gsap };
 
 export const reduced = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** With animations off (the person's choice in OwnWing, or the device's reduced motion) every
+ * tween lands at once, guarded or not; look.ts calls it when the person's setting arrives. */
+export function syncMotion() {
+  gsap.globalTimeline.timeScale(reduced() ? 1000 : 1);
+}
+syncMotion();
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMotion);
+
 // The first paint shows the page complete; entrances play only on screens reached by navigating.
 let booted = false;
 export const isBooting = () => !booted;

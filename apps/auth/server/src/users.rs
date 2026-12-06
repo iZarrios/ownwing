@@ -112,6 +112,10 @@ pub struct User {
     /// OIDC `locale` claim, a `prefs` event updates it.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub locale: Option<String>,
+    /// Animations for the whole suite (2026-12-05): "full" or "reduced"; none = full. Reduced
+    /// means no movement in any app; tokens carry it as `motion`, a `prefs` event updates it.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub motion: Option<String>,
     /// their second factor for passcode sign-ins (`totp.rs`), once confirmed
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub totp: Option<Totp>,
@@ -135,6 +139,7 @@ pub struct Totp {
 }
 
 pub const THEMES: [&str; 3] = ["system", "light", "dark"];
+pub const MOTIONS: [&str; 2] = ["full", "reduced"];
 
 /// The languages a person may pick (BCP 47), as tools/i18n/locales.json lists them; English first.
 // <locales> written by tools/scripts/i18n/i18n build from tools/i18n/locales.json
@@ -155,6 +160,16 @@ impl User {
     /// Their language, a BCP 47 tag; None = automatic (the browser's or the phone's).
     pub fn locale(&self) -> Option<&str> {
         self.locale.as_deref().filter(|l| LOCALES.contains(l))
+    }
+
+    /// Their animations for every app: "full" until they turn them off ("reduced").
+    pub fn motion(&self) -> &str {
+        self.motion.as_deref().filter(|m| MOTIONS.contains(m)).unwrap_or("full")
+    }
+
+    /// The `motion` claim: only when animations are off (absent = full).
+    pub fn motion_claim(&self) -> Option<String> {
+        (self.motion() == "reduced").then(|| "reduced".to_string())
     }
 
     pub fn is_owner(&self) -> bool {
@@ -644,6 +659,7 @@ impl Users {
             setup: None,
             theme: None,
             locale: None,
+            motion: None,
             totp: None,
             totp_pending: None,
             groups: vec![],
@@ -910,6 +926,7 @@ impl Users {
             setup: Some(setup.clone()),
             theme: None,
             locale: None,
+            motion: None,
             totp: None,
             totp_pending: None,
             groups: vec![],
@@ -1020,6 +1037,15 @@ impl Users {
         ensure!(THEMES.contains(&theme), t("err.pick_system_light_or_dark", "Pick system, light or dark.", &[]));
         self.change(sub, |u, _| {
             u.theme = Some(theme.to_string());
+            Ok(())
+        })
+    }
+
+    /// Animations on or off for every app ("full" or "reduced"); returns the person as saved.
+    pub fn set_motion(&self, sub: &str, motion: &str) -> anyhow::Result<User> {
+        ensure!(MOTIONS.contains(&motion), t("err.pick_full_or_reduced", "Pick full or reduced.", &[]));
+        self.change(sub, |u, _| {
+            u.motion = (motion == "reduced").then(|| motion.to_string());
             Ok(())
         })
     }

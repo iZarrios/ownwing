@@ -69,7 +69,7 @@ own host; `date` may be `null`).
 ## Endpoints
 
 ```
-GET    /api/me                        me.json  {person, scopes, app: "calendar"|"reminders", theme, locale, dav:{url, username}, settings}
+GET    /api/me                        me.json  {person, scopes, app: "calendar"|"reminders", theme, locale, motion, dav:{url, username}, settings}
 GET    /api/people                    people.json  {people:[{sub, username, name}]}  everyone in the household who has used it
 GET    /api/settings · PUT {holidays?, birthdays?, weekStart?}   settings.json {holidays: "CA"|null, birthdays, weekStart: 0..6|null}
 GET    /api/calendars                 calendars.json {calendars:[Calendar]}  yours, the family's, shared with you, _holidays, _birthdays

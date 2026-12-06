@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Hesabı kaldırmadan önce duraklatın.",
   "err.phone_app_cant_keep_secret": "Telefon uygulaması gizli anahtar saklayamaz; yalnızca PKCE kullanır.",
   "err.pick_at_least_one_thing": "Bu rolün yapabileceği en az bir şey seçin.",
+  "err.pick_full_or_reduced": "Tam veya azaltılmış seçin.",
   "err.pick_one_of_languages_ownwing": "OwnWing'in desteklediği dillerden birini seçin.",
   "err.pick_system_light_or_dark": "Sistem, açık veya koyu seçin.",
   "err.profile_no_apps": "Takvim, Hatırlatıcılar veya Kişiler izniniz yok.",

@@ -30,6 +30,8 @@ export type OwnWingClaims = {
   /** their language for every app, a BCP 47 tag (the OIDC `locale` claim); absent = automatic:
    * follow the browser's Accept-Language. `negotiate` in `@ownwing/sdk/i18n` picks the catalog. */
   locale?: string;
+  /** their animations for every app: "reduced" when they turned them off; absent = full (`ownwingMotion`) */
+  motion?: string;
   sid?: string;
   /** step-up tokens only: "bio" (Face ID) or "passcode" */
   acr?: string;
@@ -39,6 +41,11 @@ export type OwnWingTheme = "system" | "light" | "dark";
 
 /** A token's or event's `theme`, or null when it isn't one of the three (never a reason to refuse). */
 export const ownwingTheme = (v: unknown): OwnWingTheme | null => (v === "system" || v === "light" || v === "dark" ? v : null);
+
+export type OwnWingMotion = "full" | "reduced";
+
+/** A token's `motion`: "reduced" when the person turned animations off, else "full" (absent, or anything else). */
+export const ownwingMotion = (v: unknown): OwnWingMotion => (v === "reduced" ? "reduced" : "full");
 
 /** A token's or event's `locale`: a BCP 47 tag, null for "automatic" ("" in a `prefs` event) or
  * anything malformed (never a reason to refuse), undefined when it isn't there at all. */
@@ -224,7 +231,7 @@ export const isFreshStepUp = (c: Pick<OwnWingClaims, "acr" | "auth_time">, now: 
 
 // ───────────── events (packages/contracts/auth § Events)
 
-export type OwnWingEvent = { iss: string; sub: string; aud: string; iat: number; exp: number; jti: string; evt: string; theme?: string; locale?: string; sid?: string };
+export type OwnWingEvent = { iss: string; sub: string; aud: string; iat: number; exp: number; jti: string; evt: string; theme?: string; locale?: string; motion?: string; sid?: string };
 
 /** An OwnWing event: signature, issuer, audience, lifetime, single use. Act on it with `eventAction`. */
 export function verifyOwnWingEvent(token: string, opts: Omit<VerifyOptions, "nonce">): { ok: true; event: OwnWingEvent } | { ok: false; reason: string } {
@@ -243,20 +250,21 @@ export function verifyOwnWingEvent(token: string, opts: Omit<VerifyOptions, "non
 }
 
 /** `prefs`: `locale` is a BCP 47 tag, null for automatic (the browser's language), undefined when
- * OwnWing didn't say (an older one): keep what the session has. */
-export type EventAction = { kind: "revoke"; sub: string } | { kind: "prefs"; sub: string; theme: OwnWingTheme; locale?: string | null } | { kind: "logout"; sub: string; sid: string } | { kind: "ignore" };
+ * OwnWing didn't say: keep what the session has. `motion`: the same, "full" or "reduced". */
+export type EventAction = { kind: "revoke"; sub: string } | { kind: "prefs"; sub: string; theme: OwnWingTheme; locale?: string | null; motion?: OwnWingMotion } | { kind: "logout"; sub: string; sid: string } | { kind: "ignore" };
 
 /**
  * What a verified event asks: `revoke` (end every session of `sub`), `prefs` (their new light or
- * dark, and language), `logout` (end the one session `sid`). Anything else is ignored, never taken for a revoke.
+ * dark, language and animations), `logout` (end the one session `sid`). Anything else is ignored, never taken for a revoke.
  */
-export function eventAction(e: Pick<OwnWingEvent, "evt" | "sub" | "theme" | "sid"> & { locale?: unknown }): EventAction {
+export function eventAction(e: Pick<OwnWingEvent, "evt" | "sub" | "theme" | "sid"> & { locale?: unknown; motion?: unknown }): EventAction {
   if (e.evt === "revoke") return { kind: "revoke", sub: e.sub };
   if (e.evt === "prefs") {
     const theme = ownwingTheme(e.theme);
     if (!theme) return { kind: "ignore" };
     const locale = ownwingLocale(e.locale);
-    return locale === undefined ? { kind: "prefs", sub: e.sub, theme } : { kind: "prefs", sub: e.sub, theme, locale };
+    const motion = e.motion === undefined ? {} : { motion: ownwingMotion(e.motion) };
+    return locale === undefined ? { kind: "prefs", sub: e.sub, theme, ...motion } : { kind: "prefs", sub: e.sub, theme, locale, ...motion };
   }
   if (e.evt === "logout" && typeof e.sid === "string" && e.sid) return { kind: "logout", sub: e.sub, sid: e.sid };
   return { kind: "ignore" };

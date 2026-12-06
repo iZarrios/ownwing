@@ -266,6 +266,8 @@
   "erase.running.foot": "هر برنامه اول صادر می‌کند؛ تا وقتی همه صادرات ذخیره نشده‌اند چیزی پاک نمی‌شود.",
   "erase.title": "حذف برای همیشه",
   "erase.type": "{username} را تایپ کنید",
+  "general.animations": "انیمیشن‌ها",
+  "general.animations.foot": "برای هر برنامه OwnWing، اینجا و روی گوشی شما. وقتی خاموش است، هیچ چیزی نمی‌لغزد، محو نمی‌شود و بزرگ‌نمایی نمی‌کند: تغییرات فوراً انجام می‌شود.",
   "general.appearance": "ظاهر",
   "general.appearance.foot": "برای هر برنامهٔ OwnWing، اینجا و روی iPhone شما. خودکار از دستگاه پیروی می‌کند.",
   "general.language": "زبان",

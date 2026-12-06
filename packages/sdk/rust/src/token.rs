@@ -48,6 +48,9 @@ pub struct Claims {
     /// follow the browser's Accept-Language ([`crate::i18n::negotiate`])
     #[serde(default)]
     pub locale: Option<String>,
+    /// their animations for every app: "reduced" when they turned them off; absent = full ([`motion_of`])
+    #[serde(default)]
+    pub motion: Option<String>,
     /// the OwnWing session it came from
     #[serde(default)]
     pub sid: Option<String>,
@@ -87,6 +90,11 @@ impl Claims {
         let acr = matches!(self.acr.as_deref(), Some("bio")) || (!bio_only && matches!(self.acr.as_deref(), Some("passcode")));
         acr && now - self.auth_time <= STEP_UP_SECONDS && self.auth_time <= now + 30
     }
+}
+
+/// The person's animations: "reduced" when they turned them off (anything else, or nothing, is "full").
+pub fn motion_of(m: Option<&str>) -> &'static str {
+    if m == Some("reduced") { "reduced" } else { "full" }
 }
 
 /// The person's light or dark: "system", "light" or "dark" (anything else, or nothing, is "system").
@@ -232,6 +240,9 @@ pub struct Event {
     /// `prefs`: their language, a BCP 47 tag, or "" for automatic
     #[serde(default)]
     pub locale: Option<String>,
+    /// `prefs`: their animations, "full" or "reduced"
+    #[serde(default)]
+    pub motion: Option<String>,
     /// `logout`: the one session to end
     #[serde(default)]
     pub sid: Option<String>,
@@ -242,9 +253,10 @@ pub struct Event {
 pub enum OwnWingEvent {
     /// end every session of this person (they sign in again silently if they still may)
     Revoke { sub: String },
-    /// their light or dark and language changed, for every session of theirs. `locale`: a BCP 47
-    /// tag, `Some("")` for automatic (the browser's own), None when OwnWing didn't say (keep yours)
-    Prefs { sub: String, theme: &'static str, locale: Option<String> },
+    /// their light or dark, language and animations changed, for every session of theirs. `locale`:
+    /// a BCP 47 tag, `Some("")` for automatic (the browser's own), None when OwnWing didn't say
+    /// (keep yours). `motion`: "full" or "reduced", None when OwnWing didn't say (keep yours)
+    Prefs { sub: String, theme: &'static str, locale: Option<String>, motion: Option<&'static str> },
     /// end the one session `sid`
     Logout { sub: String, sid: String },
     /// an event you don't know: verified, then ignored (never taken for a revoke)
@@ -255,7 +267,7 @@ impl Event {
     pub fn action(&self) -> OwnWingEvent {
         match (self.evt.as_str(), &self.sid) {
             ("revoke", _) => OwnWingEvent::Revoke { sub: self.sub.clone() },
-            ("prefs", _) => OwnWingEvent::Prefs { sub: self.sub.clone(), theme: theme_of(self.theme.as_deref()), locale: self.locale.clone() },
+            ("prefs", _) => OwnWingEvent::Prefs { sub: self.sub.clone(), theme: theme_of(self.theme.as_deref()), locale: self.locale.clone(), motion: self.motion.as_deref().map(|m| motion_of(Some(m))) },
             ("logout", Some(sid)) if !sid.is_empty() => OwnWingEvent::Logout { sub: self.sub.clone(), sid: sid.clone() },
             _ => OwnWingEvent::Other { evt: self.evt.clone() },
         }

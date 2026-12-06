@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ReplayCache, eventAction, hasScope, ownwingTheme, isFreshStepUp, scopesOf, verifyOwnWingEvent, verifyOwnWingToken, verifyTokenSteps } from "../src/index.js";
+import { ReplayCache, eventAction, hasScope, ownwingMotion, ownwingTheme, isFreshStepUp, scopesOf, verifyOwnWingEvent, verifyOwnWingToken, verifyTokenSteps } from "../src/index.js";
 import { verifyAgentToken } from "../src/mcp.js";
 import { testAgentToken, testIssuer } from "../src/testing.js";
 
@@ -67,6 +67,10 @@ describe("what a verified token says", () => {
     expect(hasScope(r.claims, "purge")).toBe(false);
     expect(ownwingTheme(r.claims.theme)).toBe("dark");
     expect(ownwingTheme("sepia")).toBeNull();
+    expect(ownwingMotion(r.claims.motion)).toBe("full");
+    const still = check(find("member with animations off"));
+    expect(still.ok && ownwingMotion(still.claims.motion)).toBe("reduced");
+    expect(ownwingMotion("slow")).toBe("full");
   });
 
   it("knows a fresh step-up", () => {
@@ -86,6 +90,8 @@ describe("what a verified token says", () => {
     };
     expect(eventAction(ev("revoke"))).toEqual({ kind: "revoke", sub: "u_abcdefgh23" });
     expect(eventAction(ev("prefs (light or dark)"))).toEqual({ kind: "prefs", sub: "u_abcdefgh23", theme: "dark" });
+    expect(eventAction(ev("prefs (animations off)"))).toEqual({ kind: "prefs", sub: "u_abcdefgh23", theme: "dark", motion: "reduced" });
+    expect(eventAction({ evt: "prefs", sub: "owner", theme: "dark", locale: "", motion: "full" })).toEqual({ kind: "prefs", sub: "owner", theme: "dark", locale: null, motion: "full" });
     expect(eventAction({ evt: "prefs", sub: "owner", theme: "sepia" })).toEqual({ kind: "ignore" });
     // the language rides along: a tag, "" for automatic (null), nothing from an older OwnWing
     expect(eventAction({ evt: "prefs", sub: "owner", theme: "dark", locale: "zh-Hans-CN" })).toEqual({ kind: "prefs", sub: "owner", theme: "dark", locale: "zh-Hans-CN" });

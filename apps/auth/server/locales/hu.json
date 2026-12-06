@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Szüneteltesse a fiókot, mielőtt eltávolítja.",
   "err.phone_app_cant_keep_secret": "A telefonos alkalmazás nem tud titkot tartani; csak PKCE-t használ.",
   "err.pick_at_least_one_thing": "Válasszon legalább egy műveletet, amelyet ez a szerepkör végezhet.",
+  "err.pick_full_or_reduced": "Válassz teljes vagy csökkentett módot.",
   "err.pick_one_of_languages_ownwing": "Válasszon az OwnWing által támogatott nyelvek közül.",
   "err.pick_system_light_or_dark": "Válasszon rendszer, világos vagy sötét módot.",
   "err.profile_no_apps": "Nincs Önnek Naptár, Emlékeztetők vagy Névjegyek.",

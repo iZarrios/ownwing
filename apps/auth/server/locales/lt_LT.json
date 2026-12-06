@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Prieš pašalinant paskyrą, ją pristabdykite.",
   "err.phone_app_cant_keep_secret": "Telefono programa negali saugoti paslapties; ji naudoja tik PKCE.",
   "err.pick_at_least_one_thing": "Pasirinkite bent vieną veiksmą, kurį gali atlikti šis vaidmuo.",
+  "err.pick_full_or_reduced": "Pasirinkite visą arba sumažintą.",
   "err.pick_one_of_languages_ownwing": "Pasirinkite vieną iš OwnWing kalbų.",
   "err.pick_system_light_or_dark": "Pasirinkite sistemos, šviesią ar tamsią.",
   "err.profile_no_apps": "Neturite Kalendoriaus, Priminimų ar Kontaktų.",

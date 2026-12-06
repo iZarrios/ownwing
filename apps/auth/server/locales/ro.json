@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pune contul pe pauză înainte să-l elimini.",
   "err.phone_app_cant_keep_secret": "O aplicație de telefon nu poate păstra un secret; folosește doar PKCE.",
   "err.pick_at_least_one_thing": "Alege cel puțin un lucru pe care acest rol îl poate face.",
+  "err.pick_full_or_reduced": "Alege completă sau redusă.",
   "err.pick_one_of_languages_ownwing": "Alege una dintre limbile pe care le vorbește OwnWing.",
   "err.pick_system_light_or_dark": "Alege sistem, luminos sau întunecat.",
   "err.profile_no_apps": "Nu ai Calendar, Mementouri sau Contacte.",

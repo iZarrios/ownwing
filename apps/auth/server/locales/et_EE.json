@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Peata konto enne selle eemaldamist.",
   "err.phone_app_cant_keep_secret": "Telefonirakendus ei saa saladust hoida; ta kasutab ainult PKCE-d.",
   "err.pick_at_least_one_thing": "Vali vähemalt üks asi, mida see roll saab teha.",
+  "err.pick_full_or_reduced": "Vali täielik või vähendatud.",
   "err.pick_one_of_languages_ownwing": "Vali üks OwnWingi keeltest.",
   "err.pick_system_light_or_dark": "Vali süsteem, hele või tume.",
   "err.profile_no_apps": "Sul pole Kalendrit, Meeldetuletusi ega Kontakte.",

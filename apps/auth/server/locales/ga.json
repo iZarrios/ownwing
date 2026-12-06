@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Cuir an cuntas ar sos sula mbainfidh tú é.",
   "err.phone_app_cant_keep_secret": "Ní féidir le haip ghutháin rún a choinneáil; úsáideann sí PKCE amháin.",
   "err.pick_at_least_one_thing": "Roghnaigh rud amháin ar a laghad is féidir leis an ról seo a dhéanamh.",
+  "err.pick_full_or_reduced": "Roghnaigh iomlán nó laghdaithe.",
   "err.pick_one_of_languages_ownwing": "Roghnaigh ceann de theangacha OwnWing.",
   "err.pick_system_light_or_dark": "Roghnaigh córas, solas nó dorcha.",
   "err.profile_no_apps": "Níl Féilire, Meabhrúcháin nó Teagmhálacha agat.",

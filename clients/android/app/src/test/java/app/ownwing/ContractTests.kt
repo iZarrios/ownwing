@@ -13,6 +13,7 @@ import app.ownwing.core.ModuleID
 import app.ownwing.core.OAuthError
 import app.ownwing.core.OidcConfiguration
 import app.ownwing.core.OwnWingJson
+import app.ownwing.core.Prefs
 import app.ownwing.core.SearchHits
 import app.ownwing.core.TokenResponse
 import app.ownwing.core.WorkspaceResults
@@ -75,6 +76,21 @@ class ContractTests {
         val denied = OwnWingJson.decodeFromJsonElement(OAuthError.serializer(), t.getValue("denied"))
         assertEquals("access_denied", denied.error)
         assertTrue(OwnWingJson.decodeFromJsonElement(OAuthError.serializer(), t.getValue("error")).isSignedOut)
+    }
+
+    @Test fun prefs_carry_animations_for_every_app() {
+        // `GET /api/prefs` (packages/contracts/auth/README.md § Animations): "reduced" = off; an older answer has none
+        val p = OwnWingJson.decodeFromString<Prefs>("""{"theme":"dark","locale":null,"motion":"reduced"}""")
+        assertEquals("dark" to "reduced", p.theme to p.motion)
+        assertEquals(null, OwnWingJson.decodeFromString<Prefs>("""{"theme":"system"}""").motion)
+        // the app's duration scale: off for the person is 0 whatever the phone says, else the phone's own
+        assertEquals(0f, app.ownwing.ui.AppMotion.factor(reduced = true, system = 1f))
+        assertEquals(0.5f, app.ownwing.ui.AppMotion.factor(reduced = false, system = 0.5f))
+        assertEquals(0f, app.ownwing.ui.AppMotion.factor(reduced = false, system = 0f))
+        val m = app.ownwing.ui.AppMotion()
+        assertEquals(false, m.off)
+        m.reduced = true
+        assertEquals(true to 0f, m.off to m.scaleFactor)
     }
 
     @Test fun the_account_view() {

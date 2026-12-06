@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing schützt sie nicht mehr. Entferne auch ihr Snippet aus deinem Proxy, sonst kommt niemand hinein.
 2gjpy325	In einen Ordner verschieben…
 2gndq7ce	Teilen · {size}
+2grihreq	Darstellung und Animationen sind eine Einstellung für alle Apps, hier und im Web. Bewegung reduzieren ist in den iOS-Einstellungen aktiv, daher bleibt OwnWing auf diesem iPhone ruhig.
 2gtke66q	Neuer Termin
 2gvvsev5	Letzte Verschiebungen
 2hdd2z6z	Alle {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Trage die Adresse dieses Servers in den Einstellungen ein.
 5khkhgpq	Als privat markieren
 5ktyo6zz	Noch nichts Privates. Photos markiert Ausweisdokumente und Karten, die es erkennt; jedes Foto kannst du über seine Details markieren.
+5kzmawud	Für jede OwnWing-App, hier und auf deinem iPhone. Ausgeschaltet gleitet, blendet oder zoomt nichts: Änderungen passieren sofort.
 5lezwsnu	{actor} hat das Konto von {subject} geändert
 5lfewmdj	ZIP
 5luw4av3	Symbole
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# Treffer} other {# Treffer}}
 fmzlhnwl	Anderen Server verwenden
 fn4dv4k6	zuletzt {when}
 fna6dihj	In {folder} abgelegt und dort liegen gelassen, solange der Sortierer nicht einordnet.
+fnnh5snm	Wähle Voll oder Reduziert.
 fnpmi3sn	Erledigte ausblenden
 fnwu3vci	Zurück zu {app} nicht möglich
 foopo63h	Beschäftigt
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} ist schon eine App.
 fxybua77	Keine Treffer
 fy5pte5g	Deine Dateien werden geöffnet…
 fyegxna6	Zu Notizen hinzufügen
+fykhsub6	Aussehen und Animationen sind eine Einstellung für alle Apps, hier und im Web. Bewegung reduzieren ist in den Systemeinstellungen aktiviert, also bleibt OwnWing auf diesem Mac ruhig.
 fz6f447b	Diese Version herunterladen
 fzafqbr2	{count} in „Zu prüfen“. Geh sie einzeln mit der Ansicht des Modells für jedes durch oder wähle unten mehrere aus und tippe auf „Einordnen als“.
 fzdaa2s6	Endzeit
@@ -2089,6 +2093,7 @@ jck7omlx	Nicht festgelegt
 jckttumb	Kalender, Kontakte, Erinnerungen, CalDAV, CardDAV, Telefon-Synchronisierung
 jcl6ol4c	{who} hat eine frühere Version von {item} wiederhergestellt
 jcnz67d3	Neuer Ordnername
+jcujxagl	Darstellung und Animationen sind eine Einstellung für alle Apps, hier und im Web.
 jcutbxm6	Neuer Kontakt
 jcyrwnll	Umbenannt in „{name}“
 jdm6ndp3	Mit Android-Apps synchronisieren
@@ -3259,6 +3264,7 @@ roxryq5k	Deine OwnWing-Rolle erlaubt nicht, Fotos früher endgültig zu löschen
 rp5pwcu5	In die Metadaten jeder Datei geschrieben, damit Files, Finder und jede andere App das neue Datum sehen. Von jeder Datei wird 30 Tage lang eine Kopie aufbewahrt.
 rpsunppr	In OwnWing Photos pausiert
 rpujoefs	Serveradresse
+rpwhorbj	Darstellung und Animationen sind eine Einstellung für alle Apps, hier und im Web. Haptik gilt für dieses iPhone.
 rpwvmsco	Nach Datum
 rq5imb7s	Eigene Kalender
 rrho6wvs	Diese Woche

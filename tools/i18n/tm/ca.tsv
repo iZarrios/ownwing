@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing deixa de protegir-lo. Treu també el seu fragment del proxy, o ningú hi podrà entrar.
 2gjpy325	Mou a una carpeta…
 2gndq7ce	Comparteix · {size}
+2grihreq	L'aspecte i les animacions són un sol ajust per a totes les aplicacions, aquí i a la web. La Reducció de moviment està activada a la Configuració d'iOS, així que OwnWing es manté quiet en aquest iPhone.
 2gtke66q	Esdeveniment nou
 2gvvsev5	Últims moviments
 2hdd2z6z	Cada {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Afegeix l'adreça d'aquest servidor a Configuració.
 5khkhgpq	Marca com a privada
 5ktyo6zz	Encara res de privat. Photos marca els documents d'identitat i les targetes que llegeix; pots marcar qualsevol foto des dels seus detalls.
+5kzmawud	Per a cada aplicació d'OwnWing, aquí i al mòbil. Quan està desactivat, res no llisca, no s'esvaeix ni fa zoom: els canvis es fan a l'instant.
 5lezwsnu	{actor} ha canviat el compte de {subject}
 5lfewmdj	ZIP
 5luw4av3	Icones
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# resultat} other {# resultats}}
 fmzlhnwl	Fes servir un altre servidor
 fn4dv4k6	últim contacte {when}
 fna6dihj	A {folder}, i s'hi deixa mentre el classificador no arxiva.
+fnnh5snm	Tria complet o reduït.
 fnpmi3sn	Amaga els completats
 fnwu3vci	No es pot tornar a {app}
 foopo63h	Ocupat
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} ja és una aplicació.
 fxybua77	Cap coincidència
 fy5pte5g	S'estan obrint els teus fitxers…
 fyegxna6	Afegeix a Notes
+fykhsub6	L'aparença i les animacions són una sola configuració per a totes les aplicacions, aquí i a la web. Redueix el moviment està activat als Ajustos del sistema, així que OwnWing es manté quiet en aquest Mac.
 fz6f447b	Descarrega aquesta versió
 fzafqbr2	{count} a Per revisar. Repassa-les una a una amb la visió del model de cadascuna, o selecciona-ne diverses més avall i tria Arxiva com a.
 fzdaa2s6	Hora de fi
@@ -2089,6 +2093,7 @@ jck7omlx	Sense definir
 jckttumb	calendari, contactes, recordatoris, CalDAV, CardDAV, sincronització del telèfon
 jcl6ol4c	{who} ha restaurat una versió anterior de {item}
 jcnz67d3	Nom de la carpeta nova
+jcujxagl	L'aspecte i les animacions són un sol ajust per a totes les aplicacions, aquí i a la web.
 jcutbxm6	Contacte nou
 jcyrwnll	Reanomenat a «{name}»
 jdm6ndp3	Sincronitza amb les aplicacions d'Android
@@ -3259,6 +3264,7 @@ roxryq5k	El teu rol a OwnWing no permet suprimir fotos definitivament abans.
 rp5pwcu5	S''escriu a les metadades de cada fitxer, perquè Files, Finder i qualsevol altra aplicació vegin la nova data. Es guarda una còpia de cada fitxer durant 30 dies.
 rpsunppr	En pausa a OwnWing Photos
 rpujoefs	Adreça del servidor
+rpwhorbj	L'aspecte i les animacions són un sol ajust per a totes les aplicacions, aquí i a la web. Les vibracions són per a aquest iPhone.
 rpwvmsco	Per data
 rq5imb7s	Els seus propis calendaris
 rrho6wvs	Aquesta setmana

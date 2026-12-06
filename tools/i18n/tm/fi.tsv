@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing lopettaa sen suojaamisen. Poista myös sen katkelma välityspalvelimestasi, tai kukaan ei pääse sisään.
 2gjpy325	Siirrä kansioon…
 2gndq7ce	Jaa · {size}
+2grihreq	Ulkoasu ja animaatiot ovat yksi asetus kaikille sovelluksille, täällä ja verkossa. Liikkeen vähentäminen on päällä iOS-asetuksissa, joten OwnWing pysyy paikallaan tällä iPhonella.
 2gtke66q	Uusi tapahtuma
 2gvvsev5	Viimeisimmät siirrot
 2hdd2z6z	Joka {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Lisää tämän palvelimen osoite asetuksiin.
 5khkhgpq	Merkitse yksityiseksi
 5ktyo6zz	Ei vielä yksityisiä. Photos merkitsee tunnistusasiakirjat ja kortit, jotka se lukee; voit merkitä minkä tahansa kuvan sen tiedoista.
+5kzmawud	Jokaiselle OwnWing-sovellukselle, täällä ja puhelimellasi. Kun pois päältä, mikään ei liu'u, häivy eikä zoomaa: muutokset tapahtuvat heti.
 5lezwsnu	{actor} muokkasi käyttäjän {subject} tiliä
 5lfewmdj	ZIP
 5luw4av3	Kuvakkeet
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# tulos} other {# tulosta}}
 fmzlhnwl	Käytä toista palvelinta
 fn4dv4k6	kuultu {when}
 fna6dihj	Kansioon {folder}, ja jätetään sinne, kun lajittelija ei järjestä.
+fnnh5snm	Valitse täysi tai vähennetty.
 fnpmi3sn	Piilota valmiit
 fnwu3vci	Paluu sovellukseen {app} ei onnistu
 foopo63h	Varattu
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} on jo sovellus.
 fxybua77	Ei osumia
 fy5pte5g	Avataan tiedostojasi…
 fyegxna6	Lisää muistiinpanoihin
+fykhsub6	Ulkoasu ja animaatiot ovat yksi asetus kaikille sovelluksille, täällä ja verkossa. Vähennä liikettä on päällä Järjestelmäasetuksissa, joten OwnWing pysyy paikallaan tällä Macilla.
 fz6f447b	Lataa tämä versio
 fzafqbr2	{count} Tarkistettavana-kohdassa. Käy ne läpi yksi kerrallaan mallin näkymällä jokaisesta, tai valitse useita alla ja valitse Lajittele kohteeseen.
 fzdaa2s6	Päättymisaika
@@ -2089,6 +2093,7 @@ jck7omlx	Ei asetettu
 jckttumb	kalenteri, yhteystiedot, muistutukset, CalDAV, CardDAV, puhelimen synkronointi
 jcl6ol4c	{who} palautti kohteen {item} aiemman version
 jcnz67d3	Kansion uusi nimi
+jcujxagl	Ulkoasu ja animaatiot ovat yksi asetus kaikille sovelluksille, täällä ja verkossa.
 jcutbxm6	Uusi yhteystieto
 jcyrwnll	Nimettiin uudelleen: “{name}”
 jdm6ndp3	Synkronointi Android-sovellusten kanssa
@@ -3259,6 +3264,7 @@ roxryq5k	OwnWing-roolisi ei salli valokuvien poistamista pysyvästi aiemmin.
 rp5pwcu5	Kirjoitetaan kunkin tiedoston omiin metatietoihin, joten Files, Finder ja kaikki muut sovellukset näkevät uuden päivämäärän. Kopio jokaisesta tiedostosta säilytetään 30 päivää.
 rpsunppr	Keskeytetty OwnWing Photosissa
 rpujoefs	Palvelimen osoite
+rpwhorbj	Ulkoasu ja animaatiot ovat yksi asetus kaikille sovelluksille, täällä ja verkossa. Haptiikka koskee tätä iPhonea.
 rpwvmsco	Päivämäärän mukaan
 rq5imb7s	Omat kalenterit
 rrho6wvs	Tämä viikko

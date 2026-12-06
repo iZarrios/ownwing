@@ -1,6 +1,7 @@
 {
  "signed_in": true,
  "theme": "dark",
+ "motion": "full",
  "locale": "fr",
  "user": {
   "name": "Alex Martin",

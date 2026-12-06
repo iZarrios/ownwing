@@ -7,7 +7,7 @@ import * as act from "./actions";
 import { DetailsPane } from "./Details";
 import { Dialogs } from "./Dialogs";
 import { Upload } from "./icons";
-import { applyTheme, toggleSidebar, useLook } from "./look";
+import { applyMotion, applyTheme, toggleSidebar, useLook } from "./look";
 import { markBooted } from "./motion";
 import { navigate, useLocation } from "./router";
 import { MobileTop, SideColumn, TabBar, TopBar, UploadInputs, pickFiles } from "./shell";
@@ -50,6 +50,7 @@ export function App() {
     last.current = Date.now();
     api.get<Me>("/api/me").then(
       (me) => {
+        applyMotion(me.motion);
         applyTheme(me.theme);
         followAccount(me.locale ?? null);
         setAuth({ state: "in", me });

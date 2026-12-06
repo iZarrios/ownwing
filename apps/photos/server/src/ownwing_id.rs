@@ -52,6 +52,10 @@ pub struct Claims {
     /// the person's language (OIDC `locale`, a BCP 47 tag), only when they picked one
     #[serde(default)]
     pub locale: Option<String>,
+    /// the person's animations for every app (packages/contracts/auth § Animations): "reduced"
+    /// when they turned them off; absent means "full"
+    #[serde(default)]
+    pub motion: Option<String>,
     /// the OwnWing session this token came from (`b_…` a browser, `d_…` a device): a `logout`
     /// event names it to end only the app sessions it started
     #[serde(default)]
@@ -88,14 +92,20 @@ pub fn theme_of(t: Option<&str>) -> &'static str {
     }
 }
 
+/// The person's animations: "reduced" when they turned them off (anything else, or nothing, is "full").
+pub fn motion_of(m: Option<&str>) -> &'static str {
+    if m == Some("reduced") { "reduced" } else { "full" }
+}
+
 /// What a verified event from OwnWing asks of Photos.
 #[derive(Debug, PartialEq)]
 pub enum OwnWingEvent {
     /// end every session of this person
     Revoke { sub: String },
-    /// this person's light or dark or language changed (every session of theirs); `locale` is None
-    /// when the event doesn't say (an older OwnWing), Some(None) for automatic
-    Prefs { sub: String, theme: &'static str, locale: Option<Option<String>> },
+    /// this person's light or dark, language or animations changed (every session of theirs);
+    /// `locale` is None when the event doesn't say, Some(None) for automatic; `motion` is "full" or
+    /// "reduced", None when the event doesn't say
+    Prefs { sub: String, theme: &'static str, locale: Option<Option<String>>, motion: Option<&'static str> },
     /// end only this person's sessions started from OwnWing session `sid` (one browser or device
     /// signed out there)
     Logout { sub: String, sid: String },
@@ -398,7 +408,7 @@ impl OwnWingId {
         }
         Ok(match e.evt.as_str() {
             "revoke" => OwnWingEvent::Revoke { sub: e.sub },
-            "prefs" => OwnWingEvent::Prefs { sub: e.sub, theme: theme_of(e.theme.as_deref()), locale: e.locale.as_deref().map(|l| locale_of(Some(l))) },
+            "prefs" => OwnWingEvent::Prefs { sub: e.sub, theme: theme_of(e.theme.as_deref()), locale: e.locale.as_deref().map(|l| locale_of(Some(l))), motion: e.motion.as_deref().map(|m| motion_of(Some(m))) },
             // a logout without its session says nothing Photos can act on (never taken for a revoke)
             "logout" => match e.sid.filter(|s| valid_sid(s)) {
                 Some(sid) => OwnWingEvent::Logout { sub: e.sub, sid },
@@ -516,6 +526,9 @@ pub struct Event {
     /// `prefs`: the person's new language ("" = automatic; absent from an older OwnWing)
     #[serde(default)]
     pub locale: Option<String>,
+    /// `prefs`: the person's animations, "full" or "reduced"
+    #[serde(default)]
+    pub motion: Option<String>,
     /// `logout`: the OwnWing session that ended
     #[serde(default)]
     pub sid: Option<String>,
@@ -603,7 +616,8 @@ mod tests {
                 if let Ok(e) = full {
                     match case["name"].as_str().unwrap() {
                         "revoke" => assert_eq!(e, OwnWingEvent::Revoke { sub: "u_abcdefgh23".into() }),
-                        n if n.starts_with("prefs") => assert_eq!(e, OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None }),
+                        "prefs (light or dark)" => assert_eq!(e, OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: None }),
+                        "prefs (animations off)" => assert_eq!(e, OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: Some("reduced") }),
                         n => panic!("{n}: a valid event the test doesn't know"),
                     }
                     assert_eq!(hid.check_event(tok, now).unwrap_err(), "event already used");
@@ -615,6 +629,11 @@ mod tests {
         let c = verify(&key, v["issuer"].as_str().unwrap(), VECTORS_CLIENT, themed["token"].as_str().unwrap(), themed["nonce"].as_str(), themed["now"].as_i64().unwrap()).unwrap();
         assert_eq!(theme_of(c.theme.as_deref()), "dark");
         assert_eq!((theme_of(None), theme_of(Some("sepia")), theme_of(Some("light"))), ("system", "system", "light"));
+        // and their animations: on unless the token says "reduced"
+        assert_eq!(motion_of(c.motion.as_deref()), "full");
+        let still = v["cases"].as_array().unwrap().iter().find(|c| c["name"] == "member with animations off").unwrap();
+        let c = verify(&key, v["issuer"].as_str().unwrap(), VECTORS_CLIENT, still["token"].as_str().unwrap(), still["nonce"].as_str(), still["now"].as_i64().unwrap()).unwrap();
+        assert_eq!((motion_of(c.motion.as_deref()), motion_of(Some("slow"))), ("reduced", "full"));
         // the gateway lets a member in; one library on its own doesn't
         let member = v["cases"].as_array().unwrap().iter().find(|c| c["name"] == "member, web").unwrap();
         let (tok, nonce, now) = (member["token"].as_str().unwrap(), member["nonce"].as_str(), member["now"].as_i64().unwrap());

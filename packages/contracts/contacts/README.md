@@ -55,7 +55,7 @@ OwnWing app answers (`url` is a path on the app's own host).
 ## Endpoints
 
 ```
-GET    /api/me                          me.json {person, scopes, app:"contacts", theme, locale, dav:{url, username}, settings}
+GET    /api/me                          me.json {person, scopes, app:"contacts", theme, locale, motion, dav:{url, username}, settings}
 GET    /api/people                      people.json {people:[{sub, username, name}]}
 GET    /api/settings · PUT {sortBy?, displayOrder?}   settings.json {sortBy:"given"|"family", displayOrder:"given"|"family"}
 

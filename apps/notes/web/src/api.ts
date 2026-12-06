@@ -16,6 +16,8 @@ export interface Me {
   person: Person & { scopes: string[] };
   scopes: string[];
   theme?: "system" | "light" | "dark";
+  /** the suite's animations, set in OwnWing: "reduced" = off (look.ts applies it) */
+  motion?: "full" | "reduced";
   locale?: string | null;
   storage?: { used: number; notes: number; attachments: number; versions: number };
   trashDays?: number;

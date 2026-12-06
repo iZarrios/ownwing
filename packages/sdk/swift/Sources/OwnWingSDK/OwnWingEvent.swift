@@ -7,8 +7,9 @@ public enum OwnWingEvent: Equatable, Sendable {
     /// end every session of this person
     case revoke(sub: String)
     /// their light or dark changed ("system", "light" or "dark"), and their language: a BCP 47 tag,
-    /// "" for automatic (the browser's own), nil when OwnWing didn't say (keep what you have)
-    case prefs(sub: String, theme: String, locale: String? = nil)
+    /// "" for automatic (the browser's own), nil when OwnWing didn't say (keep what you have);
+    /// and their animations: "full" or "reduced", nil when OwnWing didn't say
+    case prefs(sub: String, theme: String, locale: String? = nil, motion: String? = nil)
     /// end the one session `sid`
     case logout(sub: String, sid: String)
     /// an event this app doesn't know: verified, then ignored (never taken for a revoke)
@@ -16,7 +17,7 @@ public enum OwnWingEvent: Equatable, Sendable {
 
     struct Payload: Decodable {
         let iss: String, sub: String, aud: String, iat: Int64, exp: Int64, jti: String, evt: String
-        let theme: String?, locale: String?, sid: String?
+        let theme: String?, locale: String?, motion: String?, sid: String?
     }
 
     /// Signature, issuer, audience, lifetime, single use; then what it asks.
@@ -28,7 +29,7 @@ public enum OwnWingEvent: Equatable, Sendable {
         guard !e.jti.isEmpty, spent.spend(e.jti, until: e.exp, now: now) else { throw OwnWingToken.Refusal.replayed }
         switch e.evt {
         case "revoke": return .revoke(sub: e.sub)
-        case "prefs": return .prefs(sub: e.sub, theme: ["light", "dark"].contains(e.theme ?? "") ? e.theme! : "system", locale: e.locale)
+        case "prefs": return .prefs(sub: e.sub, theme: ["light", "dark"].contains(e.theme ?? "") ? e.theme! : "system", locale: e.locale, motion: e.motion.map { $0 == "reduced" ? "reduced" : "full" })
         case "logout" where !(e.sid ?? "").isEmpty: return .logout(sub: e.sub, sid: e.sid!)
         default: return .other(e.evt)
         }

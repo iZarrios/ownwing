@@ -58,6 +58,10 @@ pub struct Claims {
     /// automatic (packages/contracts/auth § Languages)
     #[serde(default)]
     pub locale: Option<String>,
+    /// the person's animations at OwnWing: "reduced" when they turned them off; absent = full
+    /// (packages/contracts/auth § Animations)
+    #[serde(default)]
+    pub motion: Option<String>,
     /// step-up tokens only (packages/contracts/auth § Step-up): "bio" (Face ID) or "passcode"; the Vault reads it
     #[serde(default)]
     pub acr: Option<String>,
@@ -89,6 +93,11 @@ pub struct Act {
 /// The language Files keeps for a tag: its BCP 47 form when OwnWing speaks it, else none (automatic).
 pub fn locale_of(l: Option<&str>) -> Option<&'static str> {
     l.and_then(crate::i18n::match_locale).map(|code| crate::i18n::locale(code).bcp47)
+}
+
+/// The person's animations: "reduced" when they turned them off (anything else, or nothing, is "full").
+pub fn motion_of(m: Option<&str>) -> &'static str {
+    if m == Some("reduced") { "reduced" } else { "full" }
 }
 
 /// The suite's light or dark, as Files keeps it: "system", "light" or "dark" (anything else is
@@ -469,6 +478,9 @@ pub struct Event {
     /// `prefs`: their language, a BCP 47 tag, "" for automatic
     #[serde(default)]
     pub locale: Option<String>,
+    /// `prefs`: their animations, "full" or "reduced"
+    #[serde(default)]
+    pub motion: Option<String>,
     /// `logout`: the OwnWing session that ended
     #[serde(default)]
     pub sid: Option<String>,
@@ -480,7 +492,8 @@ pub struct Event {
 pub enum OwnWingEvent {
     Revoke(String),
     /// `locale`: None when the event didn't say (keep what is kept), `Some("")` for automatic
-    Prefs { sub: String, theme: &'static str, locale: Option<String> },
+    /// `motion`: "full" or "reduced", None when the event didn't say (keep what is kept)
+    Prefs { sub: String, theme: &'static str, locale: Option<String>, motion: Option<&'static str> },
     /// end only this person's sessions started from OwnWing session `sid`
     Logout { sub: String, sid: String },
     Other(String),
@@ -490,7 +503,7 @@ impl OwnWingEvent {
     fn of(e: Event) -> Self {
         match e.evt.as_str() {
             "revoke" => OwnWingEvent::Revoke(e.sub),
-            "prefs" => OwnWingEvent::Prefs { theme: theme_of(e.theme.as_deref()), locale: e.locale, sub: e.sub },
+            "prefs" => OwnWingEvent::Prefs { theme: theme_of(e.theme.as_deref()), locale: e.locale, motion: e.motion.as_deref().map(|m| motion_of(Some(m))), sub: e.sub },
             // a logout without its session says nothing Files can act on (never taken for a revoke)
             "logout" => match e.sid.filter(|s| valid_sid(s)) {
                 Some(sid) => OwnWingEvent::Logout { sub: e.sub, sid },
@@ -627,7 +640,14 @@ pub mod tests {
         // a `prefs` event is never a revoke
         let prefs = events.iter().find(|c| c["name"] == "prefs (light or dark)").expect("vector: prefs");
         let e = verify_event(&key, iss, "photos", prefs["token"].as_str().unwrap(), prefs["now"].as_i64().unwrap()).unwrap();
-        assert_eq!(OwnWingEvent::of(e), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None });
+        assert_eq!(OwnWingEvent::of(e), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: None });
+        // animations: the claim (absent = full) and the `prefs` event
+        let still = cases.iter().find(|c| c["name"] == "member with animations off").expect("vector: member with animations off");
+        let c = verify(&key, iss, "photos", still["token"].as_str().unwrap(), still["nonce"].as_str(), still["now"].as_i64().unwrap()).unwrap();
+        assert_eq!((motion_of(c.motion.as_deref()), motion_of(None), motion_of(Some("slow"))), ("reduced", "full", "full"));
+        let prefs = events.iter().find(|c| c["name"] == "prefs (animations off)").expect("vector: prefs (animations off)");
+        let e = verify_event(&key, iss, "photos", prefs["token"].as_str().unwrap(), prefs["now"].as_i64().unwrap()).unwrap();
+        assert_eq!(OwnWingEvent::of(e), OwnWingEvent::Prefs { sub: "u_abcdefgh23".into(), theme: "dark", locale: None, motion: Some("reduced") });
         let revoke = events.iter().find(|c| c["name"] == "revoke").unwrap();
         let e = verify_event(&key, iss, "photos", revoke["token"].as_str().unwrap(), revoke["now"].as_i64().unwrap()).unwrap();
         assert!(matches!(OwnWingEvent::of(e), OwnWingEvent::Revoke(_)));
@@ -645,8 +665,8 @@ pub mod tests {
         assert!(hid.check(&t.token("u_abcdefgh23", "sara", "files", "state-2", now), Some("other"), now).is_err(), "wrong state");
         assert!(hid.check(&t.event("owner", now), None, now).is_err(), "an event never signs in");
         assert_eq!(hid.check_event(&t.event("u_abcdefgh23", now), now).unwrap(), OwnWingEvent::Revoke("u_abcdefgh23".into()));
-        assert_eq!(hid.check_event(&t.event_of("owner", "prefs", Some("light"), now), now).unwrap(), OwnWingEvent::Prefs { sub: "owner".into(), theme: "light", locale: None });
-        assert_eq!(hid.check_event(&t.event_of("owner", "prefs", Some("purple"), now), now).unwrap(), OwnWingEvent::Prefs { sub: "owner".into(), theme: "system", locale: None });
+        assert_eq!(hid.check_event(&t.event_of("owner", "prefs", Some("light"), now), now).unwrap(), OwnWingEvent::Prefs { sub: "owner".into(), theme: "light", locale: None, motion: None });
+        assert_eq!(hid.check_event(&t.event_of("owner", "prefs", Some("purple"), now), now).unwrap(), OwnWingEvent::Prefs { sub: "owner".into(), theme: "system", locale: None, motion: None });
         assert_eq!(hid.check_event(&t.event_of("owner", "hello", None, now), now).unwrap(), OwnWingEvent::Other("hello".into()));
         let off = OwnWingId::new(Err("OwnWing is not configured: OWNWING_ID_PUBLIC_KEY is not set".into()), "https://ownwing.ownwing.localhost", "https://ownwing.ownwing.localhost", "https://files.ownwing.localhost");
         assert!(off.check(&tok, Some("state-1"), now).unwrap_err().contains("OWNWING_ID_PUBLIC_KEY"));

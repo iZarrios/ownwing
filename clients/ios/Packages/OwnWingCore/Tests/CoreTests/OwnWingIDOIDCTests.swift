@@ -125,6 +125,7 @@ final class OwnWingIDOIDCTests: XCTestCase {
         let a = try JSONDecoder().decode(Envelope<OwnWingID.Account>.self, from: Fixtures.data("auth", "account.json")).data
         XCTAssertEqual(a.mfa, false)
         XCTAssertEqual(a.locale, "fr")
+        XCTAssertEqual(a.motion, "reduced")
         XCTAssertEqual(a.this?.stepUp, true)
         struct P: Decodable { let people: [OwnWingID.AdminPerson] }
         let people = try JSONDecoder().decode(Envelope<P>.self, from: Fixtures.data("auth", "people.json")).data.people

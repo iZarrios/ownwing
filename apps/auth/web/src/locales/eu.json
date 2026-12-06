@@ -266,6 +266,8 @@
   "erase.running.foot": "Aplikazio bakoitzak lehenik esportatzen du; ez da ezer ezabatzen esportazio guztiak gorde arte.",
   "erase.title": "Kendu betiko",
   "erase.type": "Idatzi {username}",
+  "general.animations": "Animazioak",
+  "general.animations.foot": "OwnWing aplikazio guztientzat, hemen eta zure telefonoan. Desaktibatuta dagoenean, ez da ezer irristatzen, desagertzen ez zooma egiten: aldaketak berehala gertatzen dira.",
   "general.appearance": "Itxura",
   "general.appearance.foot": "OwnWing aplikazio guztientzat, hemen eta iPhone-ean. Automatikoak gailua jarraitzen du.",
   "general.language": "Hizkuntza",

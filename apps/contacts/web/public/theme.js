@@ -7,6 +7,10 @@
     var t = localStorage.getItem("ownwing-theme");
     if (t === "light" || t === "dark") root.dataset.theme = t;
   } catch (e) {}
+  // animations off (the person's choice in OwnWing, as this browser last saw it; look.ts)
+  try {
+    if (localStorage.getItem("ownwing-motion") === "reduced") root.dataset.motion = "reduce";
+  } catch (e) {}
   var side = null;
   try {
     side = localStorage.getItem("ownwing-sidebar");

@@ -78,6 +78,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         private set
     /** system, light or dark: the account's, for every app. */
     var appearance by mutableStateOf(prefs.string(APPEARANCE) ?: "system")
+    /** Animations, the account's too: "full" or "reduced" (off in every OwnWing app, here and on the web). */
+    var motion by mutableStateOf(prefs.string(MOTION)?.takeIf { it == "reduced" } ?: "full")
         private set
     /** Settings › Appearance › Wallpaper colours (Android 12+): this phone's, off by default. */
     var wallpaperColors by mutableStateOf(prefs.string(WALLPAPER_COLORS) == "1")
@@ -329,7 +331,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             a.user?.let { accounts.remember(SavedAccount(it.username, it.name, it.sub)) }
             prefs.set(PERSON, a.user?.let { OwnWingJson.encodeToString(Person.serializer(), it) })
             discoverApps()
-            ownwingID.prefs().theme?.takeIf { it in listOf("system", "light", "dark") }?.let { setAppearanceLocal(it) }
+            val p = ownwingID.prefs()
+            p.theme?.takeIf { it in listOf("system", "light", "dark") }?.let { setAppearanceLocal(it) }
+            p.motion?.takeIf { it in listOf("full", "reduced") }?.let { setMotionLocal(it) }
         } catch (e: Exception) {
             if (e.isUnauthorized) signedOutElsewhere()
         }
@@ -511,6 +515,18 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { runCatching { ownwingID.setTheme(value) } }
     }
 
+    /** Settings › Animations: one setting for every app, here and on the web. */
+    fun chooseAnimations(on: Boolean) {
+        val value = if (on) "full" else "reduced"
+        setMotionLocal(value)
+        viewModelScope.launch { runCatching { ownwingID.setMotion(value) } }
+    }
+
+    private fun setMotionLocal(value: String) {
+        motion = value
+        prefs.set(MOTION, value)
+    }
+
     fun chooseWallpaperColors(on: Boolean) {
         wallpaperColors = on
         prefs.set(WALLPAPER_COLORS, if (on) "1" else "0")
@@ -540,6 +556,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         const val DIRECTORY = "directory"
         const val USERNAME = "username"
         const val APPEARANCE = "ownwing.appearance"
+        const val MOTION = "ownwing.motion"
         const val WALLPAPER_COLORS = "ownwing.wallpaper_colors"
         fun credKey(m: ModuleID) = "module.${m.id}"
         fun credKey(extension: String) = "module.$extension"

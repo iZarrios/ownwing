@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Pausiere das Konto, bevor du es entfernst.",
   "err.phone_app_cant_keep_secret": "Eine Handy-App kann kein Geheimnis bewahren; sie verwendet nur PKCE.",
   "err.pick_at_least_one_thing": "Wähle mindestens eine Funktion, die diese Rolle darf.",
+  "err.pick_full_or_reduced": "Wähle Voll oder Reduziert.",
   "err.pick_one_of_languages_ownwing": "Wähle eine der Sprachen, die OwnWing spricht.",
   "err.pick_system_light_or_dark": "Wähle System, Hell oder Dunkel.",
   "err.profile_no_apps": "Du hast keine Berechtigung für Kalender, Erinnerungen oder Kontakte.",

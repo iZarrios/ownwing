@@ -248,6 +248,7 @@ async fn session(State(st): State<AppState>, headers: HeaderMap) -> R<Json<Value
                 // the owner's light or dark (from OwnWing) and who they are, for the page
                 v["theme"] = json!(crate::ownwing_id::theme_of(db::kv_get(c, "ownwing_theme")?.as_deref()));
                 v["locale"] = json!(db::kv_get(c, "ownwing_locale")?.filter(|l| !l.is_empty()));
+                v["motion"] = json!(crate::ownwing_id::motion_of(db::kv_get(c, "ownwing_motion")?.as_deref()));
                 v["user"] = json!({ "name": db::kv_get(c, "ownwing_name")?, "username": db::kv_get(c, "ownwing_username")? });
             }
             Ok(v)

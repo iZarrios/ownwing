@@ -56,6 +56,7 @@
     "scope",
     "theme",
     "locale",
+    "motion",
     "preferred_username",
     "act",
     "access"

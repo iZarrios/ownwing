@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { OwnWingTheme } from "@ownwing/sdk";
+import type { OwnWingMotion, OwnWingTheme } from "@ownwing/sdk";
 
 /**
  * Our own sessions. OwnWing signs people in; after that the app keeps its own session (a random
@@ -13,6 +13,8 @@ export type Session = {
   name: string;
   roles: string[]; // the token's scope words: "use"
   theme: OwnWingTheme;
+  /** their animations from OwnWing: "reduced" = off, in every app */
+  motion: OwnWingMotion;
   /** their language from OwnWing (a BCP 47 tag), null = automatic: the browser's Accept-Language */
   locale: string | null;
   /** the phone that signed in (/api/auth/phone's deviceName); absent for a browser */
@@ -51,13 +53,14 @@ export class Sessions {
     for (const [id, s] of this.byId) if (s.sub === sub) this.byId.delete(id);
   }
 
-  /** The `prefs` event: their light or dark, and their language when OwnWing says it
-   * (undefined: an older OwnWing that doesn't), in every session of theirs. */
-  setPrefs(sub: string, theme: OwnWingTheme, locale?: string | null) {
+  /** The `prefs` event: their light or dark, and their language and animations when OwnWing
+   * says them (undefined: keep ours), in every session of theirs. */
+  setPrefs(sub: string, theme: OwnWingTheme, locale?: string | null, motion?: OwnWingMotion) {
     for (const s of this.byId.values()) {
       if (s.sub !== sub) continue;
       s.theme = theme;
       if (locale !== undefined) s.locale = locale;
+      if (motion !== undefined) s.motion = motion;
     }
   }
 }

@@ -32,6 +32,7 @@ import app.ownwing.ui.SettingsIcon
 import app.ownwing.ui.OwnWingGroup
 import app.ownwing.ui.OwnWingRow
 import app.ownwing.ui.OwnWingSearchBar
+import app.ownwing.ui.OwnWingSwitch
 import app.ownwing.ui.SettingsHue
 import app.ownwing.ui.rememberPressShape
 import app.ownwing.ui.symbols.Sym
@@ -45,6 +46,8 @@ class SettingsHome(
     val accounts: Int, val apps: List<SettingsApp>,
     val passkeys: String?, val twoStep: String?, val devices: String?, val showPasscode: Boolean,
     val admin: Boolean, val syncOn: Boolean, val appearance: String, val language: String,
+    /** Animations on, and the switch that turns them off for every app */
+    val animations: Boolean, val setAnimations: (Boolean) -> Unit,
     val host: String, val version: String, val idMark: @Composable () -> Unit,
     /** the fingerprint and app-lock rows draw themselves (they ask the system); each gets the icon to lead with */
     val faceRow: @Composable (@Composable () -> Unit) -> Unit, val lockRow: @Composable (@Composable () -> Unit) -> Unit,
@@ -97,11 +100,12 @@ fun SettingsHomeContent(h: SettingsHome, go: (SettingsPage) -> Unit, signOut: ()
         }
         OwnWingGroup(
             header = t("android.settings.general", "General"),
-            footer = t("android.settings.general_footer", "Appearance is one setting for every app, here and on the web."),
+            footer = t("android.settings.general_footer", "Appearance and animations are one setting for every app, here and on the web."),
         ) {
             OwnWingRow(t("android.settings.sync", "Sync with Android Apps"), value = if (h.syncOn) t("android.settings.on", "On") else null, icon = { SettingsIcon(Sym.Sync, SettingsHue.Green) }, onClick = { go(SettingsPage.Sync) })
             OwnWingRow(t("android.settings.storage", "Storage"), icon = { SettingsIcon(Sym.Storage, SettingsHue.Orange) }, onClick = { go(SettingsPage.Storage) })
             OwnWingRow(t("android.settings.appearance", "Appearance"), value = h.appearance, icon = { SettingsIcon(Sym.Contrast, SettingsHue.Purple) }, onClick = { go(SettingsPage.Appearance) })
+            OwnWingRow(t("android.settings.animations", "Animations"), icon = { SettingsIcon(Sym.MotionBlur, SettingsHue.Pink) }, onClick = { h.setAnimations(!h.animations) }, trailing = { OwnWingSwitch(h.animations, h.setAnimations) })
             OwnWingRow(t("android.settings.language", "Language"), value = h.language, icon = { SettingsIcon(Sym.Language, SettingsHue.Teal) }, onClick = { go(SettingsPage.Language) })
         }
         OwnWingGroup(

@@ -12,6 +12,7 @@ import { mediumDay, number, startOfDay, toDate, ymd } from "../format";
 import { ArchiveCheck, Calendar as CalIcon, CaretRight, Checklist, Flag, Info, Inbox, Link, Plus, Repeat, Star, Sun, Trash, Users, X } from "../icons";
 import { t } from "../i18n";
 import { toggleSidebar } from "../look";
+import { reduced } from "../motion";
 import { canEdit, listIcon, newCalendar } from "../manage";
 import { fromRepeat, RepeatEditor, toRrule } from "../repeat";
 import { link, navigate, useLocation } from "../router";
@@ -441,7 +442,7 @@ function AddRow({ list, defaults, color }: { list: Calendar; defaults: Partial<R
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const f = () => {
-      input.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      input.current?.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
       input.current?.focus();
     };
     addEventListener("rem:add", f);

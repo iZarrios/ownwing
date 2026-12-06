@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing 將停止保護該網站。也請從你的代理伺服器中移除其程式碼片段，否則將無人可以進入。
 2gjpy325	移至資料夾…
 2gndq7ce	分享 · {size}
+2grihreq	外觀與動畫為所有應用程式的同一設定，在此及網頁上皆然。iOS 設定中已開啟「減少動態效果」，因此 OwnWing 在此 iPhone 上保持靜止。
 2gtke66q	新增活動
 2gvvsev5	最近的移動
 2hdd2z6z	每 {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	請在「設定」中新增此伺服器的位址。
 5khkhgpq	標記為私人
 5ktyo6zz	暫時沒有私人項目。Photos 會標記它所讀取的證件和卡片；你也可以從詳細資料標記任何相片。
+5kzmawud	適用於所有 OwnWing 應用程式，在此及你的手機上皆然。關閉時，不會有任何滑動、淡入淡出或縮放，變更會即時生效。
 5lezwsnu	{actor} 更改了 {subject} 的帳戶
 5lfewmdj	ZIP
 5luw4av3	圖示
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, other {# 個結果}}
 fmzlhnwl	用另一個伺服器
 fn4dv4k6	最後回報於 {when}
 fna6dihj	移入 {folder}，分類器未歸檔時會留在該處。
+fnnh5snm	選擇完整或精簡。
 fnpmi3sn	隱藏已完成
 fnwu3vci	無法返回 {app}
 foopo63h	忙碌
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} 已是一個應用程式。
 fxybua77	沒有相符結果
 fy5pte5g	正在開啟你的檔案…
 fyegxna6	加入到「備忘錄」
+fykhsub6	外觀與動畫是所有 App 共用的同一項設定，在這裡和網頁上都一樣。系統設定中已開啟「減少動態效果」，因此 OwnWing 在這部 Mac 上保持靜止。
 fz6f447b	下載此版本
 fzafqbr2	待檢視中有 {count} 個項目。可依模型對每個項目的判斷逐一檢視，或在下方選取多個項目並選擇「歸檔為」。
 fzdaa2s6	結束時間
@@ -2089,6 +2093,7 @@ jck7omlx	未設定
 jckttumb	日曆、聯絡人、提醒事項、CalDAV、CardDAV、手機同步
 jcl6ol4c	{who} 還原了 {item} 的較早版本
 jcnz67d3	新資料夾名稱
+jcujxagl	外觀與動畫為所有應用程式的同一設定，在此及網頁上皆然。
 jcutbxm6	新增聯絡人
 jcyrwnll	已重新命名為「{name}」
 jdm6ndp3	同 Android 應用程式同步
@@ -3259,6 +3264,7 @@ roxryq5k	你嘅 OwnWing 角色唔允許提早永久刪除相片。
 rp5pwcu5	寫入每個檔案自身的中繼資料，因此 Files、Finder 及其他所有應用程式都會看到新日期。每個檔案的副本會保留 30 天。
 rpsunppr	已在 OwnWing Photos 中暫停
 rpujoefs	伺服器地址
+rpwhorbj	外觀與動畫為所有應用程式的同一設定，在此及網頁上皆然。觸感回饋僅適用於此 iPhone。
 rpwvmsco	依日期
 rq5imb7s	其自有日曆
 rrho6wvs	本週

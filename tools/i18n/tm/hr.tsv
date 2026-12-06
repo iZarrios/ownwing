@@ -57,6 +57,7 @@
 2fr2qmnf	OwnWing ga više ne štiti. Uklonite i njegov isječak iz proxyja, inače nitko neće moći ući.
 2gjpy325	Premjesti u mapu…
 2gndq7ce	Podijeli · {size}
+2grihreq	Izgled i animacije jedna su postavka za sve aplikacije, ovdje i na webu. Smanjeno kretanje uključeno je u iOS postavkama, pa OwnWing na ovom iPhoneu miruje.
 2gtke66q	Novi događaj
 2gvvsev5	Posljednji pomaci
 2hdd2z6z	Svakih {n} {unit}
@@ -499,6 +500,7 @@
 5khfwtdj	Dodajte adresu ovog poslužitelja u Postavkama.
 5khkhgpq	Označi kao privatno
 5ktyo6zz	Još ništa privatno. Photos označava osobne dokumente i kartice koje prepozna; bilo koju fotografiju možeš označiti iz njezinih pojedinosti.
+5kzmawud	Za svaku aplikaciju OwnWing, ovdje i na vašem telefonu. Kad je isključeno, ništa ne klizi, ne blijedi i ne zumira: promjene se događaju odmah.
 5lezwsnu	{actor} je promijenio račun korisnika {subject}
 5lfewmdj	ZIP
 5luw4av3	Ikone
@@ -1631,6 +1633,7 @@ fmnacqlt	{n, plural, one {# rezultat} few {# rezultata} other {# rezultata}}
 fmzlhnwl	Koristi drugi poslužitelj
 fn4dv4k6	čulo se {when}
 fna6dihj	U {folder}, zatim ostavljeno tamo dok razvrstavač ne razvrstava.
+fnnh5snm	Odaberite puno ili smanjeno.
 fnpmi3sn	Sakrij dovršene
 fnwu3vci	Ne može se vratiti u {app}
 foopo63h	Zauzeto
@@ -1683,6 +1686,7 @@ fxvctt4b	{host} već je aplikacija.
 fxybua77	Nema podudaranja
 fy5pte5g	Otvaranje vaših datoteka…
 fyegxna6	Dodaj u bilješke
+fykhsub6	Izgled i animacije jedna su postavka za sve aplikacije, ovdje i na webu. Smanji pokret uključen je u Postavkama sustava, pa OwnWing na ovom Macu miruje.
 fz6f447b	Preuzmi ovu verziju
 fzafqbr2	{count} za pregled. Prolazi kroz njih jedan po jedan s modelovim pogledom na svaku, ili odaberi nekoliko ispod i odaberi Razvrstaj kao.
 fzdaa2s6	Vrijeme završetka
@@ -2089,6 +2093,7 @@ jck7omlx	Nije postavljeno
 jckttumb	kalendar, kontakti, podsjetnici, CalDAV, CardDAV, sinkronizacija telefona
 jcl6ol4c	{who} je vratio raniju verziju {item}
 jcnz67d3	Naziv nove mape
+jcujxagl	Izgled i animacije jedna su postavka za sve aplikacije, ovdje i na webu.
 jcutbxm6	Novi kontakt
 jcyrwnll	Preimenovano u „{name}“
 jdm6ndp3	Sinkroniziraj s Android aplikacijama
@@ -3259,6 +3264,7 @@ roxryq5k	Tvoja OwnWing uloga ne dopušta trajno brisanje fotografija tako brzo.
 rp5pwcu5	Upisuje se u metapodatke svake datoteke, pa Files, Finder i sve ostale aplikacije vide novi datum. Kopija svake datoteke čuva se 30 dana.
 rpsunppr	Pauzirano u OwnWing Photos
 rpujoefs	Adresa poslužitelja
+rpwhorbj	Izgled i animacije jedna su postavka za sve aplikacije, ovdje i na webu. Haptički odziv je za ovaj iPhone.
 rpwvmsco	Po datumu
 rq5imb7s	Njihovi vlastiti kalendari
 rrho6wvs	Ovaj tjedan

@@ -67,6 +67,7 @@
   "err.pause_account_before_removing_it": "Перад выдаленнем прыпыніце ўліковы запіс.",
   "err.phone_app_cant_keep_secret": "Тэлефонная праграма не можа захоўваць сакрэт; яна выкарыстоўвае толькі PKCE.",
   "err.pick_at_least_one_thing": "Выберыце хаця б адно, што можа рабіць гэтая роля.",
+  "err.pick_full_or_reduced": "Выберыце поўны або паменшаны.",
   "err.pick_one_of_languages_ownwing": "Выберыце адну з моў, на якіх гаворыць OwnWing.",
   "err.pick_system_light_or_dark": "Выберыце сістэмную, светлую або цёмную.",
   "err.profile_no_apps": "У вас няма Календара, Напамінаў або Кантактаў.",
